@@ -1,0 +1,25 @@
+# Overdrive HD
+
+Unity 6000.7.1f1, HDRP 17.7, Input System. A realistic remake of the web game in `./overdrive`, which is **read only**: never edit, commit in or push it. `C:\Users\ruhan\Downloads\overdrive\assets-raw` is also read only; never run an .exe there.
+
+**After a context reset: read this file, then PROGRESS.md, then carry on.**
+
+## Drive the Editor
+- `tools/u.sh <group> <command> [flags]` wraps `unity command` for this project. `tools/u.sh <group>` lists a group.
+- After changing scripts: `tools/u.sh script recompile --wait`, then `tools/u.sh console get --level error`.
+- Tests: `tools/u.sh test run --mode editor --filter <name>`.
+- Never edit scene or prefab files as text. Generate them from editor code (`Assets/Editor`) so they can be rebuilt.
+- Auto tick was off before this work: set it back with `editor set_auto_tick --enabled false` when finished.
+
+## Layout
+- `Assets/Sim`: plain C# port of `overdrive/src/sim`, no Unity types, 120 Hz, no allocations per step. Do not tune it: tests compare it with the web version.
+- `tools/reference`: exports reference runs from the web version (`node tools/reference/export.mjs`).
+- `tools/fetch_assets.py`: the only way assets are downloaded (polyhaven.com and ambientcg.com, CC0). It logs to `tools/asset_log.json`; `ASSET_LICENSES.md` is made from that.
+- `tools/blender`: scripts that build the cars and props.
+- `Staging/`, `SourceDownloads/`, `Temp_ref/`, `Builds/`: not in git.
+
+## Rules
+- The sim is right-handed (facing +Z, right is -X). Unity is left-handed. `SimSpace` mirrors X, once, at the boundary.
+- Don't run Blender during a light bake or a build: 16 GB of RAM.
+- Commit after each step. Never push or publish.
+- Never lower a target to pass it. Record failures honestly in PROGRESS.md.

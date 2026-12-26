@@ -1,0 +1,6 @@
+{
+  "name": "Overdrive.Game",
+  "rootNamespace": "Overdrive.Game",
+  "references": ["Overdrive.Sim", "Unity.InputSystem", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.HighDefinition.Runtime"],
+  "autoReferenced": true
+}

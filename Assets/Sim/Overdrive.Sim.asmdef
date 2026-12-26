@@ -1,0 +1,7 @@
+{
+  "name": "Overdrive.Sim",
+  "rootNamespace": "Overdrive.Sim",
+  "references": [],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

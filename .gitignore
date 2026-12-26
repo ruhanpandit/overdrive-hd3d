@@ -23,3 +23,5 @@
 __pycache__/
 /AgentScripts/tmp/
 /SourceDownloads/
+/Temp_ref/
+/Staging/
