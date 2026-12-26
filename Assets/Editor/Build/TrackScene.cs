@@ -196,7 +196,7 @@ namespace Overdrive.EditorTools
         /// <summary>Reflection probes down the road. ReflectionBake fills them. Boxes are lined up with the road.</summary>
         public void Reflections(float every, float width, float height, int skip = 0)
         {
-            int n = Mathf.Max(6, Mathf.RoundToInt((float)T.Length / every)); float step = (float)T.Length / n;
+            int n = Mathf.Clamp(Mathf.RoundToInt((float)T.Length / every), 6, 30); /* the atlas holds 32 */ float step = (float)T.Length / n;
             for (int i = 0; i < n; i++)
             {
                 Vector3 p = At(i * step, 0, out Vector3 f, out _, out float hw); var g = new GameObject("Probe " + i); g.transform.SetParent(Group("Reflections"), false); g.transform.SetPositionAndRotation(p + Vector3.up * 2.2f, Quaternion.LookRotation(f));

@@ -39,6 +39,7 @@ namespace Overdrive.EditorTools
         private static Material Materials(string name, string variant)
         {
             if (name == Apt + "_glass" || name.StartsWith(Fac + "_windows_glass") || name == Fac + "_glass") { Material m = Mats.Make("Room_flat", "Room"); m.SetTexture("_InteriorMap", Mats.Tex("Assets/Art/Interiors/Interiors_BC")); m.SetVector("_RoomSize", new Vector4(3, 3, 4.5f, 1)); m.SetFloat("_LitShare", 0.42f); m.SetFloat("_Nits", 11); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive; return m; }
+            if (name.StartsWith("concrete_road_barrier_02") && variant.Length > 1) return Trackside.Tinted("concrete_road_barrier_02", name, variant, variant == "_pale" ? new Color(1, 0.98f, 0.94f) : variant == "_dark" ? new Color(0.52f, 0.51f, 0.5f) : new Color(1.35f, 1.33f, 1.28f), variant == "_dark" ? 0.75f : 0.4f);
             if (variant.Length > 1 && (name == Apt + "_plaster" || name == Fac + "_brick")) return Wall(variant);
             return null;
         }
@@ -55,6 +56,7 @@ namespace Overdrive.EditorTools
         }
 
         // ------------------------------------------------ road and pavement
+        private static bool Tyres(double u, int side) => s.Outside(u, side, 6) > 0.0135f;
 
         private static void Road()
         {
@@ -65,8 +67,11 @@ namespace Overdrive.EditorTools
             s.Strip("Gutter", Mats.Surface("Gutter", "concrete_layers_02", 2, true, new Color(0.5f, 0.5f, 0.5f), 0.7f, 0.8f), new[] { new Vector2(-0.02f, 0.004f), new Vector2(0.62f, 0.004f) }, 0, false);
             s.Strip("Kerb", kerb, new[] { new Vector2(0.62f, 0), new Vector2(0.62f, 0.13f), new Vector2(0.65f, 0.15f), new Vector2(0.92f, 0.15f) }, 0, false);
             s.Strip("Pavement", slab, new[] { new Vector2(0.92f, 0.15f), new Vector2(3.2f, 0.17f), new Vector2(Walk + 0.4f, 0.2f), new Vector2(Walk + 3, 0.2f) }, 0, false);
-            GameObject bar = Kit.Prop("concrete_road_barrier_02", 0.008f), bar2 = Kit.Prop("concrete_road_barrier", 0.008f);
-            foreach (int side in new[] { -1, 1 }) s.Along("Barriers", i => (i / 37) % 5 == 3 ? bar2 : bar, 1.575f, 0.32f, side, 90);
+            GameObject[] bar = { Kit.Prop("concrete_road_barrier_02", 0.008f), Kit.Piece("concrete_road_barrier_02", 0.008f, "_pale", true), Kit.Piece("concrete_road_barrier_02", 0.008f, "_dark", true), Kit.Piece("concrete_road_barrier_02", 0.008f, "_white", true) }; GameObject bar2 = Kit.Prop("concrete_road_barrier", 0.008f);
+            foreach (int side in new[] { -1, 1 }) s.Along("Barriers", i => { if ((i / 37) % 5 == 3) return bar2; int h = (i * 7919 + side * 31) % 23; bool white = (i / 26 + side) % 6 == 0; return white && i % 2 == 0 ? bar[3] : h < 10 ? bar[0] : h < 16 ? bar[1] : bar[2]; }, 1.575f, 0.32f, side, 90, u => !Tyres(u, side));
+            foreach (int side in new[] { -1, 1 }) s.Along("Barriers", i => bar[i % 3], 1.575f, 1.5f, side, 90, u => Tyres(u, side), 0.15f);
+            s.TyreWalls(Tyres); s.Hoardings(-0.03f, 0.1f, 0.78f, 0.16f, Tyres); s.Chevrons(0.012f, 0.75f, 1.35f);
+            GameObject lid = Kit.Prop("water_manhole_cover", 0.006f); for (double u = 25; u < s.T.Length - 20; u += s.R(26, 60)) s.Put(lid, "Covers", s.At(u, s.R(-11, 11)) + Vector3.up * 0.003f, Quaternion.Euler(0, s.R(0, 360), 0));
             // Debris fence behind the outside of the bends.
             Material mesh = Mats.Model("modular_chainlink_fence", "modular_chainlink_fence_wire", true); mesh.SetVector("_Tiling", new Vector4(0.52f, 0.52f, 0, 0)); Material post = Mats.Surface("Galvanised", "Metal009", 1, true, new Color(0.5f, 0.51f, 0.52f), 0.1f, 0.4f);
             foreach (int side in new[] { -1, 1 })
@@ -167,6 +172,7 @@ namespace Overdrive.EditorTools
             MeshKit k = s.Bin(Wall(wall), Q); void B(float x0, float x1, float y0, float y1) => k.QuadM(p + q * new Vector3(-x0, y0, 0), q * new Vector3(x0 - x1, 0, 0), Vector3.up * (y1 - y0));
             B(-1.5f, -1.05f, 0, 3.9f); B(1.05f, 1.5f, 0, 3.9f); B(-1.05f, 1.05f, 2.4f, 3.9f); 
             s.Put(Kit.Prop("rollershutter_window_01", 0.01f, s.Chance(0.6) ? "rollershutter_window_01_graffiti" : "rollershutter_window_01"), "Buildings", p + Vector3.up * 0.5f, q);
+            if (s.Chance(0.6)) { MeshKit pk = s.Bin(Trackside.Print("Posters", "Posters_BC", 0.5f, 0.2f), Q, "Posters"); int v = s.Rnd.Next(12), n2 = s.Rnd.Next(2, 6); for (int i = 0; i < n2; i++) Trackside.Poster(pk, p + q * new Vector3(-1.27f + 2.54f * (i % 2) + s.R(-0.02f, 0.02f), 0.6f + i / 2 * 0.86f, 0.012f + i * 0.002f), q * Quaternion.Euler(0, 0, s.R(-2.5f, 2.5f)), s.Chance(0.5) ? v : s.Rnd.Next(12), 0.42f); }
             MeshKit base_ = s.Bin(Wall(wall), Q); base_.Box(p + q * new Vector3(0, 0, -0.05f), q, new Vector3(2.1f, 0.55f, 0.25f), 0.02f); 
         }
 
@@ -284,7 +290,7 @@ namespace Overdrive.EditorTools
             foreach (int e in new[] { -1, 1 }) { Vector3 b = c + r * e * w; Beam(b, b + up * (h + 0.9f), r * 0.3f, f * 0.3f); truss.Box(b, Quaternion.LookRotation(f), new Vector3(1.1f, 0.35f, 1.1f), 0.04f); }
             Beam(c - r * w + up * (h + 0.5f), c + r * w + up * (h + 0.5f), up * 0.35f, f * 0.3f); s.Static("Gantry", "Start", truss, Mats.Surface("Truss", "Metal009", 1, true, new Color(0.62f, 0.62f, 0.63f), 0.1f, 0.3f));
             // The banner faces the cars on the grid.
-            Quaternion q = Quaternion.LookRotation(-f); var face = new MeshKit(); face.Quad(new Vector3(6, 0, 0.4f), new Vector3(-12, 0, 0), new Vector3(0, 1.5f, 0), new Rect(0.02f, 0.545f, 0.33f, 0.09f)); s.Put(Kit.Made("Start_banner", 0.004f, (face, Mats.Sign("Billboards", "Billboards", 38))), "Start", c + up * (h - 0.25f), q);
+            Quaternion q = Quaternion.LookRotation(-f); var face = new MeshKit(); face.Quad(new Vector3(6, 0, 0.4f), new Vector3(-12, 0, 0), new Vector3(0, 1.5f, 0), new Rect(0, 0, 1, 1)); s.Put(Kit.Made("Start_banner_" + s.Def.Id, 0.004f, (face, Trackside.Banner(s.Def.Id, 14))), "Start", c + up * (h - 0.25f), q);
             var pods = new MeshKit(); for (int i = 0; i < 5; i++) pods.Box(c - r * (4 - i * 0.62f - 2.76f) + up * (h - 1.35f) - f * 0.35f, q, new Vector3(0.44f, 1.05f, 0.22f), 0.05f, 1, true); s.Static("Start_pods", "Start", pods, Mats.Plain("Pod_black", new Color(0.02f, 0.02f, 0.02f), 0, 0.5f)); var bulbs = new GameObject("StartLights"); bulbs.transform.SetParent(s.Group("Start"), false);
             for (int i = 0; i < 5; i++) { var k = new MeshKit(); Vector3 o = c - r * (4 - i * 0.62f - 2.76f) + up * (h - 0.95f) - f * 0.47f; foreach (float y in new[] { 0.22f, -0.2f }) for (int j = 0; j < 20; j++) { float a0 = j * Mathf.PI / 10, a1 = (j + 1) * Mathf.PI / 10; int v0 = k.V(o + up * y - f * 0.03f, -f, Vector2.zero), v1 = k.V(o + up * y + (r * Mathf.Cos(a0) + up * Mathf.Sin(a0)) * 0.15f, -f, Vector2.zero), v2 = k.V(o + up * y + (r * Mathf.Cos(a1) + up * Mathf.Sin(a1)) * 0.15f, -f, Vector2.zero); k.I.AddRange(new[] { v0, v1, v2 }); } GameObject g = s.Static("StartLight_" + i, "Start", k, Mats.Plain("Lamp_off", new Color(0.09f, 0.01f, 0.01f), 0, 0.85f, 0), false); g.transform.SetParent(bulbs.transform, true); GameObjectUtility.SetStaticEditorFlags(g, 0); }
         }
@@ -292,7 +298,7 @@ namespace Overdrive.EditorTools
         private static void Light_()
         {
             s.Sky(SkyType.Gradient); var g = s.Effect<GradientSky>(); g.top.Override(new Color(0.010f, 0.012f, 0.018f)); g.middle.Override(new Color(0.055f, 0.042f, 0.034f)); g.bottom.Override(new Color(0.03f, 0.024f, 0.02f)); g.gradientDiffusion.Override(2.2f); g.skyIntensityMode.Override(SkyIntensityMode.Exposure); g.exposure.Override(4.0f);
-            s.Fog(210, 2, 70, new Color(0.86f, 0.9f, 1f)); s.Camera(2.5f, 0.6f, 4, 6, -5); s.Reflections(52, 18, 34); s.Probes(3, 27, 18);
+            s.Fog(210, 2, 70, new Color(0.86f, 0.9f, 1f)); s.Camera(2.1f, 0.6f, -4, 4, -5); s.Reflections(52, 18, 34); s.Probes(3, 27, 18);
         }
     }
 }

@@ -23,7 +23,7 @@ namespace Overdrive.Game
             {
                 RaceCar r = Race.Cars[i]; CarView v = Views[i] = Spawn(r.Def.Id); v.name = r.Name; v.Setup(r.IsPlayer ? (Color?)null : rivals[(r.Index + 4) % 5], Mathf.Clamp01(Info.wetness * 1.1f), Info.surface > 0 ? 0.55f : 0.16f + 0.08f * i, Info.night, r.IsPlayer); v.Pose(r, Race.Track, 1, 0.016f);
             }
-            var g = new GameObject("Camera"); g.tag = "MainCamera"; Cam = g.AddComponent<Camera>(); g.AddComponent<AudioListener>(); var hd = g.AddComponent<HDAdditionalCameraData>(); hd.volumeLayerMask = ~0; Cam.farClipPlane = 2600; Rig = g.AddComponent<CameraRig>(); Rig.Cam = Cam; Rig.Mode = app.Camera; App.ApplyCamera(hd, s);
+            var g = new GameObject("Camera"); g.tag = "MainCamera"; Cam = g.AddComponent<Camera>(); g.AddComponent<AudioListener>(); var hd = g.AddComponent<HDAdditionalCameraData>(); hd.volumeLayerMask = ~0; Cam.farClipPlane = 2600; Rig = g.AddComponent<CameraRig>(); Rig.Cam = Cam; Rig.Mode = app.Camera; App.ApplyCamera(hd, s); Rig.Fit(Views[Race.Player.Index], Info);
             var fx = new GameObject("Effects"); Fx = fx.AddComponent<RaceEffects>(); Fx.Begin(Info, Race.Track, Views.Length, s.Quality);
             TrackRecord rec = app.Store.Record(Race.Def.Id); if (Race.Mode == RaceMode.Trial && rec != null && rec.HasGhost) SetGhost(rec.ghost);
             Transform lights = Info.transform.Find("Start/StartLights"); if (lights) { bulbs = lights.GetComponentsInChildren<Renderer>(); bulbOff = bulbs.Length > 0 ? bulbs[0].sharedMaterial : null; bulbOn = bulbOff ? new Material(bulbOff) : null; }

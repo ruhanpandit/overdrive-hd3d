@@ -95,7 +95,7 @@ Material:
     - _RefractionModel: 0
     - _RenderQueueType: 1
     - _RequireSplitLighting: 0
-    - _Smoothness: 0.8
+    - _Smoothness: 0.85
     - _SrcBlend: 1
     - _StencilRef: 0
     - _StencilRefDepth: 8
@@ -125,10 +125,10 @@ Material:
     - _ZTestTransparent: 4
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.018, g: 0.018, b: 0.019, a: 1}
+    - _BaseColor: {r: 0.01, g: 0.01, b: 0.011, a: 1}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _GlowColor: {r: 7.7000003, g: 10.5, b: 14, a: 14}
+    - _GlowColor: {r: 0, g: 0, b: 0, a: 1}
     - _GrimeColor: {r: 0.049999982, g: 0.044999972, b: 0.04, a: 1}
     - _Tiling: {r: 1, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []

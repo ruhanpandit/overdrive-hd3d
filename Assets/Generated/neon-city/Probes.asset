@@ -46,7 +46,7 @@ MonoBehaviour:
   m_LightingScenarios:
   - Default
   cellDescs:
-    m_Keys: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a00000052000000480000005000000060000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
+    m_Keys: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a000000520000004800000050000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
     m_Values:
     - position: {x: -1, y: -1, z: -1}
       index: 53
@@ -78,11 +78,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -1, y: 0, z: -1}
       index: 61
-      probeCount: 3200
+      probeCount: 3264
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 50
+      bricksCount: 51
       indirectionEntryInfo:
       - positionInBricks: {x: -9, y: 0, z: -9}
         minSubdiv: 0
@@ -92,11 +92,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -1, y: 0, z: 0}
       index: 85
-      probeCount: 3328
+      probeCount: 3264
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 52
+      bricksCount: 51
       indirectionEntryInfo:
       - positionInBricks: {x: -9, y: 0, z: 0}
         minSubdiv: 0
@@ -134,11 +134,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 0, y: 0, z: -1}
       index: 62
-      probeCount: 3200
+      probeCount: 3264
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 50
+      bricksCount: 51
       indirectionEntryInfo:
       - positionInBricks: {x: 0, y: 0, z: -9}
         minSubdiv: 0
@@ -148,11 +148,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 0, y: 0, z: 0}
       index: 86
-      probeCount: 3328
+      probeCount: 3264
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 52
+      bricksCount: 51
       indirectionEntryInfo:
       - positionInBricks: {x: 0, y: 0, z: 0}
         minSubdiv: 0
@@ -232,11 +232,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -1, y: 0, z: -3}
       index: 13
-      probeCount: 3392
+      probeCount: 3264
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 53
+      bricksCount: 51
       indirectionEntryInfo:
       - positionInBricks: {x: -9, y: 0, z: -27}
         minSubdiv: 0
@@ -400,11 +400,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -4, y: 0, z: -2}
       index: 34
-      probeCount: 7552
+      probeCount: 7808
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 118
+      bricksCount: 122
       indirectionEntryInfo:
       - positionInBricks: {x: -36, y: 0, z: -18}
         minSubdiv: 0
@@ -428,11 +428,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -4, y: 0, z: -1}
       index: 58
-      probeCount: 5760
+      probeCount: 5888
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 90
+      bricksCount: 92
       indirectionEntryInfo:
       - positionInBricks: {x: -36, y: 0, z: -9}
         minSubdiv: 0
@@ -470,11 +470,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -5, y: 0, z: -1}
       index: 57
-      probeCount: 2560
+      probeCount: 2624
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 40
+      bricksCount: 41
       indirectionEntryInfo:
       - positionInBricks: {x: -45, y: 0, z: -9}
         minSubdiv: 0
@@ -484,11 +484,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -5, y: 0, z: 0}
       index: 81
-      probeCount: 4800
+      probeCount: 4736
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 75
+      bricksCount: 74
       indirectionEntryInfo:
       - positionInBricks: {x: -45, y: 0, z: 0}
         minSubdiv: 0
@@ -526,11 +526,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -6, y: -1, z: 0}
       index: 72
-      probeCount: 2752
+      probeCount: 2688
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 43
+      bricksCount: 42
       indirectionEntryInfo:
       - positionInBricks: {x: -54, y: -9, z: 0}
         minSubdiv: 0
@@ -552,20 +552,6 @@ MonoBehaviour:
         maxBrickPosPlusOne: {x: 10, y: 10, z: 10}
         hasMinMax: 1
         hasOnlyBiggerBricks: 0
-    - position: {x: -6, y: -1, z: 1}
-      index: 96
-      probeCount: 128
-      minSubdiv: 1
-      indexChunkCount: 1
-      shChunkCount: 1
-      bricksCount: 2
-      indirectionEntryInfo:
-      - positionInBricks: {x: -54, y: -9, z: 9}
-        minSubdiv: 1
-        minBrickPos: {x: 0, y: 0, z: 0}
-        maxBrickPosPlusOne: {x: 10, y: 10, z: 10}
-        hasMinMax: 1
-        hasOnlyBiggerBricks: 0
     - position: {x: -6, y: 0, z: 1}
       index: 104
       probeCount: 7232
@@ -582,11 +568,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -6, y: 0, z: 2}
       index: 128
-      probeCount: 7936
+      probeCount: 8000
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 124
+      bricksCount: 125
       indirectionEntryInfo:
       - positionInBricks: {x: -54, y: 0, z: 18}
         minSubdiv: 0
@@ -596,11 +582,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -5, y: 0, z: 2}
       index: 129
-      probeCount: 10112
+      probeCount: 10176
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 2
-      bricksCount: 158
+      bricksCount: 159
       indirectionEntryInfo:
       - positionInBricks: {x: -45, y: 0, z: 18}
         minSubdiv: 0
@@ -666,11 +652,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -3, y: 0, z: 4}
       index: 179
-      probeCount: 5440
+      probeCount: 5632
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 85
+      bricksCount: 88
       indirectionEntryInfo:
       - positionInBricks: {x: -27, y: 0, z: 36}
         minSubdiv: 0
@@ -680,11 +666,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -2, y: 0, z: 4}
       index: 180
-      probeCount: 7040
+      probeCount: 7104
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 110
+      bricksCount: 111
       indirectionEntryInfo:
       - positionInBricks: {x: -18, y: 0, z: 36}
         minSubdiv: 0
@@ -694,11 +680,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -1, y: -1, z: 4}
       index: 173
-      probeCount: 2432
+      probeCount: 2368
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 38
+      bricksCount: 37
       indirectionEntryInfo:
       - positionInBricks: {x: -9, y: -9, z: 36}
         minSubdiv: 0
@@ -708,11 +694,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -1, y: 0, z: 4}
       index: 181
-      probeCount: 6144
+      probeCount: 5824
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 96
+      bricksCount: 91
       indirectionEntryInfo:
       - positionInBricks: {x: -9, y: 0, z: 36}
         minSubdiv: 0
@@ -736,11 +722,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -1, y: 0, z: 3}
       index: 157
-      probeCount: 3776
+      probeCount: 3968
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 59
+      bricksCount: 62
       indirectionEntryInfo:
       - positionInBricks: {x: -9, y: 0, z: 27}
         minSubdiv: 0
@@ -778,11 +764,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 0, y: 0, z: 3}
       index: 158
-      probeCount: 3072
+      probeCount: 3136
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 48
+      bricksCount: 49
       indirectionEntryInfo:
       - positionInBricks: {x: 0, y: 0, z: 27}
         minSubdiv: 0
@@ -820,11 +806,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -1, y: 0, z: 2}
       index: 133
-      probeCount: 3456
+      probeCount: 3328
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 54
+      bricksCount: 52
       indirectionEntryInfo:
       - positionInBricks: {x: -9, y: 0, z: 18}
         minSubdiv: 0
@@ -876,11 +862,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: -1, y: 0, z: 1}
       index: 109
-      probeCount: 3200
+      probeCount: 3264
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 50
+      bricksCount: 51
       indirectionEntryInfo:
       - positionInBricks: {x: -9, y: 0, z: 9}
         minSubdiv: 0
@@ -904,11 +890,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 0, y: 0, z: 1}
       index: 110
-      probeCount: 3200
+      probeCount: 3264
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 50
+      bricksCount: 51
       indirectionEntryInfo:
       - positionInBricks: {x: 0, y: 0, z: 9}
         minSubdiv: 0
@@ -918,13 +904,13 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
   m_SerializedPerSceneCellList:
   - sceneGUID: e41b8b86e467961428ecf198da294b6a
-    cellList: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a00000052000000480000005000000060000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
+    cellList: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a000000520000004800000050000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
   cellSharedDataAsset:
     m_AssetGUID: 068a97dbaf216ed429ac3f22672ec3ee
     m_StreamableAssetPath: APVStreamingAssets\e5d97179540428342b26bd697507245f\068a97dbaf216ed429ac3f22672ec3ee.bytes
     m_ElementSize: 8192
     m_StreamableCellDescs:
-      m_Keys: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a00000052000000480000005000000060000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
+      m_Keys: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a000000520000004800000050000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
       m_Values:
       - offset: 0
         elementCount: 1
@@ -1003,17 +989,17 @@ MonoBehaviour:
       - offset: 303104
         elementCount: 1
       - offset: 311296
+        elementCount: 2
+      - offset: 327680
+        elementCount: 2
+      - offset: 344064
         elementCount: 1
-      - offset: 319488
-        elementCount: 2
-      - offset: 335872
-        elementCount: 2
       - offset: 352256
         elementCount: 1
       - offset: 360448
-        elementCount: 1
-      - offset: 368640
         elementCount: 2
+      - offset: 376832
+        elementCount: 1
       - offset: 385024
         elementCount: 1
       - offset: 393216
@@ -1048,20 +1034,18 @@ MonoBehaviour:
         elementCount: 1
       - offset: 516096
         elementCount: 1
-      - offset: 524288
-        elementCount: 1
     m_Asset: {fileID: 4900000, guid: 068a97dbaf216ed429ac3f22672ec3ee, type: 3}
   scenarios:
     m_Keys:
     - Default
     m_Values:
-    - sceneHash: 1480928274
+    - sceneHash: 1948891443
       cellDataAsset:
         m_AssetGUID: 9595c39f4928bb344aad7f37abe37bf9
         m_StreamableAssetPath: APVStreamingAssets\e5d97179540428342b26bd697507245f\9595c39f4928bb344aad7f37abe37bf9.bytes
         m_ElementSize: 131072
         m_StreamableCellDescs:
-          m_Keys: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a00000052000000480000005000000060000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
+          m_Keys: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a000000520000004800000050000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
           m_Values:
           - offset: 0
             elementCount: 1
@@ -1140,17 +1124,17 @@ MonoBehaviour:
           - offset: 4849664
             elementCount: 1
           - offset: 4980736
+            elementCount: 2
+          - offset: 5242880
+            elementCount: 2
+          - offset: 5505024
             elementCount: 1
-          - offset: 5111808
-            elementCount: 2
-          - offset: 5373952
-            elementCount: 2
           - offset: 5636096
             elementCount: 1
           - offset: 5767168
-            elementCount: 1
-          - offset: 5898240
             elementCount: 2
+          - offset: 6029312
+            elementCount: 1
           - offset: 6160384
             elementCount: 1
           - offset: 6291456
@@ -1184,8 +1168,6 @@ MonoBehaviour:
           - offset: 8126464
             elementCount: 1
           - offset: 8257536
-            elementCount: 1
-          - offset: 8388608
             elementCount: 1
         m_Asset: {fileID: 4900000, guid: 9595c39f4928bb344aad7f37abe37bf9, type: 3}
       cellOptionalDataAsset:
@@ -1193,7 +1175,7 @@ MonoBehaviour:
         m_StreamableAssetPath: APVStreamingAssets\e5d97179540428342b26bd697507245f\86f57bd052618ff419c2aaef85500d3f.bytes
         m_ElementSize: 131072
         m_StreamableCellDescs:
-          m_Keys: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a00000052000000480000005000000060000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
+          m_Keys: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a000000520000004800000050000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
           m_Values:
           - offset: 0
             elementCount: 1
@@ -1272,17 +1254,17 @@ MonoBehaviour:
           - offset: 4849664
             elementCount: 1
           - offset: 4980736
+            elementCount: 2
+          - offset: 5242880
+            elementCount: 2
+          - offset: 5505024
             elementCount: 1
-          - offset: 5111808
-            elementCount: 2
-          - offset: 5373952
-            elementCount: 2
           - offset: 5636096
             elementCount: 1
           - offset: 5767168
-            elementCount: 1
-          - offset: 5898240
             elementCount: 2
+          - offset: 6029312
+            elementCount: 1
           - offset: 6160384
             elementCount: 1
           - offset: 6291456
@@ -1317,18 +1299,14 @@ MonoBehaviour:
             elementCount: 1
           - offset: 8257536
             elementCount: 1
-          - offset: 8388608
-            elementCount: 1
         m_Asset: {fileID: 4900000, guid: 86f57bd052618ff419c2aaef85500d3f, type: 3}
       cellProbeOcclusionDataAsset:
         m_AssetGUID: 
         m_StreamableAssetPath: APVStreamingAssets\e5d97179540428342b26bd697507245f\.bytes
         m_ElementSize: 0
         m_StreamableCellDescs:
-          m_Keys: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a00000052000000480000005000000060000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
+          m_Keys: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a000000520000004800000050000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
           m_Values:
-          - offset: 0
-            elementCount: 1
           - offset: 0
             elementCount: 1
           - offset: 0
@@ -1457,24 +1435,24 @@ MonoBehaviour:
     m_StreamableAssetPath: APVStreamingAssets\e5d97179540428342b26bd697507245f\1029c488c293588408ed68490f73fe45.bytes
     m_ElementSize: 16
     m_StreamableCellDescs:
-      m_Keys: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a00000052000000480000005000000060000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
+      m_Keys: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a000000520000004800000050000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
       m_Values:
       - offset: 0
         elementCount: 31
       - offset: 496
         elementCount: 31
       - offset: 992
-        elementCount: 50
-      - offset: 1792
-        elementCount: 52
+        elementCount: 51
+      - offset: 1808
+        elementCount: 51
       - offset: 2624
         elementCount: 31
       - offset: 3120
         elementCount: 31
       - offset: 3616
-        elementCount: 50
-      - offset: 4416
-        elementCount: 52
+        elementCount: 51
+      - offset: 4432
+        elementCount: 51
       - offset: 5248
         elementCount: 60
       - offset: 6208
@@ -1486,110 +1464,108 @@ MonoBehaviour:
       - offset: 8608
         elementCount: 32
       - offset: 9120
-        elementCount: 53
-      - offset: 9968
+        elementCount: 51
+      - offset: 9936
         elementCount: 52
-      - offset: 10800
+      - offset: 10768
         elementCount: 14
-      - offset: 11024
+      - offset: 10992
         elementCount: 82
-      - offset: 12336
+      - offset: 12304
         elementCount: 24
-      - offset: 12720
+      - offset: 12688
         elementCount: 54
-      - offset: 13584
+      - offset: 13552
         elementCount: 9
-      - offset: 13728
+      - offset: 13696
         elementCount: 89
-      - offset: 15152
+      - offset: 15120
         elementCount: 15
-      - offset: 15392
+      - offset: 15360
         elementCount: 25
-      - offset: 15792
+      - offset: 15760
         elementCount: 71
-      - offset: 16928
+      - offset: 16896
         elementCount: 40
-      - offset: 17568
-        elementCount: 118
-      - offset: 19456
+      - offset: 17536
+        elementCount: 122
+      - offset: 19488
         elementCount: 55
-      - offset: 20336
-        elementCount: 90
-      - offset: 21776
+      - offset: 20368
+        elementCount: 92
+      - offset: 21840
         elementCount: 25
-      - offset: 22176
+      - offset: 22240
         elementCount: 48
-      - offset: 22944
-        elementCount: 40
-      - offset: 23584
-        elementCount: 75
-      - offset: 24784
-        elementCount: 6
-      - offset: 24880
-        elementCount: 10
-      - offset: 25040
-        elementCount: 43
-      - offset: 25728
-        elementCount: 103
-      - offset: 27376
-        elementCount: 2
-      - offset: 27408
-        elementCount: 113
-      - offset: 29216
-        elementCount: 124
-      - offset: 31200
-        elementCount: 158
-      - offset: 33728
-        elementCount: 148
-      - offset: 36096
-        elementCount: 36
-      - offset: 36672
-        elementCount: 30
-      - offset: 37152
-        elementCount: 143
-      - offset: 39440
-        elementCount: 85
-      - offset: 40800
-        elementCount: 110
-      - offset: 42560
-        elementCount: 38
-      - offset: 43168
-        elementCount: 96
-      - offset: 44704
+      - offset: 23008
         elementCount: 41
-      - offset: 45360
-        elementCount: 59
-      - offset: 46304
+      - offset: 23664
+        elementCount: 74
+      - offset: 24848
+        elementCount: 6
+      - offset: 24944
+        elementCount: 10
+      - offset: 25104
+        elementCount: 42
+      - offset: 25776
+        elementCount: 103
+      - offset: 27424
+        elementCount: 113
+      - offset: 29232
+        elementCount: 125
+      - offset: 31232
+        elementCount: 159
+      - offset: 33776
+        elementCount: 148
+      - offset: 36144
+        elementCount: 36
+      - offset: 36720
+        elementCount: 30
+      - offset: 37200
+        elementCount: 143
+      - offset: 39488
+        elementCount: 88
+      - offset: 40896
+        elementCount: 111
+      - offset: 42672
+        elementCount: 37
+      - offset: 43264
+        elementCount: 91
+      - offset: 44720
+        elementCount: 41
+      - offset: 45376
+        elementCount: 62
+      - offset: 46368
         elementCount: 29
-      - offset: 46768
+      - offset: 46832
         elementCount: 3
-      - offset: 46816
-        elementCount: 48
-      - offset: 47584
+      - offset: 46880
+        elementCount: 49
+      - offset: 47664
         elementCount: 4
-      - offset: 47648
+      - offset: 47728
         elementCount: 31
-      - offset: 48144
-        elementCount: 54
-      - offset: 49008
+      - offset: 48224
+        elementCount: 52
+      - offset: 49056
         elementCount: 34
-      - offset: 49552
+      - offset: 49600
         elementCount: 54
-      - offset: 50416
+      - offset: 50464
         elementCount: 31
-      - offset: 50912
-        elementCount: 50
-      - offset: 51712
+      - offset: 50960
+        elementCount: 51
+      - offset: 51776
         elementCount: 31
-      - offset: 52208
-        elementCount: 50
+      - offset: 52272
+        elementCount: 51
     m_Asset: {fileID: 4900000, guid: 1029c488c293588408ed68490f73fe45, type: 3}
   cellSupportDataAsset:
     m_AssetGUID: 81972b2119ee6184aa65e717205bf4a0
     m_StreamableAssetPath: APVStreamingAssets\e5d97179540428342b26bd697507245f\81972b2119ee6184aa65e717205bf4a0.bytes
     m_ElementSize: 163840
     m_StreamableCellDescs:
-      m_Keys: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a00000052000000480000005000000060000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
+      m_Keys: 350000004d0000003d00000055000000360000004e0000003e000000560000001d000000250000001e00000026000000050000000d000000040000001c0000000c00000024000000030000001b0000000b00000023000000020000001a0000000a00000022000000320000003a000000310000004900000039000000510000004a000000520000004800000050000000680000008000000081000000820000009a000000830000009b000000b3000000b4000000ad000000b5000000950000009d00000096000000ae0000009e000000b60000007d000000850000007e00000086000000650000006d000000660000006e000000i
       m_Values:
       - offset: 0
         elementCount: 1
@@ -1668,17 +1644,17 @@ MonoBehaviour:
       - offset: 6062080
         elementCount: 1
       - offset: 6225920
+        elementCount: 2
+      - offset: 6553600
+        elementCount: 2
+      - offset: 6881280
         elementCount: 1
-      - offset: 6389760
-        elementCount: 2
-      - offset: 6717440
-        elementCount: 2
       - offset: 7045120
         elementCount: 1
       - offset: 7208960
-        elementCount: 1
-      - offset: 7372800
         elementCount: 2
+      - offset: 7536640
+        elementCount: 1
       - offset: 7700480
         elementCount: 1
       - offset: 7864320
@@ -1712,8 +1688,6 @@ MonoBehaviour:
       - offset: 10158080
         elementCount: 1
       - offset: 10321920
-        elementCount: 1
-      - offset: 10485760
         elementCount: 1
     m_Asset: {fileID: 4900000, guid: 81972b2119ee6184aa65e717205bf4a0, type: 3}
   chunkSizeInBricks: 128

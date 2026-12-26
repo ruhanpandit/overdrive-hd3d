@@ -171,13 +171,17 @@ def cabin(c, body_ref, S):
         p.add(box((0.055 if i else 0.075, 0.012, 0.11), (sx + px, yd + 0.38, zf + 0.13), 0.004, 'Metal', rot=(-0.35, 0, 0))); p.add(tube([(sx + px, yd + 0.38, zf + 0.15), (sx + px, yd + 0.48, zf + 0.3)], 0.008, 8, 'Trim'))
     return p
 
-def headliner(ref_body, zmin, y0, y1):
-    """The inside faces of pillars and roof, from what is left of the body after the glass is out."""
-    q = ref_body.copy()
-    drop = [f for f in q.bm.faces if not (f.calc_center_median().z > zmin and y0 < f.calc_center_median().y < y1)]
-    bmesh.ops.delete(q.bm, geom=drop, context='FACES'); q.bm.normal_update()
-    q.offset(-0.016); bmesh.ops.reverse_faces(q.bm, faces=q.bm.faces); q.bm.normal_update()
-    q.slots = ['Alcantara']; q.paint(q.bm.faces, 'Alcantara')
+def headliner(S, zmin, y0, y1, holes, inset=0.03):
+    """The lining of pillars and roof: the smooth, uncut skin moved inwards, with the glass areas cut out of it."""
+    q = grid_mesh(S, 'Alcantara')
+    if sum(f.normal.dot(f.calc_center_median() - Vector((0, 0, 0.5))) for f in q.bm.faces) < 0: bmesh.ops.reverse_faces(q.bm, faces=q.bm.faces); q.bm.normal_update()
+    box_ = lambda P: np.maximum(zmin - P[:, 2], np.maximum(y0 - P[:, 1], P[:, 1] - y1))
+    def trim(f, mask=None, inside=True):
+        q.cut(f, mask); g = q.pick(f if inside else (lambda P: -f(P)), mask); bmesh.ops.delete(q.bm, geom=g, context='FACES')
+        bmesh.ops.delete(q.bm, geom=[v for v in q.bm.verts if not v.link_faces], context='VERTS'); q.bm.normal_update()
+    trim(box_, inside=False)
+    for f, mask in holes: trim(lambda P, f=f: f(P) + 0.006, mask)
+    q.offset(-inset); bmesh.ops.reverse_faces(q.bm, faces=q.bm.faces); q.bm.normal_update(); q.solidify(0.018)
     return q
 
 
@@ -289,7 +293,7 @@ def plate(y, z, label, tilt=0.0, face=-1):
     """Number plate, centred. face -1 is the tail."""
     p = box((0.42, 0.006, 0.105), (0, 0, 0), 0.004, 'Plate')
     r = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))) if face < 0 else Matrix(((-1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
-    p.add(text(label, 0.082, 0.0008, 'Gap', Matrix.Translation((0, face * 0.0035, 0)) @ r, 1.08)); p.add(box((0.445, 0.008, 0.128), (0, -face * 0.004, 0), 0.004, 'Trim'))
+    p.add(text(label, 0.064, 0.0008, 'Gap', Matrix.Translation((0, face * 0.0035, 0)) @ r, 1.08)); p.add(box((0.445, 0.008, 0.128), (0, -face * 0.004, 0), 0.004, 'Trim'))
     return p.move(Matrix.Translation((0, y, z)) @ Matrix.Rotation(tilt, 4, 'X'))
 
 def badge(label, size, ref, z, spacing=1.5):

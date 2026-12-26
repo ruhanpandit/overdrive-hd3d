@@ -36,7 +36,7 @@ namespace Overdrive.Game
         /// <summary>Gives this car its own copies of the materials that change while driving.</summary>
         public void Setup(Color? paint, float wet, float dirt, bool lampsOn, bool player, bool ghost = false)
         {
-            string[] unique = { "Paint", "Paint2", "LampRed", "LampWhite", "Disc", "LensRed", "Glass", "ScreenCluster", "ScreenCentre" };
+            string[] unique = { "Paint", "Paint2", "LampRed", "LampWhite", "Disc", "LensRed", "Glass", "DashCluster", "DashCentre" };
             foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
             {
                 Material[] m = r.sharedMaterials; bool any = false;
@@ -52,7 +52,7 @@ namespace Overdrive.Game
             foreach (string n in new[] { "Paint", "Paint2" }) if (own.TryGetValue(n, out Material q)) { q.SetFloat(Drops, wet); q.SetFloat(Dirt, dirt); }
             if (own.TryGetValue("Glass", out Material g)) g.SetFloat(Drops, wet);
             if (own.TryGetValue("LampWhite", out Material w)) w.SetColor(Glow, new Color(1, 0.97f, 0.92f) * (lampsOn ? 9000 : 900));
-            foreach (string n in new[] { "ScreenCluster", "ScreenCentre" }) if (own.TryGetValue(n, out Material d)) d.SetColor(Glow, Color.white * (lampsOn ? 2.6f : 260));
+            foreach (string n in new[] { "DashCluster", "DashCentre" }) if (own.TryGetValue(n, out Material d)) d.SetColor(Glow, Color.white * (lampsOn ? 2.6f : 260));
             if (headlight) { headlight.enabled = lampsOn; if (!player) headlight.shadows = LightShadows.None; }
             if (tailLight) tailLight.enabled = lampsOn;
             night = lampsOn; Remember();
@@ -107,7 +107,7 @@ namespace Overdrive.Game
             if (own.TryGetValue("Disc", out Material disc)) { float h = Mathf.Max(0, brakeHeat - 0.18f) / 0.82f; disc.SetColor(Glow, new Color(1, 0.16f + 0.22f * h, 0.02f + 0.03f * h) * (h * h * 420)); }
             if (own.TryGetValue("LampRed", out Material red)) red.SetColor(Glow, new Color(1, 0.035f, 0.012f) * Mathf.Lerp(night ? 260 : 60, 3400, brakeLamp));
             if (own.TryGetValue("LensRed", out Material lens)) lens.SetColor(Glow, new Color(1, 0.02f, 0.01f) * Mathf.Lerp(night ? 7 : 1, 90, brakeLamp));
-            if (tailLight && tailLight.enabled) tailLight.intensity = Mathf.Lerp(2.2f, 26, brakeLamp);
+            if (tailLight && tailLight.enabled) tailLight.intensity = Mathf.Lerp(1.4f, 11, brakeLamp);
         }
         /// <summary>Parked, with the front wheels turned.</summary>
         public void Rest(float degrees) { Remember(); for (int i = 0; i < 4; i++) { steer[i].localPosition = wheelRest4[i] - Vector3.up * 0.011f; steer[i].localRotation = Quaternion.Euler(0, i < 2 ? degrees : 0, 0); } }

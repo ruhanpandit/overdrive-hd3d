@@ -39,7 +39,7 @@ def dress(c, body, ref, S):
     lights.add(light_strip([ref.top(x, y) for x, y in ((0.56, 1.975), (0.70, 1.935), (0.80, 1.895), (0.90, 1.815), (0.975, 1.735), (0.98, 1.665))], ref, 0.02, 0.0055))
     for x, y in ((0.66, 1.90), (0.765, 1.85), (0.86, 1.775)):
         q = ref.top(x, y); lights.add(projector((q.x, q.y, q.z - 0.052), (0.05, 1, -0.02), 0.027))
-    tail = shape([(0.0, 0.795), (0.4, 0.80), (1.055, 0.81), (1.10, 0.745), (1.0, 0.735), (0.4, 0.755), (0.0, 0.755)], FRONT, 0.008)
+    tail = shape(sym([(0.0, 0.797), (0.4, 0.80), (1.055, 0.81), (1.10, 0.745), (1.0, 0.735), (0.4, 0.755), (0.0, 0.754)]), FRONT, 0.008)
     lens, bowl = lamp(body, tail, rear_mask, 'LensRed', 0.045, (0, 1, 0)); lights.add(lens); lights.add(bowl)
     lights.add(light_strip([ref.aft(x, z) for x, z in ((0.0, 0.776), (0.3, 0.777), (0.6, 0.778), (0.85, 0.778), (1.0, 0.775), (1.05, 0.772))], ref, 0.016, 0.0065, 'LampRed', 40))
     # ---- openings
@@ -98,7 +98,7 @@ def dress(c, body, ref, S):
     trim.add(wing(0.98, -2.02, 1.115, 0.27, 0.13, 0.10, 0.52, (-2.03, -2.22, 0.90)))
     whole = Part(material='Trim'); whole.add(wipers(ref, [((-0.42, 1.0), (0.12, 0.62)), ((0.22, 1.03), (0.50, 0.70))]))
     whole.add(plate(ref.aft(0.2, 0.575).y - 0.012, 0.575, 'OD 01 ZNR')); whole.add(badge('ZENRA', 0.052, ref, 0.695)); c['whole'] = whole
-    inner = headliner(body, 0.80, -0.62, 1.05)
+    inner = headliner(S, 0.76, -0.62, 1.05, [(screen, lambda P, N: (P[:, 2] > 0.6) & (N[:, 2] > 0.1)), (door_glass, side_mask), (engine, top_mask)])
     return finish(c, body, ref, S, glass, lights, trim, dark, inner)
 
 def finish(c, body, ref, S, glass, lights, trim, dark, inner):

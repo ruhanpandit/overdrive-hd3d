@@ -59,12 +59,14 @@ namespace Overdrive.Game
         private bool reload;
         private void EnterGarage(Action page) { garage = FindAnyObjectByType<GarageStage>(); garage.Begin(this); ApplyCamera(garage.Cam.GetComponent<HDAdditionalCameraData>(), Store.Data.settings); garage.Show(Store.Data.car); Audio.Music("menu"); page(); }
         public void ShowCar(string id) { if (garage) garage.Show(id); }
+        /// <summary>The AI drives the player's car: used by tests.</summary>
+        public static bool AutoDrive;
         public void Launch() { TrackDef t = Sim.Tracks.ById(Store.Data.track); garage = null; Begin(Load(t.Id, t.Name, BeginRace)); }
         private void Begin(IEnumerator e) { if (!Busy) StartCoroutine(e); }
         private void BeginRace()
         {
             foreach (UnityEngine.Camera c in FindObjectsByType<UnityEngine.Camera>()) c.gameObject.SetActive(false); SaveData d = Store.Data; TrackDef t = Sim.Tracks.ById(d.track); Runner = new GameObject("Race").AddComponent<RaceRunner>(); ignore = 0; Input.Mute(true);
-            Runner.Begin(this, new RaceOptions { Track = t, Mode = Mode, PlayerCar = d.car, Difficulty = d.strength, Bot = Bench.On, Laps = Mode == RaceMode.Race ? Bench.Laps : 0, Damage = Mode == RaceMode.Race ? d.settings.Damage : DamageLevel.Off, Seed = Seed ?? (uint)UnityEngine.Random.Range(1, int.MaxValue) }); Hud.Visible = true; Audio.Music(t.Theme.ToString().ToLowerInvariant()); GC.Collect();
+            Runner.Begin(this, new RaceOptions { Track = t, Mode = Mode, PlayerCar = d.car, Difficulty = d.strength, Bot = Bench.On || AutoDrive, Laps = Mode == RaceMode.Race ? Bench.Laps : 0, Damage = Mode == RaceMode.Race ? d.settings.Damage : DamageLevel.Off, Seed = Seed ?? (uint)UnityEngine.Random.Range(1, int.MaxValue) }); Hud.Visible = true; Audio.Music(t.Theme.ToString().ToLowerInvariant()); GC.Collect();
         }
         public void Restart() { TrackDef t = Sim.Tracks.ById(Store.Data.track); Begin(Load(t.Id, t.Name, BeginRace)); }
         public void Leave() => Leave(() => Menus.Start());

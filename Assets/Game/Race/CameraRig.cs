@@ -1,5 +1,6 @@
 using Overdrive.Sim;
 using UnityEngine;
+using UnityEngine.Rendering.HighDefinition;
 
 namespace Overdrive.Game
 {
@@ -10,6 +11,23 @@ namespace Overdrive.Game
     {
         public Camera Cam; public CameraMode Mode; public float Shake = 1; public float Trauma;
         private float yaw, height, slope, pull, fov = 58, time, headX, headZ, headPitch, tilt; private bool fresh = true; private Location where;
+
+        private MeshRenderer lens; private Light[] cabin;
+        /// <summary>Drops on the lens in the rain, and a little light inside the car for the cockpit view.</summary>
+        public void Fit(CarView car, TrackInfo info)
+        {
+            if (info.rain > 0 && Resources.Load<Material>("Fx/LensRain") is Material m)
+            {
+                var g = GameObject.CreatePrimitive(PrimitiveType.Quad); Destroy(g.GetComponent<Collider>()); g.name = "Lens"; g.transform.SetParent(transform, false); g.transform.localPosition = new Vector3(0, 0, 0.2f); lens = g.GetComponent<MeshRenderer>(); lens.sharedMaterial = m; lens.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            float k = Mathf.Pow(2, info.exposure - 2); Light L(Vector3 at, Color c, float cd) { var g = new GameObject("Cabin light"); g.transform.SetParent(car.body, false); g.transform.localPosition = at; var h = g.AddHDLight(LightType.Point); Light l = g.GetComponent<Light>(); l.lightUnit = UnityEngine.Rendering.LightUnit.Candela; l.intensity = cd * k; l.range = 1.5f; l.color = c; l.useColorTemperature = false; l.shapeRadius = 0.12f; h.affectsVolumetric = false; h.EnableShadows(false); l.enabled = false; return l; }
+            cabin = new[] { L(car.eye + new Vector3(0.36f, 0.02f, 0.25f), new Color(1, 0.86f, 0.7f), 4), L(car.eye + new Vector3(0.3f, -0.36f, 0.42f), new Color(0.75f, 0.87f, 1), 0.35f) };
+        }
+        private void LateUpdate()
+        {
+            if (cabin != null) foreach (Light l in cabin) if (l) l.enabled = Mode == CameraMode.Cockpit;
+            if (!lens) return; lens.enabled = Mode != CameraMode.Cockpit; float h = 2 * 0.2f * Mathf.Tan(Cam.fieldOfView * 0.5f * Mathf.Deg2Rad) * 1.02f; lens.transform.localScale = new Vector3(h * Cam.aspect, h, 1);
+        }
 
         public void Snap() { fresh = true; Trauma = 0; }
         public void Bump(float a) => Trauma = Mathf.Min(1, Trauma + a);

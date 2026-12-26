@@ -57,7 +57,7 @@ namespace Overdrive.EditorTools
             S("lightProbeSystem", 1); S("probeVolumeMemoryBudget", 512); S("probeVolumeSHBands", 1); S("supportRayTracing", false);
             S("supportShadowMask", true); S("supportHighQualityLineRendering", false); S("supportComputeThickness", false);
             S("lightLoopSettings.skyReflectionSize", q >= 2 ? 512 : 256); S("lightLoopSettings.maxPunctualLightsOnScreen", 512); S("lightLoopSettings.maxAreaLightsOnScreen", 16);
-            S("lightLoopSettings.maxDirectionalLightsOnScreen", 2); S("lightLoopSettings.maxCubeReflectionOnScreen", 32); S("lightLoopSettings.reflectionProbeTexCacheSize", (4096 << 16) | 2048); S("lightLoopSettings.maxPlanarReflectionOnScreen", 1);
+            S("lightLoopSettings.maxDirectionalLightsOnScreen", 2); S("lightLoopSettings.maxCubeReflectionOnScreen", 32); S("lightLoopSettings.reflectionProbeTexCacheSize", (8192 << 16) | 4096); S("lightLoopSettings.maxPlanarReflectionOnScreen", 1);
             S("lightLoopSettings.maxDecalsOnScreen", 512); S("lightLoopSettings.maxLightsPerClusterCell", 24);
             S("lightLoopSettings.maxLocalVolumetricFogSize", 32); S("lightLoopSettings.maxLocalVolumetricFogOnScreen", 16);
             int atlas = q == 0 ? 1024 : q == 3 ? 4096 : 2048;
