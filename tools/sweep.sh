@@ -1,0 +1,8 @@
+#!/bin/sh
+# tools/sweep.sh: in play mode, freezes the race and prints the GPU ms saved by turning off each feature.
+cd "$(dirname "$0")/.."; e() { tools/e.sh 30 "$1"; }
+H='var cam = UnityEngine.Camera.main; var h = cam.GetComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalCameraData>(); var t = typeof(UnityEngine.Rendering.HighDefinition.HDRenderPipeline).Assembly.GetType("UnityEngine.Rendering.HighDefinition.HDProfileId"); var g = typeof(UnityEngine.Rendering.ProfilingSampler).GetMethod("Get").MakeGenericMethod(t); var s = (UnityEngine.Rendering.ProfilingSampler)g.Invoke(null, new object[]{System.Enum.Parse(t,"HDRenderPipelineRenderCamera")}); s.enableRecording = true;'
+read_() { r=""; for i in 1 2 3 4 5; do r="$r $(e "$H return s.gpuElapsedTime.ToString(\"F2\");")"; done; echo $r | tr ' ' '\n' | sort -n | sed -n 3p; }
+set_() { e "$H h.customRenderingSettings = true; var f = UnityEngine.Rendering.HighDefinition.FrameSettingsField.$1; h.renderingPathCustomFrameSettingsOverrideMask.mask[(uint)f] = $2; h.renderingPathCustomFrameSettings.SetEnabled(f, false); return \"\";" >/dev/null; }
+e 'UnityEngine.Time.timeScale = 0; return "";' >/dev/null; sleep 1; read_ >/dev/null; b=$(read_); echo "all on $b"
+for f in ${1:-AtmosphericScattering Volumetrics ShadowMaps ContactShadows SSR SSAO TransparentObjects ReflectionProbe AdaptiveProbeVolume Postprocess Decals MotionVectors SubsurfaceScattering ScreenSpaceShadows Refraction Distortion LensDistortion MotionBlur DepthOfField Bloom ReprojectionForVolumetrics}; do set_ $f true; sleep 0.6; v=$(read_); set_ $f false; echo "$f $(python -c "print(round($b-$v,2))")"; done; echo "all on again $(read_)"; e 'UnityEngine.Time.timeScale = 1; return "";' >/dev/null

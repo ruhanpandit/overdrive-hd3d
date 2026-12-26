@@ -22,3 +22,7 @@ sheet(smoke, 512, 'Smoke'); sheet(spray, 512, 'Spray')
 # Rubber: streaks along the direction of travel, thin at the edges.
 n = 256; u = np.linspace(-1, 1, n)[None]; streak = np.repeat(rng.random((1, n)), n, 0); streak = np.asarray(Image.fromarray((streak * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.4)), np.float32) / 255; grain = rng.random((n, n)); a = np.clip((1 - np.abs(u) ** 6) * (.35 + streak * .9) - grain * .25, 0, 1)
 Image.fromarray((np.dstack([np.full((n, n), .5)] * 3 + [a]) * 255).astype(np.uint8), 'RGBA').save(O + 'Skid_BC.png')
+
+# What a car keeps the light from: dark in the middle, soft at the edge. The quad is 0.25 m wider than the car all round.
+n = 256; v, u = np.mgrid[0:n, 0:n] / (n - 1) * 2 - 1; X, Y = np.abs(u) * 1.27, np.abs(v) * 2.55; d = np.hypot(np.maximum(X - .92, 0), np.maximum(Y - 2.15, 0)); a = np.clip(1 - d / .34, 0, 1); a = a * a * (3 - 2 * a)
+Image.fromarray((np.dstack([np.ones((n, n))] * 3 + [a]) * 255).astype(np.uint8), 'RGBA').save(O + 'Under_BC.png')

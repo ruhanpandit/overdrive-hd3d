@@ -75,6 +75,7 @@ def export(cid, obs, path):
         if o.name.endswith('_L'): bpy.data.objects.remove(o)
     ratios = {'Body': (1, .45, .16, .05), 'Interior': (.55, .22, .08, 0), 'Trim': (.6, .26, .12, .04), 'Fittings': (1, .3, .08, 0), 'Liner': (1, .4, .2, 0), 'Lights': (1, .5, .2, .1),
               'Glass': (1, .5, .2, .08), 'Dark': (1, .5, .25, .1), 'SteeringWheel': (1, .3, 0, 0), 'Wheel_front': (.64, .3, .12, .04), 'Wheel_rear': (.64, .3, .12, .04), 'Caliper_front': (1, .4, 0, 0), 'Caliper_rear': (1, .4, 0, 0)}
+    ratios.update(importlib.import_module(cid).SPEC.get('ratios', {}))
     total = [0, 0, 0, 0]; out = []
     for n, o in names.items():
         for lod, r in enumerate(ratios[n]):

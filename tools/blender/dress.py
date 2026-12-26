@@ -57,8 +57,7 @@ def opening(body, f, mask, depth, direction, lip='Trim', lipdepth=0.05):
     g = body.split(f, mask, 'Gap'); g.slots = ['Gap']
     body.rim(f, 0.014, material='Paint', tol=0.004)
     d = Vector(direction).normalized()
-    edges = [e for e in g.bm.edges if e.is_boundary]
-    for v in g.bm.verts: pass
+    edges = [e for e in g.bm.edges if e.is_boundary and max(abs(v.co.x) for v in e.verts) > 1e-4]  # not the mirror seam
     r = bmesh.ops.extrude_edge_only(g.bm, edges=edges)['geom']
     new = {v for v in r if isinstance(v, bmesh.types.BMVert)}
     for v in g.bm.verts:
@@ -135,7 +134,7 @@ def cabin(c, body_ref, S):
     for x in np.linspace(-w - 0.06, w + 0.06, 15):
         hump = 0.045 * math.exp(-((x + k['seat_x']) / 0.19) ** 2); edge = 0.06 * (abs(x) / w) ** 3
         yy = yd - edge * 0.5
-        net.append([(x, y, z) for y, z in ((min(yd + 0.62, k.get('dash_end', 9)), zd - 0.10), (yd + 0.24, zd - 0.02), (yd + 0.12, zd + 0.01 + hump), (yy + 0.015, zd + 0.012 + hump), (yy - 0.022, zd - 0.012 + hump), (yy + 0.03, zd - 0.05), (yy + 0.075, zd - 0.14), (yy + 0.03, zd - 0.185), (yy + 0.05, zd - 0.26), (yy + 0.22, zd - 0.33), (yy + 0.4, zd - 0.36))])
+        net.append([(x, y, z) for y, z in ((min(yd + 0.62, k.get('dash_end', 9)), zd - 0.10 + k.get('dash_rise', 0)), (yd + 0.24, zd - 0.02 + k.get('dash_rise', 0) * 0.4), (yd + 0.12, zd + 0.01 + hump), (yy + 0.015, zd + 0.012 + hump), (yy - 0.022, zd - 0.012 + hump), (yy + 0.03, zd - 0.05), (yy + 0.075, zd - 0.14), (yy + 0.03, zd - 0.185), (yy + 0.05, zd - 0.26), (yy + 0.22, zd - 0.33), (yy + 0.4, zd - 0.36))])
     d = grid_mesh(loft(net, 90, 44, False), 'Leather')
     if sum(f.normal.z for f in d.bm.faces if f.calc_center_median().z > zd - 0.02) < 0: bmesh.ops.reverse_faces(d.bm, faces=d.bm.faces)
     d.bm.normal_update()
@@ -314,3 +313,29 @@ def drape(g, ref, how, inset):
     g.bm.normal_update()
     if how == 'aft': g.move(Matrix.Identity(4))
     return g
+
+def line(points, half, plane=SIDE):
+    """A band along an open polyline, as an outline function."""
+    A = np.asarray(points, float); B = A[1:]; A = A[:-1]; D = B - A; L = (D ** 2).sum(1)
+    def f(P):
+        p = np.asarray(P)[:, list(plane)]; w = p[:, None] - A[None]; t = np.clip((w * D[None]).sum(2) / L, 0, 1); return np.sqrt(((w - t[..., None] * D[None]) ** 2).sum(2)).min(1) - half
+    return f
+
+def flares(ref, c, r=0.03, grow=0.035, material='Trim'):
+    """Wheel arch mouldings that follow the skin."""
+    p = Part(material=material)
+    for k in ('front', 'rear'):
+        h = c[k]; R = h['r'] + h.get('gap', 0.045) + grow; pts = []
+        for t in np.linspace(-0.10, math.pi + 0.10, 40):
+            y, z = h['y'] + math.cos(t) * R, h['z'] + 0.012 + math.sin(t) * R; q = ref.side(y, z)
+            if q: pts.append((q.x + r * 0.15, y, z))
+        p.add(tube(pts, r, 10, material, scale=(1.0, 1.25)))
+    return p
+
+def slats(ref, how, xs, z, h, w, d, inset, material='Chrome', lean=0.0):
+    """Upright bars that follow a grille opening."""
+    p = Part(material=material)
+    for x in xs:
+        q = getattr(ref, how)(x, z)
+        if q: p.add(box((w, d, h), (x, q.y + (-inset if how == 'fore' else inset), z), min(w, d) * 0.3, material, rot=(lean, 0, 0)))
+    return p
