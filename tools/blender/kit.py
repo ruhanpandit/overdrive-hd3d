@@ -51,6 +51,11 @@ def standard_materials(paint=(0.35, 0.02, 0.03)):
     mat('Stitch', (0.45, 0.05, 0.04), 0, 0.8)
     mat('Belt', (0.35, 0.02, 0.02), 0, 0.75)
     mat('Screen', (0.05, 0.12, 0.2), 0, 0.1, 0, 1.2)
+    mat('Carpet', (0.012, 0.012, 0.013), 0, 0.95)
+    mat('Frit', (0.006, 0.006, 0.006), 0, 0.12)
+    mat('ScreenCluster', (0.05, 0.12, 0.2), 0, 0.1, 0, 0.8)
+    mat('ScreenCentre', (0.05, 0.12, 0.2), 0, 0.1, 0, 0.8)
+    mat('Mirror', (0.8, 0.8, 0.8), 1, 0.02)
     mat('Plate', (0.8, 0.8, 0.78), 0, 0.4)
 
 # ---------------------------------------------------------------- surfaces
@@ -116,6 +121,33 @@ def grid_mesh(S, material, flip=False):
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
     bmesh.ops.dissolve_degenerate(bm, dist=1e-6, edges=bm.edges)
     return Part(bm, material)
+
+class Reference:
+    """The uncut surface, for its exact normals. Covers the right half, and answers for the left by symmetry."""
+    def __init__(self, S, flip=False):
+        from mathutils.bvhtree import BVHTree
+        n = np.cross(np.gradient(S, axis=0), np.gradient(S, axis=1)); n /= np.linalg.norm(n, axis=2, keepdims=True) + 1e-12
+        if flip: n = -n
+        a, b = S.shape[:2]; V = S.reshape(-1, 3); self.N = n.reshape(-1, 3); self.V = V; F = []
+        for i in range(a - 1):
+            for j in range(b - 1):
+                q = i * b + j; F += [(q, q + b, q + b + 1), (q, q + b + 1, q + 1)]
+        self.F = F; self.tree = BVHTree.FromPolygons([tuple(v) for v in V], F, all_triangles=True)
+    def hit(self, at, d):
+        p = self.tree.ray_cast(Vector(at), Vector(d).normalized())[0]
+        return p
+    def top(self, x, y): return self.hit((x, y, 3), (0, 0, -1))
+    def side(self, y, z): return self.hit((3, y, z), (-1, 0, 0))
+    def fore(self, x, z): return self.hit((x, 6, z), (0, -1, 0))
+    def aft(self, x, z): return self.hit((x, -6, z), (0, 1, 0))
+    def normal(self, co):
+        side = -1 if co.x < 0 else 1
+        p, _, i, d = self.tree.find_nearest((co.x * side, co.y, co.z))
+        if p is None: return None, 9
+        ids = self.F[i]; A = self.V[list(ids)]; w = 1 / (np.linalg.norm(A - np.array(p), axis=1) + 1e-6)
+        n = (self.N[list(ids)] * w[:, None]).sum(0); n /= np.linalg.norm(n) + 1e-12
+        if abs(co.x) < 1e-5: n[0] = 0; n /= np.linalg.norm(n) + 1e-12
+        return Vector((n[0] * side, n[1], n[2])), d
 
 # ---------------------------------------------------------------- outlines
 
@@ -199,11 +231,17 @@ class Part:
                 value[v] = 0.0; good[v] = True
         for face in list(bm.faces):
             z = [v for v in face.verts if value.get(v) == 0.0 and good[v]]
-            if len(z) != 2 or len(face.verts) < 4: continue
-            if any(z[1] in e.verts for e in z[0].link_edges): continue
+            if len(z) < 2 or len(face.verts) < 4: continue
             if not (any(value[v] > 0 for v in face.verts) and any(value[v] < 0 for v in face.verts)): continue
-            try: bmesh.utils.face_split(face, z[0], z[1])
-            except ValueError: pass
+            loop = list(face.verts); n = len(loop); best = None
+            for i in range(n):
+                for j in range(i + 2, n):
+                    if (i == 0 and j == n - 1) or loop[i] not in z or loop[j] not in z: continue
+                    A = [value[v] for v in loop[i + 1:j]]; B = [value[v] for v in loop[j + 1:] + loop[:i]]
+                    if (max(A) <= 0 and min(B) >= 0) or (min(A) >= 0 and max(B) <= 0): best = (loop[i], loop[j])
+            if best:
+                try: bmesh.utils.face_split(face, *best)
+                except ValueError: pass
         bm.normal_update()
 
     def pick(self, f, mask=None):
@@ -297,9 +335,10 @@ class Part:
     def add(self, other):
         me = bpy.data.meshes.new('t'); other.bm.to_mesh(me)
         remap = [self.slot(n) for n in other.slots]
-        start = len(self.bm.faces); self.bm.from_mesh(me); bpy.data.meshes.remove(me)
-        self.bm.faces.ensure_lookup_table()
-        for x in self.bm.faces[start:]: x.material_index = remap[x.material_index]
+        old = set(self.bm.faces); self.bm.from_mesh(me); bpy.data.meshes.remove(me)
+        # Blender reuses freed slots, so new faces are not always last.
+        for x in self.bm.faces:
+            if x not in old: x.material_index = remap[x.material_index]
         return self
 
     def move(self, m):
@@ -320,15 +359,28 @@ class Part:
 
     def tris(self): return sum(len(f.verts) - 2 for f in self.bm.faces)
 
-    def object(self, name, sharp=35, parent=None):
+    def object(self, name, sharp=35, parent=None, ref=None):
+        """ref: a Reference surface. Normals near it are taken from it, so cuts leave no trace in reflections."""
         bmesh.ops.triangulate(self.bm, faces=[f for f in self.bm.faces if len(f.verts) > 4])
         self.bm.normal_update()
         for f in self.bm.faces: f.smooth = True
         lim = math.radians(sharp)
         for e in self.bm.edges:
             e.smooth = not (len(e.link_faces) != 2 or e.calc_face_angle(0) > lim or e.link_faces[0].material_index != e.link_faces[1].material_index and e.calc_face_angle(0) > 0.12)
+        uv = self.bm.loops.layers.uv.new('UVMap')
+        for f in self.bm.faces:
+            n = f.normal; a = max(range(3), key=lambda k: abs(n[k]))
+            for l in f.loops:
+                c = l.vert.co; l[uv].uv = ((c.y, c.z), (c.x, c.z), (c.x, c.y))[a]
         me = bpy.data.meshes.new(name); self.bm.to_mesh(me); self.bm.free()
         for s in self.slots: me.materials.append(mat(s))
+        if ref:
+            normals = [Vector(c.vector) for c in me.corner_normals]
+            for poly in me.polygons:
+                for li in poly.loop_indices:
+                    n, d = ref.normal(me.vertices[me.loops[li].vertex_index].co)
+                    if n and d < 0.006 and n.dot(poly.normal) > 0.93: normals[li] = n
+            me.normals_split_custom_set([tuple(n) for n in normals])
         ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob)
         if parent: ob.parent = parent
         return ob
