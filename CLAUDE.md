@@ -11,6 +11,11 @@ Unity 6000.7.1f1, HDRP 17.7, Input System. A realistic remake of the web game in
 - Never edit scene or prefab files as text. Generate them from editor code (`Assets/Editor`) so they can be rebuilt.
 - Auto tick was off before this work: set it back with `editor set_auto_tick --enabled false` when finished.
 
+- `tools/editor.sh` starts the Editor. `tools/build.sh`, then `tools/build.sh wait`, makes the game (3 to 10 min). After a build the Editor has an empty scene open: open a track before testing in play mode.
+- `tools/bench.sh <track> <quality 0-3> <seconds> <dlss 0-3>` and `tools/flow.sh keys|pad` test the build. `tools/check.sh <track> <round>` takes the realism pictures (`CAR=`, `OUT=` for a car). `tools/bake.sh <Theme>` rebuilds a track.
+- `Drive.To` hands the player's car to the AI (`Race.Bot`). Switch that off before testing input.
+- `tools/trace_build.sh` then `tools/states.sh` record GPU pipeline states, which only development builds can do.
+
 ## Layout
 - `Assets/Sim`: plain C# port of `overdrive/src/sim`, no Unity types, 120 Hz, no allocations per step. Do not tune it: tests compare it with the web version.
 - `tools/reference`: exports reference runs from the web version (`node tools/reference/export.mjs`).

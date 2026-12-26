@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Overdrive.Sim;
 using UnityEngine;
@@ -39,7 +40,7 @@ namespace Overdrive.Game
         public void SettingsChanged() => SettingsChanged(false);
         private void SettingsChanged(bool first)
         {
-            Settings s = Store.Data.settings; if (QualitySettings.GetQualityLevel() != s.quality) QualitySettings.SetQualityLevel(s.quality, true); QualitySettings.vSyncCount = s.vsync && !Bench.On ? 1 : 0; Audio.Volumes(s); blur.intensity.value = s.motionBlur ? 0.45f : 0; Detail(s.quality);
+            Settings s = Store.Data.settings; if (QualitySettings.GetQualityLevel() != s.quality) QualitySettings.SetQualityLevel(s.quality, true); QualitySettings.vSyncCount = s.vsync && (!Bench.On || Bench.VSync) ? 1 : 0; Audio.Volumes(s); blur.intensity.value = s.motionBlur ? 0.45f : 0; Detail(s.quality);
             if (!Application.isEditor && !Bench.On) { bool full = Screen.fullScreenMode != FullScreenMode.Windowed; if (s.fullscreen != full) { if (s.fullscreen) { Resolution d = Screen.currentResolution; Screen.SetResolution(d.width, d.height, FullScreenMode.FullScreenWindow); } else Screen.SetResolution(1600, 900, FullScreenMode.Windowed); } }
             if (Runner) Runner.SettingsChanged(); if (garage) ApplyCamera(garage.Cam.GetComponent<HDAdditionalCameraData>(), s);
         }
@@ -65,8 +66,11 @@ namespace Overdrive.Game
         {
             Busy = true; Input.Mute(); Ui.Cover.Clear(); Ui.Cover.style.display = DisplayStyle.Flex; Ui.Cover.style.opacity = 1; Ui.Cover.Add(Game.Ui.Text(title, "brand")); Ui.Cover.Add(Game.Ui.Text("Loading", "sub")); Hud.Visible = false; Ui.Clear(); AudioListener.pause = false; Audio.End(); if (Runner) { Destroy(Runner.gameObject); Runner = null; } yield return null; yield return null;
             if (SceneManager.GetActiveScene().name != scene || reload) { reload = false; AsyncOperation o = SceneManager.LoadSceneAsync(scene); while (!o.isDone) yield return null; yield return Resources.UnloadUnusedAssets(); GC.Collect(); }
+            // Pipeline states recorded by tools/states.sh. Made here, or the first tyre smoke and the first sparks each cost a 60 ms frame.
+            if (!Bench.Tracing && warm.Add(scene) && Resources.Load<GraphicsStateCollection>("States/" + scene) is GraphicsStateCollection states) { float began = Time.realtimeSinceStartup; Unity.Jobs.JobHandle job = states.WarmUp(); while (!job.IsCompleted) yield return null; job.Complete(); Debug.Log($"Prepared {states.completedWarmupCount} of {states.totalGraphicsStateCount} pipeline states in {Time.realtimeSinceStartup - began:F1} s"); }
             then(); for (int i = 0; i < 12; i++) yield return null; float t = 0; while (t < 0.35f) { t += Mathf.Min(Time.unscaledDeltaTime, 0.05f); Ui.Cover.style.opacity = 1 - t / 0.35f; yield return null; } Ui.Cover.style.display = DisplayStyle.None; Busy = false;
         }
+        private readonly HashSet<string> warm = new HashSet<string>();
         private bool reload;
         private void EnterGarage(Action page) { garage = FindAnyObjectByType<GarageStage>(); garage.Begin(this); ApplyCamera(garage.Cam.GetComponent<HDAdditionalCameraData>(), Store.Data.settings); garage.Show(Store.Data.car); Audio.Music("orbit"); page(); }
         public void ShowCar(string id) { if (garage) garage.Show(id); }

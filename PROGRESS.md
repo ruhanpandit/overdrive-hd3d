@@ -13,19 +13,45 @@ Updated as work happens. "Done" means there is evidence listed next to it.
 - [x] 120 of 120 rule tests pass (`SimTests`): the required tests in PHYSICS.md, damage, contact, no allocation per step, and clean bot laps for all 36 track and car pairs.
 - [x] Mutation check: changing slope gravity by 0.1% makes the reference tests fail, so they do detect drift.
 
-## Step 2: vertical slice (Neon City, Zenra)
-## Step 3: other cars
-## Step 4: other tracks
+## Steps 2 and 4: the nine tracks
+- [x] All nine are built and lit, with baked light. Each had 3 rounds of 6 pictures at 1920x1080 (`Screenshots/<track>/r1..r3`), and I judged each one a pass after round 3. That is my own judgement; nobody else has looked.
+- [x] The visible road matches the height cars are placed at: over 26 000 points on nine tracks, none without road, none more than 1 mm off (`Contact.Road`).
+
+## Step 3: the four cars
+- [x] Triangles at LOD0: Zenra 149 317, Quinque 146 499, Retura-E 144 405, Goliath 149 596. Four LODs, separate wheels, full interiors.
+- [x] Quinque, Retura-E and Goliath: 3 rounds each in `Screenshots/<car>`. **Short of the brief:** 5 pictures a round, without a "worst spot". Zenra has one such round of its own; its other rounds are the Neon City ones.
+- [x] Fixed on the way: ragged pillar edges, wipers standing up in the driver's view, lining showing through the bodywork, a stray piece of shut line by the mirrors, cabins too dark by day.
+- [x] Measured in the scene (`Contact.Wheels`, two tracks, two moments each, six cars): every tyre's lowest point is 4 to 18 mm into the road, which reads as a flattened footprint. None floats. Cars face the way they travel.
+- [x] Steering right turns the drawn car right: 40 frames of full right lock turn the nose by +0.776 and full left by -0.774, against 0.000 with no steering.
+
 ## Step 5: menus, garage, settings, saves, photo mode
+- [x] `tools/flow.sh keys` and `tools/flow.sh pad` play the built game from start page to Quit with one simulated device: settings, remapping, a full three-lap race, pause, photo mode, results, a time trial with a saved lap.
+
 ## Step 6: optimise, test, build
+- [x] 147 of 147 tests pass (27 reference, 120 rules), rerun on 26 December. `T02_ThreeCleanLaps` covers every track with every car.
+- [x] Quality levels: they used to differ only in shadow maps and light distance. Low now drops screen-space reflections and contact shadows, Medium lowers them and Ultra raises them. High is unchanged.
+- [x] Dents took 22 to 39 ms on the main thread. They are now worked out on another thread, under 1 ms a frame.
+MEASUREMENTS
 
 ## Decisions
 - `Assets/ThirdParty/Cars` does not exist, so all four cars are built in Blender from the originals' proportions.
 - The web version has no node_modules. Node 24 runs its TypeScript directly, so reference runs are exported without writing anything in `./overdrive`.
 - Downloads use Python's isolated mode and only the two allowed hosts.
 
+- High means DLSS Quality at 1080p by default. Native 1080p is an option.
+- Polar Array is a clear blue dusk, without an aurora. Orbital Ring is a launch site on the coast, Skybridge a bridge above a sea of cloud.
+- The garage has no unlocks: every car can be driven from the start.
+
 ## What still looks unrealistic
-(filled in after each realism check)
+- Mirrors do not reflect the scene behind the car.
+- From inside, the windscreen pillars are thick, and cabins are still dark against a bright sky.
+- Cars seen from trackside have a soft dark halo under them, and on wet roads a gap between the car and its reflection.
+- A small dent shows at the top of the door shut line on Zenra, Quinque and Retura-E.
+- Quinque's bonnet looks milky under the garage softboxes, tail lamps are dim there, and the garage background is dark.
+- Tyre marks are faint. Some signs are overexposed.
+- Tree foliage is clumpy up close (Glasshouse), the crowd is simple up close (Oval), the cloud sea can read as snow (Skybridge), and wide views are a little bare (Orbital Ring).
+- HUD text is hard to read in places over bright signs or sky.
+- Sound: only checked by measuring it. Nobody has listened to it.
 
 ## For the user to clean up
 - `C:\Temp_ref` holds three test renders of the Zenra that a script of mine wrote there by mistake (a relative path). Removing it needs your approval, so it was left in place. It is safe to delete.
