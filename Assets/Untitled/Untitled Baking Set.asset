@@ -19,8 +19,8 @@ MonoBehaviour:
     - hasProbeVolume: 1
       bakeScene: 1
       bounds:
-        m_Center: {x: 324, y: 0, z: 121.5}
-        m_Extent: {x: 405, y: 81, z: 364.5}
+        m_Center: {x: -162, y: 0, z: 40.5}
+        m_Extent: {x: 243, y: 81, z: 445.5}
   singleSceneMode: 1
   dialogNoProbeVolumeInSetShown: 1
   settings:

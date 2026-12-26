@@ -95,8 +95,8 @@ Material:
     - _EnableBlendModePreserveSpecularLighting: 1
     - _EnableFogOnTransparent: 1
     - _ExcludeFromTUAndAA: 0
-    - _Grime: 0.5
-    - _Leaks: 1.2
+    - _Grime: 0.4
+    - _Leaks: 0.3
     - _Macro: 0.3
     - _MaterialID: 1
     - _MaterialTypeMask: 2

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Overdrive.Game;
 using Overdrive.Sim;
 using UnityEngine;
 using UnityEngine.Rendering.HighDefinition;
@@ -16,7 +17,7 @@ namespace Overdrive.EditorTools
 
         public static string Build()
         {
-            Kit.Forget(); Kit.Override = null; s = new TrackScene("reactor-loop"); s.Info.night = true; s.Info.covered = true; s.Info.wetness = 0.22f;
+            Kit.Forget(); Kit.Override = null; s = new TrackScene("reactor-loop"); s.Info.night = true; s.Info.covered = new[] { new Vector2Int(0, s.T.N) }; s.Info.wetness = 0.22f;
             Material road = Nature.Road("Road_reactor", "Asphalt026C", "asphalt_02", 0, null, Color.white, 4, 0.55f, 0.1f, new Color(0.2f, 0.18f, 0.16f)); road.SetFloat("_Puddles", 0.42f); road.SetColor("_BaseTint", new Color(1.1f, 1.1f, 1.1f)); s.Road(road);
             Material conc = Mats.Surface("Bore_concrete", "concrete_wall_006", 3.6f, true, new Color(0.78f, 0.77f, 0.75f), 0.6f, 0.75f, 1.1f), slab = Mats.Surface("Bore_panel", "concrete_panels", 4.2f, true, new Color(0.8f, 0.79f, 0.77f), 0.6f, 0.7f, 0.9f), floor = Mats.Surface("Hall_floor", "concrete_floor_worn_001", 3.4f, true, new Color(0.75f, 0.75f, 0.74f), 0.4f, 0.6f), yellow = Mats.Plain("Safety_yellow", new Color(0.62f, 0.42f, 0.04f), 0, 0.5f, 0.6f, 0.2f), steel = Mats.Plain("Hall_steel", new Color(0.2f, 0.23f, 0.24f), 0.2f, 0.45f, 0.6f), roof = Mats.Surface("Hall_roof", "CorrugatedSteel005", 3, true, new Color(0.42f, 0.43f, 0.44f), 0.1f, 0.6f, 0.2f);
             s.Wall(conc, 0.95f, 0.3f, 0.34f, 0, null, "Kerb_wall"); s.Strip("Kerb_band", yellow, new[] { new Vector2(0.296f, 0.78f), new Vector2(0.296f, 0.92f) }, 0, false);
