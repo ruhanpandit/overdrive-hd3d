@@ -18,8 +18,8 @@ namespace Overdrive.Game
         private void Update() { time += Time.unscaledDeltaTime; Frame(); }
         private void Frame()
         {
-            if (!Cam) return; Transform t = spot ? spot : transform; float a = angle + Mathf.Sin(time * 0.07f) * 22; Vector3 aim = t.position + look; Vector3 p = aim + Quaternion.Euler(0, a, 0) * Vector3.forward * distance; p.y = t.position.y + height + Mathf.Sin(time * 0.05f) * 0.2f; Vector3 dir = (aim - p).normalized; Vector3 side = Vector3.Cross(Vector3.up, dir);
-            bool menu = app && app.Ui.Current != null; Cam.transform.SetPositionAndRotation(p, Quaternion.LookRotation(aim - side * (menu ? 1.25f : 0) - p));
+            if (!Cam) return; Transform t = spot ? spot : transform; float a = angle + Mathf.Sin(time * 0.07f) * 22; Vector3 aim = t.position + look; Vector3 p = aim + Quaternion.Euler(0, a, 0) * Vector3.forward * distance * (shown == "goliath" ? 1.34f : 1.24f); p.y = t.position.y + height + Mathf.Sin(time * 0.05f) * 0.2f; Vector3 dir = (aim - p).normalized; Vector3 side = Vector3.Cross(Vector3.up, dir);
+            bool menu = app && app.Ui.Current != null; Cam.transform.SetPositionAndRotation(p, Quaternion.LookRotation(aim - side * (menu ? 1.3f : 0) - p));
         }
     }
 }

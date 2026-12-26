@@ -11,6 +11,7 @@
 .panel { width: 620px; padding: 84px 40px 70px 96px; justify-content: center; }
 .panel.wide { width: 1180px; justify-content: flex-start; }
 .panel.left { background-color: rgba(9, 10, 11, 0.72); }
+.panel.wide.left { background-color: rgba(9, 10, 11, 0.9); padding-top: 60px; padding-bottom: 84px; }
 .brand { font-size: 92px; -unity-font-definition: resource("Ui/Fonts/InterBold"); letter-spacing: -2px; margin: 0; padding: 0; }
 .credit { font-size: 17px; color: rgba(238, 238, 236, 0.5); margin-top: 44px; }
 .h1 { font-size: 52px; -unity-font-definition: resource("Ui/Fonts/InterBold"); margin: 0 0 6px 0; padding: 0; }
@@ -27,12 +28,14 @@
 .fill { height: 100%; background-color: rgb(226, 74, 32); }
 .value-text { min-width: 54px; -unity-text-align: middle-right; }
 .grid { flex-direction: row; flex-wrap: wrap; margin-left: -6px; }
-.card { width: 336px; height: 206px; margin: 6px; border-radius: 4px; border-width: 3px; border-color: rgba(0, 0, 0, 0); background-color: rgb(24, 25, 27); justify-content: flex-end; -unity-background-scale-mode: scale-and-crop; overflow: hidden; }
+.card { width: 336px; height: 172px; flex-shrink: 0; margin: 6px; border-radius: 4px; border-width: 3px; border-color: rgba(0, 0, 0, 0); background-color: rgb(24, 25, 27); justify-content: flex-end; -unity-background-scale-mode: scale-and-crop; overflow: hidden; }
 .card.focused { border-color: rgb(226, 74, 32); color: rgb(238, 238, 236); background-color: rgb(24, 25, 27); }
 .card .foot { flex-direction: row; justify-content: space-between; align-items: flex-end; padding: 8px 12px 8px 12px; background-color: rgba(8, 9, 10, 0.76); }
 .card .name { font-size: 23px; -unity-font-definition: resource("Ui/Fonts/InterBold"); margin: 0; padding: 0; }
 .card .meta { font-size: 16px; color: rgba(238, 238, 236, 0.8); margin: 0; padding: 0; }
-.card .outline { position: absolute; right: 8px; top: 8px; width: 92px; height: 92px; }
+.card .outline { position: absolute; right: 8px; top: 8px; width: 78px; height: 78px; }
+.grid { flex-shrink: 0; }
+.panel.wide .blurb { margin: 10px 0 8px 0; min-height: 34px; flex-shrink: 0; }
 .stat { flex-direction: row; align-items: center; margin: 7px 0; }
 .stat Label { width: 170px; margin: 0; padding: 0; }
 .stat .bar { flex-grow: 1; height: 7px; margin: 0; }
@@ -83,9 +86,10 @@
 .map.turns { border-radius: 135px; overflow: hidden; background-color: rgba(8, 9, 10, 0.45); }
 .wreck { position: absolute; left: 330px; bottom: 48px; width: 62px; height: 118px; }
 .count { position: absolute; left: 0; right: 0; top: 25%; font-size: 190px; -unity-font-definition: resource("Ui/Fonts/InterBold"); -unity-text-align: middle-center; opacity: 0; }
-.message { position: absolute; left: 0; right: 0; top: 17%; font-size: 38px; -unity-font-definition: resource("Ui/Fonts/InterBold"); -unity-text-align: middle-center; opacity: 0; transition-property: opacity; transition-duration: 0.18s; }
+.message { position: absolute; left: 36%; right: 36%; top: 16%; padding: 8px 18px; border-radius: 4px; background-color: rgba(8, 9, 10, 0.55); font-size: 38px; -unity-font-definition: resource("Ui/Fonts/InterBold"); -unity-text-align: middle-center; opacity: 0; transition-property: opacity; transition-duration: 0.18s; }
 .message.show { opacity: 1; }
 .message.good { color: rgb(255, 208, 116); }
 .wrong { position: absolute; left: 0; right: 0; top: 31%; font-size: 48px; -unity-font-definition: resource("Ui/Fonts/InterBold"); -unity-text-align: middle-center; color: rgb(255, 96, 66); }
 .loading { background-color: rgb(9, 10, 11); justify-content: flex-end; padding: 0 0 90px 96px; }
+.photo Label { white-space: pre; }
 .photo { position: absolute; left: 40px; bottom: 34px; padding: 14px 20px; background-color: rgba(9, 10, 11, 0.66); }

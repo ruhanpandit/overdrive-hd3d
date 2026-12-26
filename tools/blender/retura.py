@@ -43,7 +43,7 @@ def dress(c, body, ref, S):
     low = shape(sym([(0, 0.455), (0.66, 0.462), (0.78, 0.40), (0.64, 0.335), (0, 0.33)]), FRONT, 0.03); dark.add(opening(body, low, rear_mask, 0.07, (0, 1, 0)))
     # ---- the bow: it starts at the rear glass and runs under the door to the front wheel
     pts = smooth_path([(0, -1.24, 0.925), (0, -1.02, 0.80), (0, -0.74, 0.60), (0, -0.40, 0.43), (0, 0.05, 0.325), (0, 0.50, 0.275), (0, 0.84, 0.262)], 40); bow = line([(p[1], p[2]) for p in pts], 0.021); body.cut(bow, side_mask); body.paint(body.pick(bow, side_mask), 'Carbon')
-    door = shape([(0.86, 0.70), (0.76, 0.805), (0.25, 1.06), (-0.10, 1.10), (-0.44, 1.075), (-0.50, 0.90), (-0.45, 0.64), (-0.34, 0.26), (0.64, 0.22), (0.80, 0.45)], SIDE, 0.05); body.gap(door, mask=lambda P, N: side_mask(P, N) & (P[:, 2] < 0.81))
+    door = shape([(0.86, 0.70), (0.76, 0.805), (0.25, 1.06), (-0.10, 1.10), (-0.44, 1.075), (-0.50, 0.90), (-0.45, 0.64), (-0.34, 0.26), (0.64, 0.22), (0.80, 0.45)], SIDE, 0.05); body.gap(door, mask=lambda P, N: side_mask(P, N) & (P[:, 2] < 0.81) & ((P[:, 1] < 0.3) | (P[:, 2] < 0.745)))
     bonnet = shape(sym([(0, 1.96), (0.42, 1.92), (0.56, 1.62), (0.70, 1.11), (0.40, 1.115), (0, 1.13)]), TOP, 0.04); body.gap(bonnet, mask=top_mask)
     body.gap(lambda P: P[:, 1] - 1.74 - 0.08 * np.abs(P[:, 0]), mask=lambda P, N: (P[:, 0] > 0.93) & (P[:, 2] < 0.64))
     boot = shape(sym([(0, -1.55), (0.50, -1.54), (0.62, -1.70), (0.60, -2.10), (0, -2.12)]), TOP, 0.05); body.gap(boot, mask=top_mask)
@@ -54,7 +54,7 @@ def dress(c, body, ref, S):
     trim.add(splitter(ref, 0.86, 0.035, 0.108, 0.014)); trim.add(diffuser(-1.74, -2.20, 0.72, 0.11, 0.26, (0.0, 0.22, 0.44, 0.66)))
     trim.add(prism([(0.80, 0.085), (-1.02, 0.085), (-1.05, 0.155), (-0.92, 0.118), (0.74, 0.108)], 0.90, 1.02, 'X', 'Carbon', 0.004)); trim.add(mirror_pod(ref, 0.68, 0.795, 0.18, (0.095, 0.038)))
     trim.add(wing(0.90, -1.96, 1.02, 0.20, 0.09, 0.0, 0.50, (-1.95, -2.10, 0.875), 'Carbon', 0.10, 0.03))
-    whole = Part(material='Trim'); whole.add(wipers(ref, [((-0.42, 1.05), (0.12, 0.68)), ((0.22, 1.08), (0.50, 0.76))])); whole.add(plate(ref.aft(0.2, 0.56).y - 0.012, 0.56, 'OD 22 RTE')); whole.add(badge('RETURA-E', 0.044, ref, 0.68, 1.35)); c['whole'] = whole
+    whole = Part(material='Trim'); whole.add(wipers(ref, [((-0.42, 1.05), (0.14, 0.98)), ((0.22, 1.08), (0.42, 1.02))])); whole.add(plate(ref.aft(0.2, 0.56).y - 0.012, 0.56, 'OD 22 RTE')); whole.add(badge('RETURA-E', 0.044, ref, 0.68, 1.35)); c['whole'] = whole
     inner = headliner(S, 0.755, -0.98, 1.10, [(screen, up_mask), (roof, top_mask), (back, top_mask), (door_glass, side_mask)])
     from zenra import finish
     return finish(c, body, ref, S, glass, lights, trim, dark, inner)

@@ -313,11 +313,11 @@ class Part:
             if abs(x) < 1e-5: v.co.x = 0
         return self
 
-    def solidify(self, t):
+    def solidify(self, t, normals=None):
         """Gives a sheet thickness, inwards."""
         bm = self.bm; bm.normal_update()
         edges = [e for e in bm.edges if e.is_boundary and not all(abs(v.co.x) < 1e-5 for v in e.verts)]
-        inner = {v: bm.verts.new(v.co - v.normal * t) for v in list(bm.verts)}
+        inner = {v: bm.verts.new(v.co - (normals[v] if normals else v.normal) * t) for v in list(bm.verts)}
         for a, b in inner.items():
             if abs(a.co.x) < 1e-5: b.co.x = 0
         for x in list(bm.faces):

@@ -75,7 +75,7 @@ def dress(c, body, ref, S):
     b = [tuple(ref.aft(x, 0.52) + Vector((0, -0.035, 0))) for x in np.linspace(0, 0.97, 16)]; trim.add(tube(b, 0.088, 14, 'Paint2', scale=(0.62, 1.0)))
     for x in (0.62, 0.74): trim.add(exhaust(x, -2.49, 0.355, 0.045))
     trim.add(splitter(ref, 0.94, 0.03, 0.300, 0.022, material='Trim')); trim.add(mirror_pod(ref, 0.98, 1.20, 0.25, (0.118, 0.088)))
-    whole = Part(material='Trim'); whole.add(wipers(ref, [((-0.52, 1.20), (0.05, 0.92)), ((0.12, 1.22), (0.60, 0.95))])); whole.add(plate(ref.aft(0.2, 0.52).y - 0.10, 0.52, 'OD 88 GLT')); whole.add(badge('GOLIATH', 0.105, ref, 0.95, 1.45)); c['whole'] = whole
+    whole = Part(material='Trim'); whole.add(wipers(ref, [((-0.52, 1.20), (0.05, 1.14)), ((0.12, 1.22), (0.66, 1.12))])); whole.add(plate(ref.aft(0.2, 0.52).y - 0.10, 0.52, 'OD 88 GLT')); whole.add(badge('GOLIATH', 0.105, ref, 0.95, 1.45)); c['whole'] = whole
     inner = headliner(S, 1.175, -0.60, 1.30, [(screen, up_mask), (door_glass, side_mask), (quarter, side_mask), (back, back_mask)])
     from zenra import finish
     return finish(c, body, ref, S, glass, lights, trim, dark, inner)

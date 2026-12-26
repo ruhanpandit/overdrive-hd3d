@@ -53,7 +53,7 @@ def dress(c, body, ref, S):
     dark.add(opening(body, exits, rear_mask, 0.14, (0, 1, 0)))
     # ---- panels
     door = shape([(0.80, 0.70), (0.70, 0.815), (0.18, 1.09), (-0.10, 1.115), (-0.42, 1.075), (-0.50, 0.90), (-0.36, 0.60), (-0.38, 0.24), (0.62, 0.22), (0.78, 0.45)], SIDE, 0.05)
-    body.gap(door, mask=lambda P, N: side_mask(P, N) & (P[:, 2] < 0.825))
+    body.gap(door, mask=lambda P, N: side_mask(P, N) & (P[:, 2] < 0.825) & ((P[:, 1] < 0.3) | (P[:, 2] < 0.755)))
     bonnet = shape(sym([(0, 1.98), (0.50, 1.93), (0.66, 1.55), (0.74, 1.07), (0.40, 1.075), (0, 1.09)]), TOP, 0.04)
     body.gap(bonnet, mask=top_mask)
     bumper = lambda P: P[:, 1] - 1.80 - 0.10 * np.abs(P[:, 0])
@@ -96,17 +96,29 @@ def dress(c, body, ref, S):
     trim.add(tube(blade, 0.05, 14, 'Paint2', scale=(0.28, 1.0)))
     trim.add(mirror_pod(ref, 0.62, 0.80))
     trim.add(wing(0.98, -2.02, 1.115, 0.27, 0.13, 0.10, 0.52, (-2.03, -2.22, 0.90)))
-    whole = Part(material='Trim'); whole.add(wipers(ref, [((-0.42, 1.0), (0.12, 0.62)), ((0.22, 1.03), (0.50, 0.70))]))
+    whole = Part(material='Trim'); whole.add(wipers(ref, [((-0.42, 1.0), (0.14, 0.93)), ((0.22, 1.03), (0.42, 0.97))]))
     whole.add(plate(ref.aft(0.2, 0.575).y - 0.012, 0.575, 'OD 01 ZNR')); whole.add(badge('ZENRA', 0.052, ref, 0.695)); c['whole'] = whole
     inner = headliner(S, 0.76, -0.62, 1.05, [(screen, lambda P, N: (P[:, 2] > 0.6) & (N[:, 2] > 0.1)), (door_glass, side_mask), (engine, top_mask)])
     return finish(c, body, ref, S, glass, lights, trim, dark, inner)
 
 def finish(c, body, ref, S, glass, lights, trim, dark, inner):
     obs = []
+    far, at = -9, None
+    for v in inner.bm.verts:
+        q = Vector((abs(v.co.x), v.co.y, v.co.z)); near = ref.tree.find_nearest(q)[0]; n = ref.normal(q)[0]; d = (q - near).dot(n)
+        if d > -0.005: v.co -= Vector((n.x * (-1 if v.co.x < 0 else 1), n.y, n.z)) * (d + 0.005); q = Vector((abs(v.co.x), v.co.y, v.co.z)); near = ref.tree.find_nearest(q)[0]; d = (q - near).dot(ref.normal(q)[0])
+        if d > far: far, at = d, v.co.copy()
+    print('LINER highest point against the skin (must be below 0):', round(far, 4), tuple(round(x, 2) for x in at))
     for name, p in (('Body', body), ('Glass', glass), ('Lights', lights), ('Trim', trim), ('Dark', dark), ('Liner', inner)):
         p.mirror(); obs.append(p.object(name, ref=ref if name in ('Body', 'Glass') else None))
     if 'whole' in c: obs.append(c['whole'].object('Fittings'))
-    obs.append(cabin(c, ref, S).object('Interior'))
+    room = cabin(c, ref, S); out = {}
+    for f in room.bm.faces:
+        for v in f.verts:
+            q = Vector((abs(v.co.x), v.co.y, v.co.z)); near, _, i, _ = ref.tree.find_nearest(q); d = (q - near).dot(ref.normal(q)[0])
+            if d > 0: out.setdefault(f.material_index, []).append((round(d, 3), tuple(round(x, 2) for x in v.co)))
+    for m, l in out.items(): print('CABIN OUTSIDE', room.mats[m] if hasattr(room, 'mats') else m, len(l), max(l), min(l, key=lambda a: a[1][1]), max(l, key=lambda a: a[1][1]))
+    obs.append(room.object('Interior'))
     k = c['cabin']; sw = steering_wheel(); o = sw.object('SteeringWheel'); o.location = (-k['seat_x'], k['dash_y'] - 0.17, k['dash_z'] - 0.125); o.rotation_euler = (-0.36, 0, 0); obs.append(o)
     for k, t, cal in wheel_set(c, obs):
         h = c[k]; w = t.object('Wheel_' + k, 40); ca = cal.object('Caliper_' + k, 40); obs += [w, ca]

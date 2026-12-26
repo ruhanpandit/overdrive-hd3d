@@ -31,7 +31,7 @@ namespace Overdrive.Game
         }
         private void Start()
         {
-            if (Bench.On) { gameObject.AddComponent<Bench>(); return; } if (!FindAnyObjectByType<GarageStage>() && FindAnyObjectByType<TrackInfo>() is TrackInfo t) { Store.Data.track = t.id; BeginRace(); } else EnterGarage(() => Menus.Start());
+            if (Bench.On) { gameObject.AddComponent<Bench>(); return; } if (Flow.On) gameObject.AddComponent<Flow>(); if (!FindAnyObjectByType<GarageStage>() && FindAnyObjectByType<TrackInfo>() is TrackInfo t) { Store.Data.track = t.id; BeginRace(); } else EnterGarage(() => Menus.Start());
         }
         public bool HasTrack(string id) => Application.CanStreamedLevelBeLoaded(id);
 
@@ -79,7 +79,7 @@ namespace Overdrive.Game
         public void ShowResults(RaceRunner r) { Hud.Visible = false; Input.Mute(); Menus.Results(r); }
         public void OpenPhoto() { if (!Runner) return; Ui.Clear(); Input.Mute(); Photo = Runner.gameObject.AddComponent<PhotoMode>(); Photo.Begin(this, Runner); }
         public void ClosePhoto() { if (Photo) { Photo.End(); Destroy(Photo); Photo = null; } Input.Mute(); Menus.Pause(null); }
-        private void OnApplicationFocus(bool on) { Audio?.Hidden(!on && !Bench.On); if (!on && !Bench.On && !Application.isEditor) Pause("Paused while you were away."); }
+        private void OnApplicationFocus(bool on) { Audio?.Hidden(!on && !Bench.On); if (!on && !Bench.On && !Flow.On && !Application.isEditor) Pause("Paused while you were away."); }
         private void OnApplicationQuit() { Input?.StopRumble(); }
 
         private void Update()

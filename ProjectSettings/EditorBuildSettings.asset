@@ -11,5 +11,29 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Tracks/neon-city.unity
     guid: e41b8b86e467961428ecf198da294b6a
+  - enabled: 1
+    path: Assets/Scenes/Tracks/desert-run.unity
+    guid: c48492d1e4cd05c4bb83c1096697ed2b
+  - enabled: 1
+    path: Assets/Scenes/Tracks/overdrive-oval.unity
+    guid: 104aabf2f992d6440bc68dd113e5f290
+  - enabled: 1
+    path: Assets/Scenes/Tracks/harbor-nine.unity
+    guid: 81c923dc8508ece41961f56df42de101
+  - enabled: 1
+    path: Assets/Scenes/Tracks/reactor-loop.unity
+    guid: 84621f16c557a994eb8120546e0c48fc
+  - enabled: 1
+    path: Assets/Scenes/Tracks/glasshouse.unity
+    guid: 2462fd341f922d4489c6d8b1f7f548e9
+  - enabled: 1
+    path: Assets/Scenes/Tracks/skybridge.unity
+    guid: 22b31a583f7c99f44a0f22641df09df4
+  - enabled: 1
+    path: Assets/Scenes/Tracks/polar-array.unity
+    guid: bfd2a808cdbd6c54cbdd7820e202a9d4
+  - enabled: 1
+    path: Assets/Scenes/Tracks/orbital-ring.unity
+    guid: 06f40003c3d065d468311d76d6f26267
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 35845fe01580c41289b024647b1d1c53, type: 3}

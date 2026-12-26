@@ -18,7 +18,7 @@ namespace Overdrive.EditorTools
             ["zenra"] = new Look { Paint = new Color(0.52f, 0.54f, 0.56f), Flake = new Color(0.85f, 0.87f, 0.9f), Paint2 = new Color(0.02f, 0.02f, 0.022f), Metal = 0.75f, Smooth = 0.62f, Flakes = 0.5f, Caliper = new Color(0.75f, 0.42f, 0.02f), Accent = new Color(0.45f, 0.03f, 0.025f), Rim = new Color(0.13f, 0.13f, 0.135f) },
             ["quinque"] = new Look { Paint = new Color(0.30f, 0.012f, 0.014f), Flake = new Color(0.75f, 0.12f, 0.08f), Paint2 = new Color(0.02f, 0.02f, 0.02f), Metal = 0.5f, Smooth = 0.64f, Flakes = 0.4f, Caliper = new Color(0.03f, 0.03f, 0.03f), Accent = new Color(0.38f, 0.24f, 0.13f), Rim = new Color(0.42f, 0.42f, 0.43f) },
             ["retura"] = new Look { Paint = new Color(0.62f, 0.64f, 0.63f), Flake = new Color(0.9f, 0.92f, 0.95f), Paint2 = new Color(0.02f, 0.022f, 0.026f), Metal = 0.1f, Smooth = 0.7f, Flakes = 0.2f, Caliper = new Color(0.05f, 0.25f, 0.42f), Accent = new Color(0.13f, 0.14f, 0.15f), Rim = new Color(0.10f, 0.10f, 0.11f) },
-            ["goliath"] = new Look { Paint = new Color(0.035f, 0.075f, 0.055f), Flake = new Color(0.2f, 0.4f, 0.28f), Paint2 = new Color(0.02f, 0.02f, 0.02f), Metal = 0.45f, Smooth = 0.6f, Flakes = 0.35f, Caliper = new Color(0.45f, 0.03f, 0.02f), Accent = new Color(0.42f, 0.25f, 0.12f), Rim = new Color(0.30f, 0.29f, 0.27f) },
+            ["goliath"] = new Look { Paint = new Color(0.075f, 0.14f, 0.105f), Flake = new Color(0.2f, 0.4f, 0.28f), Paint2 = new Color(0.02f, 0.02f, 0.02f), Metal = 0.45f, Smooth = 0.6f, Flakes = 0.35f, Caliper = new Color(0.45f, 0.03f, 0.02f), Accent = new Color(0.42f, 0.25f, 0.12f), Rim = new Color(0.30f, 0.29f, 0.27f) },
         };
 
         public static Material Mat(string id, string slot)

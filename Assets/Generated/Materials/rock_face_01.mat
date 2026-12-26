@@ -72,6 +72,7 @@ Material:
     - _CullModeForward: 2
     - _Cutoff: 0
     - _DepthOffsetEnable: 0
+    - _Dither: 0
     - _DoubleSidedEnable: 0
     - _DoubleSidedGIMode: 0
     - _DoubleSidedNormalMode: 2

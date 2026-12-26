@@ -1,6 +1,6 @@
 #!/bin/sh
-# tools/check.sh <track id> <round> ["<worst: u d height lookU lookD lookHeight fov>"] [seconds of driving]: the six pictures of the realism check, into Screenshots/<track>/r<round>_*.png
-cd "$(dirname "$0")/.."; T=$1; D=Screenshots/$T; mkdir -p $D; P=$D/r$2; S=${4:-14}
+# CAR=<id> OUT=<folder> checks another car. tools/check.sh <track id> <round> ["<worst: u d height lookU lookD lookHeight fov>"] [seconds of driving]: the six pictures of the realism check, into Screenshots/<track>/r<round>_*.png
+cd "$(dirname "$0")/.."; T=$1; D=${OUT:-Screenshots/$T}; mkdir -p $D; P=$D/r$2; S=${4:-14}
 e() { tools/e.sh "$1" "$2"; }; snap() { rm -f "$P"_$1.png; e 30 "return Overdrive.EditorTools.Drive.Shot(\"${P}_$1.png\");" >/dev/null; sleep 1.5; }
 tools/u.sh editor.playmode stop >/dev/null 2>&1; e 90 "return Overdrive.EditorTools.Shots.Open(\"$T\");" >/dev/null
 tools/play.sh "$P" "$S:0:1chase 5:3:2cockpit" "" keep

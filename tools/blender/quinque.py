@@ -45,7 +45,7 @@ def dress(c, body, ref, S):
     exits = shape(sym([(0, 0.555), (0.80, 0.565), (0.90, 0.46), (0.74, 0.375), (0, 0.36)]), FRONT, 0.03); dark.add(opening(body, exits, rear_mask, 0.13, (0, 1, 0)))
     # ---- panels
     door = shape([(0.92, 0.74), (0.80, 0.85), (0.24, 1.125), (-0.06, 1.155), (-0.40, 1.118), (-0.47, 0.92), (-0.43, 0.62), (-0.42, 0.24), (0.72, 0.22), (0.88, 0.46)], SIDE, 0.05)
-    body.gap(door, mask=lambda P, N: side_mask(P, N) & (P[:, 2] < 0.85))
+    body.gap(door, mask=lambda P, N: side_mask(P, N) & (P[:, 2] < 0.85) & ((P[:, 1] < 0.3) | (P[:, 2] < 0.79)))
     bonnet = shape(sym([(0, 2.09), (0.45, 2.05), (0.62, 1.72), (0.73, 1.17), (0.40, 1.165), (0, 1.18)]), TOP, 0.04); body.gap(bonnet, mask=top_mask)
     body.gap(lambda P: P[:, 1] - 1.93 - 0.10 * np.abs(P[:, 0]), mask=lambda P, N: (P[:, 0] > 0.95) & (P[:, 2] < 0.68))
     deck = shape(sym([(0, -0.50), (0.46, -0.53), (0.58, -0.95), (0.62, -1.9), (0.56, -2.16), (0, -2.18)]), TOP, 0.05); body.gap(deck, mask=top_mask)
@@ -76,7 +76,7 @@ def dress(c, body, ref, S):
         for k in range(6): bm.faces.new([A[k], A[(k + 1) % 6], B[(k + 1) % 6], B[k]])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); trim.add(Part(bm, 'Paint')); trim.add(mirror_pod(ref, 0.70, 0.83, paint='Paint'))
     trim.add(wing(0.94, -2.06, 1.13, 0.25, 0.11, 0.14, 0.36, (-2.0, -2.18, 0.89), 'Carbon', 0.05, 0.02))
-    whole = Part(material='Trim'); whole.add(wipers(ref, [((-0.42, 1.08), (0.12, 0.70)), ((0.22, 1.11), (0.50, 0.78))])); whole.add(plate(ref.aft(0.2, 0.67).y - 0.012, 0.67, 'OD 05 QNQ')); whole.add(badge('QUINQUE', 0.040, ref, 0.805, 1.5)); c['whole'] = whole
+    whole = Part(material='Trim'); whole.add(wipers(ref, [((-0.42, 1.08), (0.14, 1.01)), ((0.22, 1.11), (0.42, 1.05))])); whole.add(plate(ref.aft(0.2, 0.67).y - 0.012, 0.67, 'OD 05 QNQ')); whole.add(badge('QUINQUE', 0.040, ref, 0.805, 1.5)); c['whole'] = whole
     inner = headliner(S, 0.79, -0.62, 1.14, [(screen, up_mask), (door_glass, side_mask), (engine, top_mask)])
     from zenra import finish
     return finish(c, body, ref, S, glass, lights, trim, dark, inner)

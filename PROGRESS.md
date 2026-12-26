@@ -29,3 +29,4 @@ Updated as work happens. "Done" means there is evidence listed next to it.
 
 ## For the user to clean up
 - `C:\Temp_ref` holds three test renders of the Zenra that a script of mine wrote there by mistake (a relative path). Removing it needs your approval, so it was left in place. It is safe to delete.
+- `C:\c` holds one screenshot, made when a script passed the Editor a Unix-style path. It is safe to delete too.

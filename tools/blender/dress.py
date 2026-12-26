@@ -180,7 +180,28 @@ def headliner(S, zmin, y0, y1, holes, inset=0.03):
         bmesh.ops.delete(q.bm, geom=[v for v in q.bm.verts if not v.link_faces], context='VERTS'); q.bm.normal_update()
     trim(box_, inside=False)
     for f, mask in holes: trim(lambda P, f=f: f(P) + 0.006, mask)
-    q.offset(-inset); bmesh.ops.reverse_faces(q.bm, faces=q.bm.faces); q.bm.normal_update(); q.solidify(0.018)
+    # Scraps that the cuts leave behind.
+    left = set(q.bm.faces)
+    while left:
+        part, todo = set(), [left.pop()]
+        while todo:
+            f = todo.pop(); part.add(f)
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g in left: left.discard(g); todo.append(g)
+        if len(part) < 60: bmesh.ops.delete(q.bm, geom=list(part), context='FACES')
+    bmesh.ops.delete(q.bm, geom=[v for v in q.bm.verts if not v.link_faces], context='VERTS')
+    # The cut edges come out ragged where a cut crosses the grid; from the driver's seat they are the outline of the pillars.
+    # Smoothing folds a few small triangles, so the way outwards is taken from the skin before it.
+    q.bm.normal_update(); out = {v: v.normal.copy() for v in q.bm.verts}
+    for _ in range(40):
+        near = {v: [e.other_vert(v) for e in v.link_edges if len(e.link_faces) == 1] for v in q.bm.verts if any(len(e.link_faces) == 1 for e in v.link_edges)}
+        to = {v: v.co.lerp((n[0].co + n[1].co) / 2, 0.5) for v, n in near.items() if len(n) == 2 and abs(v.co.x) > 1e-4}
+        for v, co in to.items(): v.co = co
+    for v, n in out.items():
+        x = v.co.x; v.co -= n * inset
+        if abs(x) < 1e-5: v.co.x = 0
+    bmesh.ops.reverse_faces(q.bm, faces=q.bm.faces); q.solidify(0.018, {v: -n for v, n in out.items()})
     return q
 
 
