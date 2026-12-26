@@ -1,0 +1,7 @@
+{
+ "concrete_road_barrier": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

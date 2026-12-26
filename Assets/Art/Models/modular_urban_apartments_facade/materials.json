@@ -1,0 +1,27 @@
+{
+ "modular_urban_apartments_facade_objects": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "modular_urban_apartments_facade_glass": {
+  "alpha": "BLEND",
+  "color": null,
+  "bc": true
+ },
+ "modular_urban_apartments_facade_trim_01": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "modular_urban_apartments_facade_trim_02": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "modular_urban_apartments_facade_plaster": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

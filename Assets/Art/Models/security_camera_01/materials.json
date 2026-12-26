@@ -1,0 +1,12 @@
+{
+ "security_camera_01": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "security_camera_01_glass": {
+  "alpha": "BLEND",
+  "color": null,
+  "bc": true
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "modular_airduct_rectangular_01_parts02": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "modular_airduct_rectangular_01_parts01": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

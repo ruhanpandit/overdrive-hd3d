@@ -1,0 +1,6 @@
+{
+  "name": "Overdrive.Editor",
+  "rootNamespace": "Overdrive.EditorTools",
+  "references": ["Overdrive.Sim", "Overdrive.Game", "Unity.InputSystem", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Core.Editor", "Unity.RenderPipelines.HighDefinition.Runtime", "Unity.RenderPipelines.HighDefinition.Editor"],
+  "includePlatforms": ["Editor"]
+}

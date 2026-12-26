@@ -1,0 +1,12 @@
+{
+ "rollershutter_window_03": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "rollershutter_window_03_graffiti": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "rollershutter_door": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "rollershutter_door_graffiti": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

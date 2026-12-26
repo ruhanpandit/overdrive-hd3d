@@ -1,0 +1,22 @@
+{
+ "exterior_aircon_unit_01": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "exterior_aircon_unit_02": {
+  "alpha": "BLEND",
+  "color": null,
+  "bc": true
+ },
+ "exterior_aircon_unit_rusted_01": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "exterior_aircon_unit_rusted_02": {
+  "alpha": "BLEND",
+  "color": null,
+  "bc": true
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "fire_hydrant": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "fire_hydrant_aged": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

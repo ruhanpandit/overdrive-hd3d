@@ -1,0 +1,12 @@
+{
+ "modular_fire_escape_01": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "modular_fire_escape_02": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

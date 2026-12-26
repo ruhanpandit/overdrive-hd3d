@@ -1,0 +1,22 @@
+{
+ "modular_street_seating_armrests": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "modular_street_seating_supports": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "modular_street_seating_timber": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "modular_street_seating_connectors": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

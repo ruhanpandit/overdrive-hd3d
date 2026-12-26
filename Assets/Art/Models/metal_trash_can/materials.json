@@ -1,0 +1,12 @@
+{
+ "metal_trash_can": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "metal_trash_can_rust": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

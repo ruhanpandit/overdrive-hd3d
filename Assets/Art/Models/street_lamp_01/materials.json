@@ -1,0 +1,17 @@
+{
+ "street_lamp_01": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "street_lamp_01_glass": {
+  "alpha": "BLEND",
+  "color": null,
+  "bc": true
+ },
+ "street_lamp_01_bulb": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

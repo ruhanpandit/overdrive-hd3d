@@ -1,0 +1,12 @@
+{
+ "modular_chainlink_fence_posts": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "modular_chainlink_fence_wire": {
+  "alpha": "BLEND",
+  "color": null,
+  "bc": true
+ }
+}
