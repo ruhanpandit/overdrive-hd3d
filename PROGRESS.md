@@ -31,7 +31,30 @@ Updated as work happens. "Done" means there is evidence listed next to it.
 - [x] 147 of 147 tests pass (27 reference, 120 rules), rerun on 26 December. `T02_ThreeCleanLaps` covers every track with every car.
 - [x] Quality levels: they used to differ only in shadow maps and light distance. Low now drops screen-space reflections and contact shadows, Medium lowers them and Ultra raises them. High is unchanged.
 - [x] Dents took 22 to 39 ms on the main thread. They are now worked out on another thread, under 1 ms a frame.
-MEASUREMENTS
+- [x] Final build: `Builds/Overdrive`, release, 10 scenes, 0 errors, 1.9 GB. Loads in 5 to 8 s and exits with code 0.
+- [x] Flow, keyboard only: passed, 3rd of 6 in 100.40 s, 0 resets. Flow, simulated controller only: passed, 3rd of 6 in 99.88 s, 0 resets.
+- [x] Video memory: at most 3.6 GB for the whole PC on every track and level measured, against a limit of 5.5 GB.
+- [ ] **Steady 60 fps on High: not fully met.** Every track averages 87 to 122 fps, but with short stutters: 3 to 16 frames over 25 ms in 25 s, the longest usually 50 to 70 ms (one of 161 ms).
+
+High, DLSS Quality, 1080p, full grid, V-Sync on (165 Hz screen), about 25 s a track:
+
+| Track | Average ms | 95% ms | 99% ms | Longest ms | Over 16.9 ms | Frames over 25 ms |
+|---|---|---|---|---|---|---|
+| neon-city | 11.4 | 14.4 | 23.2 | 59 | 3.0% | 9 |
+| desert-run | 9.3 | 12.5 | 19.9 | 61 | 3.4% | 13 |
+| overdrive-oval | 8.7 | 11.7 | 19.5 | 60 | 2.4% | 12 |
+| harbor-nine | 9.9 | 12.5 | 20.2 | 63 | 2.4% | 3 |
+| reactor-loop | 10.0 | 12.3 | 20.3 | 53 | 2.1% | 7 |
+| glasshouse | 9.6 | 13.0 | 20.0 | 60 | 3.8% | 8 |
+| skybridge | 8.2 | 10.8 | 18.3 | 62 | 2.0% | 3 |
+| polar-array | 8.5 | 11.0 | 18.6 | 69 | 2.3% | 10 |
+| orbital-ring | 9.1 | 12.4 | 20.6 | 63 | 3.6% | 16 |
+
+Other levels, Neon City only, V-Sync off, 15 s (average / 99% / GPU time in ms): Low 9.8 / 15.8 / 4.8, Medium 10.6 / 17.2 / 6.6, Ultra 11.2 / 16.1 / 9.4. High without DLSS: 14.0 / 19.0 / 13.4, with 8% of frames over 16.9 ms.
+
+What is known about the stutters: a profiler capture of the oval (development build, V-Sync off) shows the slowest frames waiting in `DXGI.WaitOnSwapChain`, with only a few ms of game work. They are not garbage collection. Moving dents off the main thread, preparing pipeline states while loading and turning V-Sync on did not remove them. The cause is not found; untested ideas are the frame rate cap, the way Windows shows a borderless window on this laptop, and exclusive full screen.
+
+Not done: Low, Medium and Ultra on the other eight tracks, and frame rates over a full three-lap race.
 
 ## Decisions
 - `Assets/ThirdParty/Cars` does not exist, so all four cars are built in Blender from the originals' proportions.
