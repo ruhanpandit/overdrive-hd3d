@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Overdrive.Sim;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -55,7 +56,7 @@ namespace Overdrive.Game
             foreach (string n in new[] { "DashCluster", "DashCentre" }) if (own.TryGetValue(n, out Material d)) d.SetColor(Glow, Color.white * Mathf.Clamp(2.6f * Mathf.Pow(2, Exposure - 1.8f), 1.2f, 600));
             if (headlight) { headlight.enabled = lampsOn; if (!player) headlight.shadows = LightShadows.None; }
             if (tailLight) tailLight.enabled = lampsOn;
-            if (!ghost) Under(); night = lampsOn; Remember();
+            if (!ghost) { Under(); Prepare(); } night = lampsOn; Remember();
         }
         /// <summary>Light can't reach under a car: a soft dark patch on the ground, which no shadow map gives.</summary>
         private void Under()
@@ -72,7 +73,7 @@ namespace Overdrive.Game
             if (wheelRest4 != null) return;
             bodyRest = body.localPosition; wheelRest4 = new Vector3[4]; for (int i = 0; i < 4; i++) wheelRest4[i] = steer[i].localPosition; if (steeringWheel) wheelRest = steeringWheel.localRotation;
         }
-        private void OnDestroy() { foreach (Material m in own.Values) Destroy(m); foreach (Mesh m in dented.Values) Destroy(m); }
+        private void OnDestroy() { foreach (Material m in own.Values) Destroy(m); if (panels != null) foreach (Panel p in panels) if (p.Own) Destroy(p.Own); }
 
         /// <summary>k is how far we are between the last two simulation steps.</summary>
         public void Pose(RaceCar r, Track track, float k, float dt)
@@ -127,7 +128,57 @@ namespace Overdrive.Game
 
         // ------------------------------------------------ dents
 
-        private readonly Dictionary<MeshFilter, Mesh> dented = new Dictionary<MeshFilter, Mesh>();
+        // A car has about 125 000 vertices. Bending them takes 20 to 40 ms, so a worker does it and the results go to the GPU one part per frame.
+        private sealed class Source { public Vector3[] V, N; public int[] T; }
+        private sealed class Panel { public MeshFilter F; public Source From; public Mesh Own; public Vector3[] V, N; public bool[] Touched; public Matrix4x4 To, Back; public volatile bool Changed; }
+        private struct Hit { public Vector3 Dir, At; public float Depth, Seed; }
+        private static readonly Dictionary<Mesh, Source> sources = new Dictionary<Mesh, Source>();
+        private Panel[] panels; private readonly List<Hit> hits = new List<Hit>(); private Task work; private int upload = -1;
+        /// <summary>Reads the meshes while the race loads, not at the first crash.</summary>
+        private void Prepare()
+        {
+            var l = new List<Panel>();
+            foreach (Renderer r in bodyParts)
+            {
+                var f = r.GetComponent<MeshFilter>(); if (!f || !f.sharedMesh || !f.sharedMesh.isReadable) continue; Mesh m = f.sharedMesh;
+                if (!sources.TryGetValue(m, out Source src)) sources[m] = src = new Source { V = m.vertices, N = m.normals, T = m.triangles };
+                Matrix4x4 to = transform.worldToLocalMatrix * f.transform.localToWorldMatrix; l.Add(new Panel { F = f, From = src, To = to, Back = to.inverse });
+            }
+            panels = l.ToArray();
+        }
+        private void Update()
+        {
+            if (work != null) { if (!work.IsCompleted) return; if (work.IsFaulted) Debug.LogException(work.Exception); work = null; upload = 0; }
+            if (upload >= 0)
+            {
+                while (upload < panels.Length && !panels[upload].Changed) upload++;
+                if (upload == panels.Length) { upload = -1; return; }
+                Panel p = panels[upload++]; p.Changed = false; if (!p.Own) { p.Own = Instantiate(p.F.sharedMesh); p.F.sharedMesh = p.Own; }
+                p.Own.SetVertices(p.V); p.Own.SetNormals(p.N); return;
+            }
+            if (hits.Count == 0) return;
+            if (panels == null) Prepare(); Hit[] now = hits.ToArray(); hits.Clear(); Panel[] all = panels; work = Task.Run(() => { foreach (Panel p in all) Bend(p, now); });
+        }
+        private static void Bend(Panel q, Hit[] now)
+        {
+            Vector3[] from = q.V ?? q.From.V, v = null; const float reach = 0.75f;
+            foreach (Hit h in now)
+                for (int i = 0; i < from.Length; i++)
+                {
+                    Vector3 p = q.To.MultiplyPoint3x4((v ?? from)[i]); float d = (p - h.At).magnitude; if (d > reach) continue; float w = 1 - d / reach; w *= w;
+                    if (v == null) { if (q.V == null) { q.V = (Vector3[])q.From.V.Clone(); q.N = (Vector3[])q.From.N.Clone(); q.Touched = new bool[from.Length]; } v = q.V; }
+                    float crease = Mathf.PerlinNoise(p.y * 9 + h.Seed, (p.x + p.z) * 9) - 0.5f; p -= h.Dir * (h.Depth * w * (0.75f + crease)); p += new Vector3(crease, -crease * 0.6f, crease * 0.5f) * (h.Depth * w * 0.35f); v[i] = q.Back.MultiplyPoint3x4(p); q.Touched[i] = true;
+                }
+            if (v == null) return;
+            bool[] hit = q.Touched; Vector3[] n = q.N; int[] t = q.From.T; for (int i = 0; i < n.Length; i++) if (hit[i]) n[i] = Vector3.zero;
+            for (int i = 0; i < t.Length; i += 3)
+            {
+                int a = t[i], b = t[i + 1], c = t[i + 2]; if (!hit[a] && !hit[b] && !hit[c]) continue; Vector3 x = Vector3.Cross(v[b] - v[a], v[c] - v[a]);
+                if (hit[a]) n[a] += x; if (hit[b]) n[b] += x; if (hit[c]) n[c] += x;
+            }
+            for (int i = 0; i < n.Length; i++) if (hit[i]) { float m = n[i].magnitude; n[i] = m > 1e-12f ? n[i] / m : q.From.N[i]; }
+            q.Changed = true;
+        }
         private Damage shown;
         public void ShowDamage(in Damage d)
         {
@@ -137,19 +188,7 @@ namespace Overdrive.Game
         }
         private void Dent(Vector3 dir, float amount)
         {
-            bool endOn = Mathf.Abs(dir.z) > 0.5f; Vector3 c = endOn ? new Vector3(Random.Range(-0.7f, 0.7f), Random.Range(0.35f, 0.7f), dir.z * 2.25f) : new Vector3(dir.x * 1.1f, Random.Range(0.4f, 0.75f), Random.Range(-1.6f, 1.4f)); float reach = 0.75f, depth = Mathf.Min(0.16f, 0.05f + amount * 0.22f), seed = Random.value * 50;
-            foreach (Renderer r in bodyParts)
-            {
-                var f = r.GetComponent<MeshFilter>(); if (!f || !f.sharedMesh || !f.sharedMesh.isReadable) continue; if (!dented.TryGetValue(f, out Mesh m)) { dented[f] = m = Instantiate(f.sharedMesh); f.sharedMesh = m; }
-                Vector3[] v = m.vertices; Matrix4x4 to = transform.worldToLocalMatrix * f.transform.localToWorldMatrix, back = to.inverse; bool any = false;
-                for (int i = 0; i < v.Length; i++)
-                {
-                    Vector3 p = to.MultiplyPoint3x4(v[i]); float d = Vector3.Distance(p, c); if (d > reach) continue; float w = 1 - d / reach; w *= w; any = true;
-                    float crease = Mathf.PerlinNoise(p.y * 9 + seed, (p.x + p.z) * 9) - 0.5f; p -= dir * (depth * w * (0.75f + crease)); p += new Vector3(crease, -crease * 0.6f, crease * 0.5f) * (depth * w * 0.35f); v[i] = back.MultiplyPoint3x4(p);
-                }
-                if (any) { m.vertices = v; m.RecalculateNormals(); }
-            }
+            bool endOn = Mathf.Abs(dir.z) > 0.5f; Vector3 c = endOn ? new Vector3(Random.Range(-0.7f, 0.7f), Random.Range(0.35f, 0.7f), dir.z * 2.25f) : new Vector3(dir.x * 1.1f, Random.Range(0.4f, 0.75f), Random.Range(-1.6f, 1.4f)); hits.Add(new Hit { Dir = dir, At = c, Depth = Mathf.Min(0.16f, 0.05f + amount * 0.22f), Seed = Random.value * 50 });
         }
-        public void Repair() { foreach (KeyValuePair<MeshFilter, Mesh> d in dented) Destroy(d.Value); }
     }
 }
