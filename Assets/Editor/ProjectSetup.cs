@@ -90,7 +90,7 @@ namespace Overdrive.EditorTools
                 SerializedProperty q = list.GetArrayElementAtIndex(i);
                 q.FindPropertyRelative("name").stringValue = tiers[i];
                 q.FindPropertyRelative("customRenderPipeline").objectReferenceValue = assets[i];
-                q.FindPropertyRelative("lodBias").floatValue = new[] { 0.7f, 1f, 1.4f, 2.2f }[i];
+                q.FindPropertyRelative("lodBias").floatValue = new[] { 0.7f, 0.85f, 1f, 2.2f }[i];
                 q.FindPropertyRelative("vSyncCount").intValue = 1;
                 q.FindPropertyRelative("globalTextureMipmapLimit").intValue = i == 0 ? 1 : 0;
                 q.FindPropertyRelative("anisotropicTextures").intValue = 1;
@@ -106,6 +106,7 @@ namespace Overdrive.EditorTools
         private static void Player()
         {
             PlayerSettings.companyName = "M.O.N.C.H. Studios";
+            PlayerSettings.enableFrameTimingStats = true;
             PlayerSettings.productName = "Overdrive";
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneWindows64, false);

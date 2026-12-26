@@ -27,7 +27,7 @@ namespace Overdrive.Game
             I = this; DontDestroyOnLoad(gameObject); Store = new Store(Array.IndexOf(Environment.GetCommandLineArgs(), "-freshsave") >= 0 || Bench.On ? System.IO.Path.Combine(Application.temporaryCachePath, "test-save-" + Guid.NewGuid().ToString("N") + ".json") : null); Bench.Override(Store.Data);
             Input = new InputHub(Store.Data.bindings); Audio = gameObject.AddComponent<GameAudio>(); Ui = new Ui(gameObject); Hud = new Hud(Ui.HudLayer); Menus = new Menus(this); Ui.Sound = s => { if (s == "move") Audio.Tick_(); else if (s == "confirm") Audio.Confirm(); else Audio.Back(); };
             Input.KindChanged += Ui.SetKind; Input.PadLost += () => { if (Runner && !Runner.Paused && !Busy) Pause("Controller disconnected. Reconnect it, or carry on with the keyboard."); };
-            var g = new GameObject("Settings volume"); g.transform.SetParent(transform, false); var v = g.AddComponent<Volume>(); v.isGlobal = true; v.priority = 100; v.sharedProfile = ScriptableObject.CreateInstance<VolumeProfile>(); blur = v.sharedProfile.Add<MotionBlur>(); blur.intensity.overrideState = true; Application.targetFrameRate = -1; SettingsChanged(true);
+            var g = new GameObject("Settings volume"); g.transform.SetParent(transform, false); var v = g.AddComponent<Volume>(); v.isGlobal = true; v.priority = 100; v.sharedProfile = ScriptableObject.CreateInstance<VolumeProfile>(); effects = v.sharedProfile; blur = effects.Add<MotionBlur>(); blur.intensity.overrideState = true; Application.targetFrameRate = -1; SettingsChanged(true);
         }
         private void Start()
         {
@@ -39,9 +39,20 @@ namespace Overdrive.Game
         public void SettingsChanged() => SettingsChanged(false);
         private void SettingsChanged(bool first)
         {
-            Settings s = Store.Data.settings; if (QualitySettings.GetQualityLevel() != s.quality) QualitySettings.SetQualityLevel(s.quality, true); QualitySettings.vSyncCount = s.vsync && !Bench.On ? 1 : 0; Audio.Volumes(s); blur.intensity.value = s.motionBlur ? 0.45f : 0;
+            Settings s = Store.Data.settings; if (QualitySettings.GetQualityLevel() != s.quality) QualitySettings.SetQualityLevel(s.quality, true); QualitySettings.vSyncCount = s.vsync && !Bench.On ? 1 : 0; Audio.Volumes(s); blur.intensity.value = s.motionBlur ? 0.45f : 0; Detail(s.quality);
             if (!Application.isEditor && !Bench.On) { bool full = Screen.fullScreenMode != FullScreenMode.Windowed; if (s.fullscreen != full) { if (s.fullscreen) { Resolution d = Screen.currentResolution; Screen.SetResolution(d.width, d.height, FullScreenMode.FullScreenWindow); } else Screen.SetResolution(1600, 900, FullScreenMode.Windowed); } }
             if (Runner) Runner.SettingsChanged(); if (garage) ApplyCamera(garage.Cam.GetComponent<HDAdditionalCameraData>(), s);
+        }
+        /// <summary>The scenes are made for High. The other levels change the screen-space effects here, because a pipeline asset can't.</summary>
+        private VolumeProfile effects;
+        private void Detail(int q)
+        {
+            T E<T>() where T : VolumeComponent => effects.TryGet(out T e) ? e : effects.Add<T>();
+            void Level(ScalableSettingLevelParameter p, int low, int medium, int ultra) { p.overrideState = q != 2; p.levelAndOverride = (q == 0 ? low : q == 1 ? medium : ultra, false); }
+            var ssr = E<ScreenSpaceReflection>(); ssr.enabled.overrideState = q == 0; ssr.enabled.value = false; Level(ssr.quality, 0, 0, 2);
+            var near = E<ContactShadows>(); near.enable.overrideState = q == 0; near.enable.value = false; Level(near.quality, 0, 0, 2);
+            Level(E<ScreenSpaceAmbientOcclusion>().quality, 0, 0, 2); Level(E<Bloom>().quality, 0, 1, 2); Level(blur.quality, 0, 0, 2);
+            var shadow = E<HDShadowSettings>(); shadow.maxShadowDistance.overrideState = q == 0; shadow.maxShadowDistance.value = 110;
         }
         public static void ApplyCamera(HDAdditionalCameraData h, Settings s)
         {
