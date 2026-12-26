@@ -62,7 +62,7 @@ namespace Overdrive.EditorTools
         {
             Material m = Mats.Make("Road_city", "Road"); void T(string p, string t) => m.SetTexture(p, Mats.Tex("Assets/Art/Textures/" + t));
             T("_BaseMap", "Asphalt025C/Asphalt025C_BC"); T("_NormalMap", "Asphalt025C/Asphalt025C_N"); T("_MaskMap", "Asphalt025C/Asphalt025C_M"); T("_WornBase", "Asphalt026C/Asphalt026C_BC"); T("_WornNormal", "Asphalt026C/Asphalt026C_N"); T("_WornMask", "Asphalt026C/Asphalt026C_M"); T("_LineMap", "Leaking004/Leaking004_BC");
-            m.SetFloat("_Lanes", 8); m.SetFloat("_Crossings", 187); m.SetFloat("_Puddles", 0.5f); m.SetFloat("_Wear", 0.55f); m.SetFloat("_Rubber", 0.4f); m.SetFloat("_Tiling", 0.34f); m.SetFloat("_WornTiling", 0.3f); m.SetFloat("_EdgeInset", 0.6f); s.Road(m);
+            m.SetFloat("_Lanes", 4); m.SetFloat("_Crossings", 187); m.SetFloat("_Puddles", 0.5f); m.SetFloat("_Wear", 0.55f); m.SetFloat("_Rubber", 0.4f); m.SetFloat("_Tiling", 0.34f); m.SetFloat("_WornTiling", 0.3f); m.SetFloat("_EdgeInset", 0.6f); s.Road(m);
             Material kerb = Mats.Surface("Kerb_granite", "granite_tile", 1.6f, true, new Color(0.62f, 0.62f, 0.62f), 0.4f, 0.6f), slab = Mats.Surface("Pavement", "concrete_pavement", 2.4f, true, new Color(0.72f, 0.7f, 0.68f), 0.6f, 0.7f);
             s.Strip("Gutter", Mats.Surface("Gutter", "concrete_layers_02", 2, true, new Color(0.5f, 0.5f, 0.5f), 0.7f, 0.8f), new[] { new Vector2(-0.02f, 0.004f), new Vector2(0.62f, 0.004f) }, 0, false);
             s.Strip("Kerb", kerb, new[] { new Vector2(0.62f, 0), new Vector2(0.62f, 0.13f), new Vector2(0.65f, 0.15f), new Vector2(0.92f, 0.15f) }, 0, false);

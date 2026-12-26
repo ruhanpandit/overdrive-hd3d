@@ -49,7 +49,7 @@ namespace Overdrive.EditorTools
         /// <summary>Position, forward and right at u metres round the lap, d to the right.</summary>
         public Vector3 At(double u, double d, out Vector3 fwd, out Vector3 right, out float hw)
         {
-            T.At(u / T.Ds, out Sample s); fwd = SimSpace.Tangent(s); right = SimSpace.Right(s); hw = (float)s.W; return SimSpace.Beside(s, d);
+            T.At(u / T.Ds, out Sample s); fwd = SimSpace.Tangent(s); right = SimSpace.Right(s); hw = (float)SimSpace.Half(s); return SimSpace.Beside(s, d);
         }
         public Vector3 At(double u, double d) => At(u, d, out _, out _, out _);
 
@@ -57,7 +57,7 @@ namespace Overdrive.EditorTools
         public float Clear(Vector3 p, out float height)
         {
             double best = 1e9, h = 0; Sample[] s = T.Samples;
-            for (int i = 0; i < s.Length; i += 2) { double dx = -s[i].X - p.x, dz = s[i].Z - p.z, d = Math.Sqrt(dx * dx + dz * dz) - s[i].W; if (d < best) { best = d; h = s[i].Y; } }
+            for (int i = 0; i < s.Length; i += 2) { double dx = -s[i].X - p.x, dz = s[i].Z - p.z, d = Math.Sqrt(dx * dx + dz * dz) - SimSpace.Half(s[i]); if (d < best) { best = d; h = s[i].Y; } }
             height = (float)h; return (float)best;
         }
         public float Clear(Vector3 p) => Clear(p, out _);
@@ -102,7 +102,7 @@ namespace Overdrive.EditorTools
                     int at = c * chunk + i; Sample s = T.Samples[at % n]; float u = (float)(at * T.Ds); Vector3 right = SimSpace.Right(s), up = new Vector3((float)(s.Tx * s.Grade), 1, (float)(-s.Tz * s.Grade)).normalized;
                     // Heavy braking lays rubber: where the road ahead bends more than here.
                     double ahead = 0; for (int q = 4; q < 34; q += 3) ahead = Math.Max(ahead, Math.Abs(T.Samples[(at + q) % n].K)); float brake = Mathf.Clamp01((float)((ahead - Math.Abs(s.K)) * 45));
-                    for (int j = 0; j <= cols; j++) { double d = s.W * (2.0 * j / cols - 1); k.V(SimSpace.Beside(s, d), up, new Vector2((float)d, u), 1, new Vector4((float)s.W, (float)Line[at % n], brake * 0.6f, 0)); }
+                    for (int j = 0; j <= cols; j++) { double d = SimSpace.Half(s) * (2.0 * j / cols - 1); k.V(SimSpace.Beside(s, d), up, new Vector2((float)d, u), 1, new Vector4((float)SimSpace.Half(s), (float)Line[at % n], brake * 0.6f, 0)); }
                 }
                 for (int i = 0; i < count; i++) for (int j = 0; j < cols; j++) { int o = i * (cols + 1) + j; k.Q(o, o + cols + 1, o + cols + 2, o + 1); }
                 Static($"Road_{c}", "Road", k, m, false);
@@ -123,8 +123,8 @@ namespace Overdrive.EditorTools
                         Sample a = T.Samples[at % n], b = T.Samples[(at + 1) % n]; float u0 = (float)(at * T.Ds), u1 = (float)((at + 1) * T.Ds), len = 0;
                         for (int j = 0; j + 1 < profile.Length; j++)
                         {
-                            Vector2 p = profile[j], q = profile[j + 1]; Vector3 A = SimSpace.Beside(a, sd * (a.W + p.x)) + Vector3.up * p.y, A2 = SimSpace.Beside(a, sd * (a.W + q.x)) + Vector3.up * q.y;
-                            Vector3 B = SimSpace.Beside(b, sd * (b.W + p.x)) + Vector3.up * p.y, B2 = SimSpace.Beside(b, sd * (b.W + q.x)) + Vector3.up * q.y; Vector2 e = (q - p).normalized; Vector3 na = SimSpace.Right(a) * sd * -e.y + Vector3.up * e.x, nb = SimSpace.Right(b) * sd * -e.y + Vector3.up * e.x;
+                            Vector2 p = profile[j], q = profile[j + 1]; Vector3 A = SimSpace.Beside(a, sd * (SimSpace.Half(a) + p.x)) + Vector3.up * p.y, A2 = SimSpace.Beside(a, sd * (SimSpace.Half(a) + q.x)) + Vector3.up * q.y;
+                            Vector3 B = SimSpace.Beside(b, sd * (SimSpace.Half(b) + p.x)) + Vector3.up * p.y, B2 = SimSpace.Beside(b, sd * (SimSpace.Half(b) + q.x)) + Vector3.up * q.y; Vector2 e = (q - p).normalized; Vector3 na = SimSpace.Right(a) * sd * -e.y + Vector3.up * e.x, nb = SimSpace.Right(b) * sd * -e.y + Vector3.up * e.x;
                             float l2 = len + (q - p).magnitude, ao0 = p.y < 0.05f && p.x > 0 ? 0.8f : 1; int o = k.V(A, na, new Vector2(u0, len), ao0); k.V(A2, na, new Vector2(u0, l2)); k.V(B2, nb, new Vector2(u1, l2)); k.V(B, nb, new Vector2(u1, len), ao0); k.Q(o, o + 1, o + 2, o + 3); len = l2;
                         }
                     }
@@ -171,7 +171,7 @@ namespace Overdrive.EditorTools
         public float Height(float x, float z, Func<float, float, float, float, float> shape, float under = 0.12f)
         {
             double sum = 0, w = 0, best = 1e9, by = 0; Sample[] s = T.Samples;
-            for (int i = 0; i < s.Length; i += 3) { double dx = -s[i].X - x, dz = s[i].Z - z, q = dx * dx + dz * dz, d = Math.Sqrt(q) - s[i].W; if (d < best) { best = d; by = s[i].Y; } double k = 1 / (q * q + 1); sum += k * s[i].Y; w += k; }
+            for (int i = 0; i < s.Length; i += 3) { double dx = -s[i].X - x, dz = s[i].Z - z, q = dx * dx + dz * dz, d = Math.Sqrt(q) - SimSpace.Half(s[i]); if (d < best) { best = d; by = s[i].Y; } double k = 1 / (q * q + 1); sum += k * s[i].Y; w += k; }
             float road = (float)(sum / w), near = Mathf.SmoothStep(1, 0, Mathf.InverseLerp(2, 26, (float)best)); float baseY = Mathf.Lerp(road, (float)by, near) - under - (best < 1 ? 0.25f : 0);
             return best < 3 ? baseY : Mathf.Lerp(shape(x, z, (float)best, baseY), baseY, near);
         }

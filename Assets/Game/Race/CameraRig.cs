@@ -52,7 +52,7 @@ namespace Overdrive.Game
             fov += (52 + 15 * Mathf.Pow(Mathf.Min(1, speed / 80), 1.4f) - fov) * Ease(4.5f); tilt = Mathf.Lerp(tilt, Mathf.Clamp(-car.LateralG * 0.45f, -1.4f, 1.4f), Ease(3));
             float flip = lookBack ? -1 : 1; Vector3 dir = Quaternion.Euler(0, yaw, 0) * Vector3.forward * flip; Vector3 p = c.position - dir * (back + pull);
             // Stay between the barriers.
-            where = track.Locate(-p.x, p.z, r.Car.I); track.At(where.U, out Sample s); float limit = (float)s.W - 0.55f, over = Mathf.Abs((float)where.D) - limit; if (over > 0) p -= SimSpace.Right(s) * (Mathf.Sign((float)where.D) * over);
+            where = track.Locate(-p.x, p.z, r.Car.I); track.At(where.U, out Sample s); float limit = (float)SimSpace.Half(s) - 0.55f, over = Mathf.Abs((float)where.D) - limit; if (over > 0) p -= SimSpace.Right(s) * (Mathf.Sign((float)where.D) * over);
             p.y = Mathf.Max(height - slope * flip * back + up, (float)s.Y + 0.6f); Vector3 side = Vector3.Cross(Vector3.up, dir); p += side * (N(17, 0) * shake) + Vector3.up * (N(21, 2) * shake); Vector3 look = new Vector3(c.position.x, height + slope * flip * 6 + aimUp, c.position.z) + dir * 6;
             transform.SetPositionAndRotation(p, Quaternion.LookRotation(look - p) * Quaternion.Euler(0, 0, tilt + N(13, 4) * shake * 4)); Cam.nearClipPlane = 0.12f; Cam.fieldOfView = fov; fresh = false;
         }

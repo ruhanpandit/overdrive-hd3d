@@ -70,7 +70,7 @@ namespace Overdrive.Game
             if (c.Hit) scrape[n] = 0.1f; else scrape[n] -= dt;
             if (scrape[n] > 0 && speed > 7)
             {
-                float side = Mathf.Sign((float)c.D); track.At(c.U, out Sample q); Vector3 at = SimSpace.Beside(q, side * (q.W - 0.02)) + Vector3.up * Random.Range(0.3f, 0.62f) + view.transform.forward * Random.Range(-1.9f, 1.9f); Sparks(at, vel * 0.55f - SimSpace.Right(q) * side * 2.2f, Mathf.CeilToInt(speed * 0.10f * near * detail), 4);
+                float side = Mathf.Sign((float)c.D); track.At(c.U, out Sample q); Vector3 at = SimSpace.Beside(q, side * (SimSpace.Half(q) - 0.02)) + Vector3.up * Random.Range(0.3f, 0.62f) + view.transform.forward * Random.Range(-1.9f, 1.9f); Sparks(at, vel * 0.55f - SimSpace.Right(q) * side * 2.2f, Mathf.CeilToInt(speed * 0.10f * near * detail), 4);
             }
             if (r.IsPlayer && c.Boosting || r.IsPlayer && launch > 0) foreach (Vector3 e in view.exhausts) Puff(haze, n, 18, dt, view.body.TransformPoint(e), vel * 0.9f - view.transform.forward * 3, 0.32f, new Color(1, 1, 1, 0.5f), 0.3f, false);
         }

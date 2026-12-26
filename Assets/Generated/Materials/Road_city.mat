@@ -46,6 +46,14 @@ Material:
         m_Texture: {fileID: 2800000, guid: af51d1229be27f54d9e25805d17b27f0, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _ShoulderMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ShoulderNormal:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _WornBase:
         m_Texture: {fileID: 2800000, guid: b497ca6eacc6db741bfbc88ba4c5a7fa, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -92,7 +100,7 @@ Material:
     - _EnableBlendModePreserveSpecularLighting: 1
     - _EnableFogOnTransparent: 1
     - _ExcludeFromTUAndAA: 0
-    - _Lanes: 8
+    - _Lanes: 4
     - _Length: 2242.958
     - _Lines: 1
     - _MaterialID: 1
@@ -108,6 +116,8 @@ Material:
     - _RenderQueueType: 1
     - _RequireSplitLighting: 0
     - _Rubber: 0.4
+    - _Shoulder: 0
+    - _ShoulderTiling: 0.4
     - _SrcBlend: 1
     - _StencilRef: 0
     - _StencilRefDepth: 8
@@ -143,6 +153,7 @@ Material:
     - _DustColor: {r: 0.5, g: 0.39999998, b: 0.27999997, a: 1}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
     - _LineColor: {r: 0.78, g: 0.77, b: 0.72, a: 1}
+    - _ShoulderTint: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &5598828300032494201

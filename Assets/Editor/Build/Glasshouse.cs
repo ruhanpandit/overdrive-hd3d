@@ -10,7 +10,7 @@ namespace Overdrive.EditorTools
     public static class Glasshouse
     {
         private static TrackScene s; private static readonly Vector3 X = Vector3.right, Y = Vector3.up, Z = Vector3.forward; private static readonly Quaternion I = Quaternion.identity; private const float Bed = 14;
-        private static readonly Vector2[] Vault = { new Vector2(Bed, 1.1f), new Vector2(Bed, 7.5f), new Vector2(Bed - 1.6f, 11.4f), new Vector2(Bed - 5.6f, 15.0f), new Vector2(Bed - 12, 17.6f), new Vector2(-8, 19.6f), new Vector2(-19.4f, 20.4f) };
+        private static readonly Vector2[] Vault = { new Vector2(Bed, 1.1f), new Vector2(Bed, 7.5f), new Vector2(Bed - 1.6f, 11.4f), new Vector2(Bed - 5.6f, 15.0f), new Vector2(Bed - 12, 17.6f), new Vector2(-5, 19.6f), new Vector2(-9.8f, 20.4f) };
         private static bool In(double u) => !(u > 545 && u < 700) && !(u > 1490 && u < 1650) && !(u > 2150 && u < 2260); private static bool InAt(int i) => In(i * s.T.Ds);
 
         public static string Build()
@@ -34,10 +34,10 @@ namespace Overdrive.EditorTools
             foreach (int sd in new[] { -1, 1 }) for (int j = 0; j < Vault.Length - 1; j++) { s.Pipe(sd, Vault[j].x, Vault[j].y, j == 1 || j == 0 ? 0.09f : 0.06f, iron, InAt, 6, 0); Vector2 m = (Vault[j] + Vault[j + 1]) / 2; s.Pipe(sd, m.x, m.y, 0.03f, iron, InAt, 4, 0); }
             int part = 0; var k = new MeshKit(); int n = 0; for (double u = 1; u < s.T.Length - 1; u += 1.75, n++)
             {
-                if (!In(u)) continue; Vector3 p = s.At(u, 0, out Vector3 f, out Vector3 r, out float hw); bool rib = n % 4 == 0; Vector3 P(int sd, Vector2 v) => p + r * sd * (v.x < -19 ? 0 : hw + v.x) + Y * v.y;
+                if (!In(u)) continue; Vector3 p = s.At(u, 0, out Vector3 f, out Vector3 r, out float hw); bool rib = n % 4 == 0; Vector3 P(int sd, Vector2 v) => p + r * sd * (v.x < -9 ? 0 : hw + v.x) + Y * v.y;
                 foreach (int sd in new[] { -1, 1 })
                 {
-                    var o = Vault.Select(v => P(sd, v)).ToList(); if (!rib) { k.Tube(o, 0.022f, 4, false); continue; } k.Tube(o, 0.12f, 8, false); var inner = Vault.Select((v, i) => P(sd, new Vector2(v.x < -19 ? v.x : v.x - (i < 2 ? 0.55f : 0.35f), v.y - (i < 2 ? 0 : 0.5f)))).ToList(); k.Tube(inner, 0.075f, 6, false);
+                    var o = Vault.Select(v => P(sd, v)).ToList(); if (!rib) { k.Tube(o, 0.022f, 4, false); continue; } k.Tube(o, 0.12f, 8, false); var inner = Vault.Select((v, i) => P(sd, new Vector2(v.x < -9 ? v.x : v.x - (i < 2 ? 0.55f : 0.35f), v.y - (i < 2 ? 0 : 0.5f)))).ToList(); k.Tube(inner, 0.075f, 6, false);
                     for (int i = 1; i < o.Count; i++) for (int q = 0; q < 2; q++) { float a = q / 2f, b = (q + 1) / 2f; k.Tube(new[] { Vector3.Lerp(o[i - 1], o[i], a), Vector3.Lerp(inner[i - 1], inner[i], b) }, 0.03f, 4, false); } k.Tube(new[] { P(sd, new Vector2(Bed - 0.27f, 0.3f)), P(sd, new Vector2(Bed - 0.27f, 7.5f)) }, 0.13f, 10, true); k.Box(P(sd, new Vector2(Bed - 0.27f, 7.3f)), Quaternion.LookRotation(f), new Vector3(0.45f, 0.3f, 0.45f), 0.05f, 1, true);
                 }
                 if (k.P.Count > 16000) { s.Static("House_" + part++, "House", k, iron, true); k = new MeshKit(); }

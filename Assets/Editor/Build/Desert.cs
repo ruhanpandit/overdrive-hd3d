@@ -10,7 +10,7 @@ namespace Overdrive.EditorTools
         public static string Build()
         {
             Kit.Forget(); Kit.Override = null; var s = new TrackScene("desert-run"); s.Info.night = true; s.Info.surface = 1; Color sand = new Color(0.98f, 0.90f, 0.78f);
-            s.Road(Nature.Road("Road_desert", "Asphalt026C", "Asphalt025C", 4.2f, "gravelly_sand", new Color(0.96f, 0.84f, 0.70f), 4, 0.75f, 0.22f, new Color(0.42f, 0.29f, 0.19f)));
+            s.Road(Nature.Road("Road_desert", "Asphalt026C", "Asphalt025C", 2.0f, "gravelly_sand", new Color(0.96f, 0.84f, 0.70f), 4, 0.75f, 0.22f, new Color(0.42f, 0.29f, 0.19f)));
             Material soil = Nature.Soil("Soil_desert", "red_laterite_soil_stones", new Color(0.98f, 0.92f, 0.84f), 3.4f, "gravelly_sand", sand, 2.6f, "cliff_side", new Color(0.92f, 0.82f, 0.74f), 14, 0.52f);
             float Land(float x, float z, float c, float y) { float k = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(14, 190, c)); float hills = Nature.Noise(x, z, 210) - 0.42f, mesa = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.56f, 0.64f, Nature.Noise(x + 900, z, 260, 3))); return y + (Nature.Noise(x, z, 38) - 0.5f) * 5 * Mathf.Clamp01(c / 30) + k * (hills * 46 + mesa * 34 * (0.8f + 0.4f * Nature.Noise(x, z, 30))); }
             s.Verge(soil); s.Ground(soil, 420, 7, Land, 0.3f); Vector3 mid = s.Middle(); s.Horizon(soil, 640, 5200, (x, z, r) => { float k = Mathf.InverseLerp(640, 2600, r); float d = Nature.Ridge(x, z, 1500) * 420 * k + Nature.Noise(x, z, 300) * 60 * k; return -26 + d + Mathf.Lerp(0, 60, k); });

@@ -111,7 +111,7 @@ Material o = Mats.Make(name, "SurfaceCutout"); o.SetTexture("_BaseMap", Mats.Tex
             const int chunk = 40; int n = s.T.N; for (int c = 0; c * chunk < n; c++)
             {
                 var k = new MeshKit(); var pts = new List<Vector3>(); void End() { if (pts.Count > 1) k.Tube(pts, r, sides, false); pts.Clear(); }
-                for (int i = 0; i <= chunk && c * chunk + i <= n; i++) { int at = (c * chunk + i) % n; if (!where(at)) { End(); continue; } Sample q = s.T.Samples[at]; Vector3 p = SimSpace.Beside(q, side * (q.W + d)) + Vector3.up * y; pts.Add(p); if (flange > 0 && (int)(at * s.T.Ds / flange) != (int)((at + 1) * s.T.Ds / flange)) { Vector3 f = new Vector3(-(float)q.Tx, 0, (float)q.Tz); k.Tube(new[] { p - f * 0.06f, p + f * 0.06f }, r * 1.35f, sides); } } End(); s.Static("Pipe", "Pipes", k, m, true, 0.006f);
+                for (int i = 0; i <= chunk && c * chunk + i <= n; i++) { int at = (c * chunk + i) % n; if (!where(at)) { End(); continue; } Sample q = s.T.Samples[at]; Vector3 p = SimSpace.Beside(q, side * (SimSpace.Half(q) + d)) + Vector3.up * y; pts.Add(p); if (flange > 0 && (int)(at * s.T.Ds / flange) != (int)((at + 1) * s.T.Ds / flange)) { Vector3 f = new Vector3(-(float)q.Tx, 0, (float)q.Tz); k.Tube(new[] { p - f * 0.06f, p + f * 0.06f }, r * 1.35f, sides); } } End(); s.Static("Pipe", "Pipes", k, m, true, 0.006f);
             }
         }
         /// <summary>A shape turned on a lathe. The profile is (radius, height), from the bottom up.</summary>

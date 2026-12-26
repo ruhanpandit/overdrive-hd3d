@@ -16,12 +16,33 @@ namespace Overdrive.EditorTools
                 t.At(u, out Sample s);
                 for (float k = -0.9f; k <= 0.91f; k += 0.3f)
                 {
-                    Vector3 p = SimSpace.Beside(s, k * s.W); if (!Down(p, added, out RaycastHit h)) { missing++; continue; }
+                    Vector3 p = SimSpace.Beside(s, k * SimSpace.Half(s)); if (!Down(p, added, out RaycastHit h)) { missing++; continue; }
                     gaps.Add((h.point.y - p.y, $"u {u:0} side {k:0.0} on {h.collider.name}"));
                 }
             }
             foreach (MeshCollider c in added) UnityEngine.Object.DestroyImmediate(c); if (gaps.Count == 0) return $"{id}: NO ROAD FOUND";
             var hi = gaps.OrderByDescending(g => g.gap).First(); var lo = gaps.OrderBy(g => g.gap).First(); return $"{id}: {gaps.Count} points, {missing} without road, highest {hi.gap * 1000:0} mm ({hi.at}), lowest {lo.gap * 1000:0} mm ({lo.at}){on}";
+        }
+        /// <summary>Where the first thing you can see beside the road stands, against the wall the simulation stops you at. Rays go from the centreline outwards at bumper height.</summary>
+        public static string Edges(string id)
+        {
+            EditorSceneManager.OpenScene($"Assets/Scenes/Tracks/{id}.unity"); var t = new Track(Tracks.ById(id).Points); var on = new List<MeshCollider>();
+            foreach (MeshRenderer r in UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Exclude))
+            {
+                var f = r.GetComponent<MeshFilter>(); if (!f || !f.sharedMesh || f.sharedMesh.vertexCount < 3 || r.name.StartsWith("Road_") || r.name.StartsWith("Ground") || r.name.StartsWith("Horizon")) continue;
+                LODGroup g = r.GetComponentInParent<LODGroup>(); if (g && Array.IndexOf(g.GetLODs()[0].renderers, r) < 0) continue;
+                Bounds b = r.bounds; double near = 1e9; for (int i = 0; i < t.N; i += 3) near = Math.Min(near, Math.Sqrt(b.SqrDistance(SimSpace.Centre(t.Samples[i]) + Vector3.up * 0.5f)) - SimSpace.Half(t.Samples[i])); if (near > 2.5) continue;
+                var c = r.gameObject.AddComponent<MeshCollider>(); c.sharedMesh = f.sharedMesh; on.Add(c);
+            }
+            Physics.SyncTransforms(); var gaps = new List<(double gap, string at)>(); int open = 0;
+            for (double u = 0; u < t.Length; u += 5) foreach (int side in new[] { -1, 1 })
+            {
+                t.At(u / t.Ds, out Sample s); double half = SimSpace.Half(s); Vector3 dir = SimSpace.Right(s) * side; float best = 1e9f; string what = "";
+                foreach (float y in new[] { 0.35f, 0.55f, 0.7f }) if (Physics.Raycast(SimSpace.Centre(s) + Vector3.up * y, dir, out RaycastHit h, (float)half + 4, ~0, QueryTriggerInteraction.Ignore) && h.distance < best) { best = h.distance; what = h.collider.name; }
+                if (best > 1e8f) open++; else gaps.Add((best - half, $"u {u:0} side {side} {what}"));
+            }
+            foreach (MeshCollider c in on) UnityEngine.Object.DestroyImmediate(c); if (gaps.Count == 0) return $"{id}: nothing found"; gaps.Sort((a, b) => a.gap.CompareTo(b.gap)); (double gap, string at) lo = gaps[0], hi = gaps[gaps.Count - 1];
+            return $"{id}: {gaps.Count} rays, {open} open; barrier minus wall: middle {gaps[gaps.Count / 2].gap:0.00} m, nearest {lo.gap:0.00} ({lo.at}), furthest {hi.gap:0.00} ({hi.at}), more than 0.6 m off: {gaps.Count(g => Math.Abs(g.gap) > 0.6)}";
         }
         private static List<MeshCollider> Ground(Track t)
         {

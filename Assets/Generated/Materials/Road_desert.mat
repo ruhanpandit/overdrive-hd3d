@@ -112,7 +112,7 @@ Material:
     - _DstBlend: 0
     - _DstBlend2: 0
     - _Dust: 0.22
-    - _EdgeInset: 5.1
+    - _EdgeInset: 2.9
     - _EnableBlendModePreserveSpecularLighting: 1
     - _EnableFogOnTransparent: 1
     - _ExcludeFromTUAndAA: 0
@@ -132,7 +132,7 @@ Material:
     - _RenderQueueType: 1
     - _RequireSplitLighting: 0
     - _Rubber: 0.85
-    - _Shoulder: 4.2
+    - _Shoulder: 2
     - _ShoulderTiling: 0.4
     - _SrcBlend: 1
     - _StencilRef: 0
