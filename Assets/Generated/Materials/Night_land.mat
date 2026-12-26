@@ -91,6 +91,7 @@ Material:
     - _EnableBlendModePreserveSpecularLighting: 1
     - _EnableFogOnTransparent: 1
     - _ExcludeFromTUAndAA: 0
+    - _HazeRange: 4000
     - _MaterialID: 1
     - _MaterialTypeMask: 2
     - _NormalScale: 1
@@ -108,6 +109,7 @@ Material:
     - _SlopeHigh: 0.88
     - _SlopeLow: 0.72
     - _Smoothness: 0.6
+    - _Snowline: 9999
     - _SrcBlend: 1
     - _StencilRef: 0
     - _StencilRefDepth: 8
@@ -141,6 +143,7 @@ Material:
     - _BaseColor: {r: 0.4, g: 0.45, b: 0.35, a: 1}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
+    - _HazeColor: {r: 0, g: 0, b: 0, a: 1}
     - _RockColor: {r: 1, g: 1, b: 1, a: 1}
     - _TrackColor: {r: 0.29999998, g: 0.24999997, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []

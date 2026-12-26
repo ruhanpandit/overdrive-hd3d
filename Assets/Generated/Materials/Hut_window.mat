@@ -128,7 +128,7 @@ Material:
     - _BaseColor: {r: 0.7, g: 0.7, b: 0.7, a: 1}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _GlowColor: {r: 420, g: 200.33994, b: 55.8047, a: 420}
+    - _GlowColor: {r: 260, g: 124.01996, b: 34.54577, a: 260}
     - _GrimeColor: {r: 0.049999982, g: 0.044999972, b: 0.04, a: 1}
     - _Tiling: {r: 1, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []

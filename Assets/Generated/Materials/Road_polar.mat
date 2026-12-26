@@ -47,7 +47,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 4edf894d59bb0d34a81fb24dac10bcb0, type: 3}
+        m_Texture: {fileID: 2800000, guid: b497ca6eacc6db741bfbc88ba4c5a7fa, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _LineMap:
@@ -55,11 +55,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MaskMap:
-        m_Texture: {fileID: 2800000, guid: 9f9d2237ea98e814f8f915d6846b1fb0, type: 3}
+        m_Texture: {fileID: 2800000, guid: db6bd0cb04504ef40bf3f73baaaef5c2, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalMap:
-        m_Texture: {fileID: 2800000, guid: a5b061a3a201a014faa6265be0a115cb, type: 3}
+        m_Texture: {fileID: 2800000, guid: f78147476f4340a49b08d06175e8792b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ShoulderMap:
@@ -71,15 +71,15 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _WornBase:
-        m_Texture: {fileID: 2800000, guid: b497ca6eacc6db741bfbc88ba4c5a7fa, type: 3}
+        m_Texture: {fileID: 2800000, guid: 4edf894d59bb0d34a81fb24dac10bcb0, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _WornMask:
-        m_Texture: {fileID: 2800000, guid: db6bd0cb04504ef40bf3f73baaaef5c2, type: 3}
+        m_Texture: {fileID: 2800000, guid: 9f9d2237ea98e814f8f915d6846b1fb0, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _WornNormal:
-        m_Texture: {fileID: 2800000, guid: f78147476f4340a49b08d06175e8792b, type: 3}
+        m_Texture: {fileID: 2800000, guid: a5b061a3a201a014faa6265be0a115cb, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -111,7 +111,7 @@ Material:
     - _DoubleSidedNormalMode: 2
     - _DstBlend: 0
     - _DstBlend2: 0
-    - _Dust: 0.16
+    - _Dust: 0.62
     - _EdgeInset: 4.5
     - _EnableBlendModePreserveSpecularLighting: 1
     - _EnableFogOnTransparent: 1
@@ -157,7 +157,7 @@ Material:
     - _TransparentWritingMotionVec: 0
     - _TransparentZWrite: 0
     - _UseShadowThreshold: 0
-    - _Wear: 0.35
+    - _Wear: 0.8
     - _WornTiling: 0.3
     - _ZTestDepthEqualForOpaque: 3
     - _ZTestGBuffer: 4
@@ -166,7 +166,7 @@ Material:
     m_Colors:
     - _BaseTint: {r: 1.55, g: 1.5, b: 1.45, a: 1}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
-    - _DustColor: {r: 0.62, g: 0.66, b: 0.72, a: 1}
+    - _DustColor: {r: 0.74, g: 0.78, b: 0.84, a: 1}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
     - _LineColor: {r: 0.78, g: 0.77, b: 0.72, a: 1}
     - _ShoulderTint: {r: 0.86, g: 0.88, b: 0.92, a: 1}
