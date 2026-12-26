@@ -56,6 +56,27 @@ What is known about the stutters: a profiler capture of the oval (development bu
 
 Not done: Low, Medium and Ultra on the other eight tracks, and frame rates over a full three-lap race.
 
+## Road width fault (found by the user, fixed 26 December)
+- `Sample.W` is the full width of the road. The scenery used it as half, so roads were drawn twice as wide and every barrier stood 8 to 13 m beyond the wall that stops the car. The earlier `Contact.Road` check used the same wrong number and only compared heights.
+- Fixed in the scenery, the wall sparks and the camera limits. The simulation is unchanged; 147 of 147 tests pass.
+- `Contact.Edges` casts rays from the centreline to the first visible thing: on all nine tracks the middle gap to the wall is 0.14 to 0.50 m. Three single points are further out (up to 1.8 m, Neon City and Polar Array).
+- All tracks were rebuilt and relit, with one new round of 5 pictures each (`r4`). Rounds 1 to 3, and the frame rates and Low, Medium, Ultra figures further down, are from the old wide roads.
+- Both playthroughs pass on the new build: keyboard 5th of 6 in 100.97 s, controller 2nd of 6 in 99.05 s, 0 resets.
+
+New build, High, DLSS Quality, 1080p, full grid, V-Sync on, 15 s a track. **The stutters are still there:**
+
+| Track | Average ms | 99% ms | Longest ms | Over 16.9 ms | Frames over 25 ms |
+|---|---|---|---|---|---|
+| neon-city | 11.7 | 25.6 | 53 | 7.8% | 16 |
+| desert-run | 9.1 | 20.3 | 66 | 4.3% | 6 |
+| overdrive-oval | 9.0 | 20.8 | 58 | 3.9% | 5 |
+| harbor-nine | 9.6 | 21.5 | 50 | 3.8% | 7 |
+| reactor-loop | 10.9 | 26.1 | 53 | 6.1% | 18 |
+| glasshouse | 9.7 | 21.5 | 47 | 4.1% | 3 |
+| skybridge | 8.3 | 19.3 | 54 | 2.6% | 3 |
+| polar-array | 8.8 | 20.0 | 49 | 3.4% | 4 |
+| orbital-ring | 9.0 | 21.6 | 64 | 3.5% | 7 |
+
 ## Decisions
 - `Assets/ThirdParty/Cars` does not exist, so all four cars are built in Blender from the originals' proportions.
 - The web version has no node_modules. Node 24 runs its TypeScript directly, so reference runs are exported without writing anything in `./overdrive`.

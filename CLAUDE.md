@@ -24,6 +24,7 @@ Unity 6000.7.1f1, HDRP 17.7, Input System. A realistic remake of the web game in
 - `Staging/`, `SourceDownloads/`, `Temp_ref/`, `Builds/`: not in git.
 
 ## Rules
+- `Sample.W` is the FULL road width. Use `SimSpace.Half(s)` for the edge, and run `Contact.Edges(<track>)` after changing scenery. `tools/rebuild_all.sh` does both for every track.
 - The sim is right-handed (facing +Z, right is -X). Unity is left-handed. `SimSpace` mirrors X, once, at the boundary.
 - Don't run Blender during a light bake or a build: 16 GB of RAM.
 - Commit after each step. Never push or publish.
