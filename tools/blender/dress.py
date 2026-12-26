@@ -28,7 +28,7 @@ def arches(body, c, extra, ref):
         for i in range(seg - 1): bm.faces.new([rows[0][i + 1], rows[0][i], hub])
         for face in bm.faces:
             if face.normal.dot(Vector((h['x'], h['y'], h['z'])) - face.calc_center_median()) < 0: face.normal_flip()
-        extra.add(Part(bm, 'Gap'))
+        extra.add(Part(bm, 'Gap').solidify(0.004))
 
 def window(body, f, mask, frit=0.035, depth=0.005, thick=0.0):
     """Cuts a pane out of the body. Returns glass, with a black border like the real thing."""

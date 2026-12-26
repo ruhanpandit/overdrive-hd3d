@@ -31,7 +31,7 @@ namespace Overdrive.Game
         }
         private void Start()
         {
-            if (Bench.On) { gameObject.AddComponent<Bench>(); return; } if (FindAnyObjectByType<TrackInfo>() is TrackInfo t) { Store.Data.track = t.id; BeginRace(); } else EnterGarage(() => Menus.Start());
+            if (Bench.On) { gameObject.AddComponent<Bench>(); return; } if (!FindAnyObjectByType<GarageStage>() && FindAnyObjectByType<TrackInfo>() is TrackInfo t) { Store.Data.track = t.id; BeginRace(); } else EnterGarage(() => Menus.Start());
         }
         public bool HasTrack(string id) => Application.CanStreamedLevelBeLoaded(id);
 
@@ -57,7 +57,7 @@ namespace Overdrive.Game
             then(); for (int i = 0; i < 12; i++) yield return null; float t = 0; while (t < 0.35f) { t += Mathf.Min(Time.unscaledDeltaTime, 0.05f); Ui.Cover.style.opacity = 1 - t / 0.35f; yield return null; } Ui.Cover.style.display = DisplayStyle.None; Busy = false;
         }
         private bool reload;
-        private void EnterGarage(Action page) { garage = FindAnyObjectByType<GarageStage>(); garage.Begin(this); ApplyCamera(garage.Cam.GetComponent<HDAdditionalCameraData>(), Store.Data.settings); garage.Show(Store.Data.car); Audio.Music("menu"); page(); }
+        private void EnterGarage(Action page) { garage = FindAnyObjectByType<GarageStage>(); garage.Begin(this); ApplyCamera(garage.Cam.GetComponent<HDAdditionalCameraData>(), Store.Data.settings); garage.Show(Store.Data.car); Audio.Music("orbit"); page(); }
         public void ShowCar(string id) { if (garage) garage.Show(id); }
         /// <summary>The AI drives the player's car: used by tests.</summary>
         public static bool AutoDrive;

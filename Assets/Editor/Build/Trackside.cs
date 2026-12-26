@@ -50,7 +50,7 @@ namespace Overdrive.EditorTools
             }
         }
 
-        private static GameObject Stack(int v)
+        public static GameObject TyreStack(int v)
         {
             var k = new MeshKit(); const int seg = 22; const float R = 0.31f, w = 0.2f; Vector2[] p = { new Vector2(0.19f, 0.03f), new Vector2(0.2f, 0.004f), new Vector2(0.27f, 0), new Vector2(0.3f, 0.02f), new Vector2(R, 0.05f), new Vector2(R, 0.095f), new Vector2(R - 0.012f, 0.1f), new Vector2(R, 0.105f), new Vector2(R, 0.15f), new Vector2(0.3f, 0.18f), new Vector2(0.27f, w), new Vector2(0.2f, w - 0.004f), new Vector2(0.19f, 0.17f) };
             for (int t = 0; t < 5; t++)
@@ -69,7 +69,7 @@ namespace Overdrive.EditorTools
         /// <summary>Tyre stacks on the outside of the tight bends, strapped with a belt. Say where with the same test when leaving out the barrier.</summary>
         public static void TyreWalls(this TrackScene s, Func<double, int, bool> where, float d = 0.36f, float y = 0)
         {
-            var stacks = new[] { Stack(0), Stack(1), Stack(2) }; var belt = new MeshKit();
+            var stacks = new[] { TyreStack(0), TyreStack(1), TyreStack(2) }; var belt = new MeshKit();
             foreach (int side in new[] { -1, 1 })
             {
                 int i = 0; for (double u = 0; u < s.T.Length - 1; u += 0.63, i++)

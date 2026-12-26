@@ -21,7 +21,7 @@ namespace Overdrive.EditorTools
 
         public TrackScene(string id)
         {
-            Def = Tracks.ById(id); T = new Track(Def.Points); Rnd = new Random(id.Length * 977 + id[0]); Line = T.RacingLine();
+            Def = id == "garage" ? null : Tracks.ById(id); Rnd = new Random(id.Length * 977 + id[0]); if (Def != null) { T = new Track(Def.Points); Line = T.RacingLine(); }
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             Dir = $"{Mats.Root}/{id}"; Mats.Folder(Dir); Mats.Folder("Assets/Scenes/Tracks");
             Root = new GameObject("Track"); var info = Root.AddComponent<TrackInfo>(); info.id = id;
@@ -240,7 +240,7 @@ namespace Overdrive.EditorTools
         public string Save()
         {
             foreach (KeyValuePair<(Material, int, int, string), MeshKit> b in bins) Static($"{b.Key.Item1.name}_{b.Key.Item2}_{b.Key.Item3}", b.Key.Item4, b.Value, b.Key.Item1);
-            Info.shadowLamps = Lamps.ToArray(); Info.Apply(); EditorUtility.SetDirty(Profile); AssetDatabase.SaveAssets(); string p = $"Assets/Scenes/Tracks/{Def.Id}.unity"; EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), p); return p;
+            Info.shadowLamps = Lamps.ToArray(); Info.Apply(); EditorUtility.SetDirty(Profile); AssetDatabase.SaveAssets(); string p = Def == null ? "Assets/Scenes/Garage.unity" : $"Assets/Scenes/Tracks/{Def.Id}.unity"; EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), p); return p;
         }
     }
 }

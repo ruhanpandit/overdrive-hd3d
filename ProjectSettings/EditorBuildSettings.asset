@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Garage.unity
+    guid: 043192fc21665404e9a3643570915152
+  - enabled: 1
     path: Assets/Scenes/Tracks/neon-city.unity
     guid: e41b8b86e467961428ecf198da294b6a
   m_configObjects:
