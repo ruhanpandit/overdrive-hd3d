@@ -114,5 +114,11 @@ Material o = Mats.Make(name, "SurfaceCutout"); o.SetTexture("_BaseMap", Mats.Tex
                 for (int i = 0; i <= chunk && c * chunk + i <= n; i++) { int at = (c * chunk + i) % n; if (!where(at)) { End(); continue; } Sample q = s.T.Samples[at]; Vector3 p = SimSpace.Beside(q, side * (q.W + d)) + Vector3.up * y; pts.Add(p); if (flange > 0 && (int)(at * s.T.Ds / flange) != (int)((at + 1) * s.T.Ds / flange)) { Vector3 f = new Vector3(-(float)q.Tx, 0, (float)q.Tz); k.Tube(new[] { p - f * 0.06f, p + f * 0.06f }, r * 1.35f, sides); } } End(); s.Static("Pipe", "Pipes", k, m, true, 0.006f);
             }
         }
+        /// <summary>A shape turned on a lathe. The profile is (radius, height), from the bottom up.</summary>
+        public static void Lathe(MeshKit k, Vector3 at, IList<Vector2> o, int sides, Quaternion? turn = null)
+        {
+            Quaternion q = turn ?? Quaternion.identity; int row = sides + 1, b = k.P.Count; float along = 0; for (int j = 0; j < o.Count; j++) { if (j > 0) along += (o[j] - o[j - 1]).magnitude; Vector2 d = o[Mathf.Min(j + 1, o.Count - 1)] - o[Mathf.Max(j - 1, 0)]; for (int i = 0; i <= sides; i++) { float a = i * Mathf.PI * 2 / sides; var w = new Vector3(Mathf.Sin(a), 0, Mathf.Cos(a)); k.V(at + q * (w * o[j].x + Vector3.up * o[j].y), q * (w * d.y - Vector3.up * d.x).normalized, new Vector2(a * Mathf.Max(o[0].x, 0.3f), along)); } }
+            for (int j = 0; j < o.Count - 1; j++) for (int i = 0; i < sides; i++) { int a = b + j * row + i; Vector3 n = Vector3.Cross(k.P[a + row] - k.P[a], k.P[a + row + 1] - k.P[a]); if (n.sqrMagnitude < 1e-9f) n = Vector3.Cross(k.P[a + row + 1] - k.P[a], k.P[a + 1] - k.P[a]); if (Vector3.Dot(n, k.N[a] + k.N[a + row]) > 0) k.Q(a, a + row, a + row + 1, a + 1); else k.Q(a, a + 1, a + row + 1, a + row); }
+        }
     }
 }
