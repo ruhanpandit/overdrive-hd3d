@@ -24,7 +24,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: exterior_aircon_unit_02
-  m_Shader: {fileID: -6465566751694194690, guid: 91b35a51c19e84648884ca95c47a7bff, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: c3043854b14a93e488ff7a8f7ac8e644, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
@@ -86,7 +86,9 @@ Material:
     - _ConservativeDepthOffsetEnable: 0
     - _CullMode: 2
     - _CullModeForward: 2
+    - _Cutoff: 0.45
     - _DepthOffsetEnable: 0
+    - _Dither: 0
     - _DoubleSidedEnable: 0
     - _DoubleSidedGIMode: 0
     - _DoubleSidedNormalMode: 2
@@ -95,8 +97,8 @@ Material:
     - _EnableBlendModePreserveSpecularLighting: 1
     - _EnableFogOnTransparent: 1
     - _ExcludeFromTUAndAA: 0
-    - _Grime: 0.2
-    - _Leaks: 0.15
+    - _Grime: 0.08
+    - _Leaks: 0
     - _Macro: 0.18
     - _MaterialID: 1
     - _MaterialTypeMask: 2
@@ -111,7 +113,7 @@ Material:
     - _RefractionModel: 0
     - _RenderQueueType: 1
     - _RequireSplitLighting: 0
-    - _Smoothness: 1
+    - _Smoothness: 0.75
     - _SrcBlend: 1
     - _StencilRef: 0
     - _StencilRefDepth: 8
@@ -125,6 +127,7 @@ Material:
     - _StencilWriteMaskMV: 41
     - _SupportDecals: 1
     - _SurfaceType: 0
+    - _Thin: 0.35
     - _TransmissionEnable: 0
     - _TransparentBackfaceEnable: 0
     - _TransparentCullMode: 2

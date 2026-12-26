@@ -33,6 +33,9 @@ namespace Overdrive.EditorTools
         }
         public void QuadM(Vector3 o, Vector3 r, Vector3 u, float ao0 = 1, float ao1 = 1) => Quad(o, r, u, new Rect(0, 0, r.magnitude, u.magnitude), ao0, ao1);
 
+        /// <summary>A flat quad that faces n, whichever way r was given.</summary>
+        public void Face(Vector3 o, Vector3 r, Vector3 u, Vector3 n, Rect? uv = null, float ao0 = 1, float ao1 = 1) { if (Vector3.Dot(Vector3.Cross(u, r), n) < 0) { o += r; r = -r; } if (uv == null) QuadM(o, r, u, ao0, ao1); else Quad(o, r, u, uv.Value, ao0, ao1); }
+
         /// <summary>A box from its base centre, with chamfered vertical and top edges. No bottom.</summary>
         public void Box(Vector3 at, Quaternion q, Vector3 size, float bevel = 0.01f, float ao = 1, bool bottom = false)
         {
