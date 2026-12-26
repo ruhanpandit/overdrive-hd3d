@@ -45,7 +45,7 @@ namespace Overdrive.Game
 
         private void Rain(float amount)
         {
-            rain = Make("Rain", "Rain", 9000, 0.8f, false); Stretch(rain, 0.045f, 1); var m = rain.main; m.startSpeed = 0; m.startSize = new ParticleSystem.MinMaxCurve(0.010f, 0.018f); m.startColor = new Color(1, 1, 1, 0.32f); m.maxParticles = (int)(9000 * detail); var e = rain.emission; e.enabled = true; e.rateOverTime = 9500 * amount * detail;
+            rain = Make("Rain", "Rain", 9000, 0.8f, false); Stretch(rain, 0.03f, 1); var m = rain.main; m.startSpeed = 0; m.startSize = new ParticleSystem.MinMaxCurve(0.006f, 0.012f); m.startColor = new Color(1, 1, 1, 0.2f); m.maxParticles = (int)(9000 * detail); var e = rain.emission; e.enabled = true; e.rateOverTime = 9500 * amount * detail;
             var s = rain.shape; s.enabled = true; s.shapeType = ParticleSystemShapeType.Box; s.scale = new Vector3(34, 14, 40); var v = rain.velocityOverLifetime; v.enabled = true; v.space = ParticleSystemSimulationSpace.World; v.x = new ParticleSystem.MinMaxCurve(-1.2f, 0.4f); v.y = new ParticleSystem.MinMaxCurve(-9.5f, -7.5f); v.z = new ParticleSystem.MinMaxCurve(-0.4f, 0.8f);
         }
 
@@ -61,8 +61,8 @@ namespace Overdrive.Game
                 if (!wet && s > 0.12f) Puff(smoke, n * 4 + i, 34 * s * near, dt, p + Vector3.up * 0.12f, vel * 0.28f + view.transform.right * (Mathf.Sign((float)c.Vr) * 1.2f), 0.55f + 0.5f * s, new Color(0.62f, 0.62f, 0.63f, 0.8f * s), 1.1f);
                 if (wet && speed > 6)
                 {
-                    float w = Mathf.InverseLerp(6, 62, speed) + s * 0.6f; Vector3 back = -view.transform.forward; Puff(spray, n * 4 + i, (rear ? 62 : 26) * w * near, dt, p + back * 0.28f + Vector3.up * 0.14f, vel * 0.42f + back * 1.5f + Vector3.up * (1.6f + 2.6f * w), 0.34f + 0.34f * w, new Color(0.72f, 0.75f, 0.8f, 0.42f * w), 1.5f);
-                    if (rear) Puff(mist, n * 4 + i, 15 * w * near, dt, p + back * 0.8f + Vector3.up * 0.35f, vel * 0.5f + Vector3.up * 0.9f, 0.9f + 0.6f * w, new Color(0.66f, 0.7f, 0.75f, 0.26f * w), 0.7f, false);
+                    float w = Mathf.InverseLerp(6, 62, speed) + s * 0.6f; Vector3 back = -view.transform.forward; Puff(spray, n * 4 + i, (rear ? 62 : 26) * w * near, dt, p + back * 0.28f + Vector3.up * 0.14f, vel * 0.42f + back * 1.5f + Vector3.up * (1.6f + 2.6f * w), 0.34f + 0.34f * w, new Color(0.72f, 0.75f, 0.8f, 0.6f * w), 1.5f);
+                    if (rear) Puff(mist, n * 4 + i, 15 * w * near, dt, p + back * 0.8f + Vector3.up * 0.35f, vel * 0.5f + Vector3.up * 0.9f, 0.9f + 0.6f * w, new Color(0.66f, 0.7f, 0.75f, 0.4f * w), 0.7f, false);
                 }
                 if (info.surface > 0 && speed > 8 && rear) { float w = Mathf.InverseLerp(8, 60, speed) * 0.6f + s; Color d = info.surface == 2 ? new Color(0.85f, 0.88f, 0.92f, 0.3f * w) : new Color(0.55f, 0.44f, 0.32f, 0.26f * w); Puff(dust, n * 4 + i, 22 * w * near, dt, p + Vector3.up * 0.15f, vel * 0.35f + Vector3.up * 0.7f, 0.7f + 0.6f * w, d, 1.2f); }
             }

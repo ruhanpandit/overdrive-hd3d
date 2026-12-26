@@ -24,8 +24,6 @@ namespace Overdrive.Game
         public Ui(GameObject host)
         {
             var doc = host.AddComponent<UIDocument>(); doc.panelSettings = Resources.Load<PanelSettings>("Ui/Panel"); Root = doc.rootVisualElement; Root.styleSheets.Add(Resources.Load<StyleSheet>("Ui/Overdrive")); Root.AddToClassList("root");
-            Font f = null; string[] have = Font.GetOSInstalledFontNames(); foreach (string n in new[] { "Bahnschrift", "Segoe UI" }) if (Array.IndexOf(have, n) >= 0) { f = Font.CreateDynamicFontFromOSFont(n, 64); break; }
-            if (f) Root.style.unityFontDefinition = new StyleFontDefinition(FontDefinition.FromFont(f));
             HudLayer = Layer("hud"); ScreenLayer = Layer(null); Cover = Layer("loading"); HudLayer.pickingMode = PickingMode.Ignore; Cover.style.display = DisplayStyle.None; HudLayer.style.display = DisplayStyle.None; Root.RegisterCallback<PointerMoveEvent>(e => mouse = e.position, TrickleDown.TrickleDown);
             VisualElement Layer(string c) { var v = new VisualElement(); v.AddToClassList("layer"); if (c != null) v.AddToClassList(c); Root.Add(v); return v; }
         }

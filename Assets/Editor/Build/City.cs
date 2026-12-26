@@ -62,7 +62,7 @@ namespace Overdrive.EditorTools
         {
             Material m = Mats.Make("Road_city", "Road"); void T(string p, string t) => m.SetTexture(p, Mats.Tex("Assets/Art/Textures/" + t));
             T("_BaseMap", "Asphalt025C/Asphalt025C_BC"); T("_NormalMap", "Asphalt025C/Asphalt025C_N"); T("_MaskMap", "Asphalt025C/Asphalt025C_M"); T("_WornBase", "Asphalt026C/Asphalt026C_BC"); T("_WornNormal", "Asphalt026C/Asphalt026C_N"); T("_WornMask", "Asphalt026C/Asphalt026C_M"); T("_LineMap", "Leaking004/Leaking004_BC");
-            m.SetFloat("_Lanes", 8); m.SetFloat("_Puddles", 0.5f); m.SetFloat("_Wear", 0.55f); m.SetFloat("_Rubber", 0.4f); m.SetFloat("_Tiling", 0.34f); m.SetFloat("_WornTiling", 0.3f); m.SetFloat("_EdgeInset", 0.6f); s.Road(m);
+            m.SetFloat("_Lanes", 8); m.SetFloat("_Crossings", 187); m.SetFloat("_Puddles", 0.5f); m.SetFloat("_Wear", 0.55f); m.SetFloat("_Rubber", 0.4f); m.SetFloat("_Tiling", 0.34f); m.SetFloat("_WornTiling", 0.3f); m.SetFloat("_EdgeInset", 0.6f); s.Road(m);
             Material kerb = Mats.Surface("Kerb_granite", "granite_tile", 1.6f, true, new Color(0.62f, 0.62f, 0.62f), 0.4f, 0.6f), slab = Mats.Surface("Pavement", "concrete_pavement", 2.4f, true, new Color(0.72f, 0.7f, 0.68f), 0.6f, 0.7f);
             s.Strip("Gutter", Mats.Surface("Gutter", "concrete_layers_02", 2, true, new Color(0.5f, 0.5f, 0.5f), 0.7f, 0.8f), new[] { new Vector2(-0.02f, 0.004f), new Vector2(0.62f, 0.004f) }, 0, false);
             s.Strip("Kerb", kerb, new[] { new Vector2(0.62f, 0), new Vector2(0.62f, 0.13f), new Vector2(0.65f, 0.15f), new Vector2(0.92f, 0.15f) }, 0, false);
@@ -263,7 +263,7 @@ namespace Overdrive.EditorTools
             int k = 0; for (double u = 4; u < s.T.Length - 10; u += 13, k++)
             {
                 int side = k % 2 == 0 ? 1 : -1; Vector3 p = s.At(u, 0, out _, out Vector3 r, out float hw) + r * side * (hw + 1.35f) + Vector3.up * 0.15f; s.Put(lamp, "Lamps", p, Quaternion.LookRotation(-r * side)); bool dead = s.Chance(0.05); if (dead) continue;
-                Light l = s.Spot("Lamps", p + Vector3.up * 9.6f - r * side * 2.9f, Vector3.down - r * side * 0.12f, s.R(46000, 54000), s.Chance(0.3) ? s.R(3800, 4200) : s.R(2900, 3300), 168, 50, false, 62, 0.8f); s.Lamps.Add(l);
+                Light l = s.Spot("Lamps", p + Vector3.up * 9.6f - r * side * 2.9f, Vector3.down - r * side * 0.12f, s.R(46000, 54000), (k / 9) % 3 == 0 ? s.R(2700, 3100) : s.R(3700, 4300), 168, 50, false, 62, 0.8f); s.Lamps.Add(l);
             }
         }
         private static void Furniture()
@@ -298,7 +298,7 @@ namespace Overdrive.EditorTools
         private static void Light_()
         {
             s.Sky(SkyType.Gradient); var g = s.Effect<GradientSky>(); g.top.Override(new Color(0.010f, 0.012f, 0.018f)); g.middle.Override(new Color(0.055f, 0.042f, 0.034f)); g.bottom.Override(new Color(0.03f, 0.024f, 0.02f)); g.gradientDiffusion.Override(2.2f); g.skyIntensityMode.Override(SkyIntensityMode.Exposure); g.exposure.Override(4.0f);
-            s.Fog(210, 2, 70, new Color(0.86f, 0.9f, 1f)); s.Camera(2.1f, 0.6f, -4, 4, -5); s.Reflections(52, 18, 34); s.Probes(3, 27, 18);
+            s.Fog(210, 2, 70, new Color(0.86f, 0.9f, 1f)); s.Camera(1.8f, 0.6f, -6, 2, -4); s.Reflections(52, 18, 34); s.Probes(3, 27, 18);
         }
     }
 }

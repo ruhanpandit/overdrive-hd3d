@@ -146,7 +146,7 @@ namespace Overdrive.EditorTools
         }
         public static Material Facade(string tex, Vector2 cells, float lit, float nits, float grime = 0.4f, float leaks = 0.4f, string name = null, Color? tint = null)
         {
-            Material m = Maps(Make(name ?? tex, "Facade"), $"Assets/Art/Textures/{tex}/{tex}"); m.SetVector("_Cells", cells); m.SetFloat("_LitShare", lit); m.SetFloat("_WindowNits", nits); m.SetFloat("_Grime", grime); m.SetFloat("_Leaks", leaks);
+            Material m = Maps(Make(name ?? tex, "Facade"), $"Assets/Art/Textures/{tex}/{tex}"); m.SetVector("_Cells", cells); m.SetTexture("_InteriorMap", Tex("Assets/Art/Interiors/Interiors_BC")); m.SetFloat("_LitShare", lit); m.SetFloat("_WindowNits", nits); m.SetFloat("_Grime", grime); m.SetFloat("_Leaks", leaks);
             m.SetColor("_Tint", tint ?? Color.white); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive; return m;
         }
         public static Material Model(string id, string mat, bool cutout = false)

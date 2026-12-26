@@ -36,8 +36,9 @@ void Road_float(float4 UV0, float4 UV1, float4 VertexColor, float3 PositionWS, f
     float row = floor((back - 5.2) / 9); float rb = back - 5.2 - row * 9; float sd = (frac(row * 0.5) < 0.25 ? 1 : -1) * 3; float gx = abs(d - sd);
     float slot = step(0, row) * step(row, 7) * max(step(rb, 0.14) * step(gx, 1.5), step(rb, 1.2) * step(abs(gx - 1.43), 0.07));
     lane = max(lane * step(2.2, u) * step(75, back + 0.0) , max(start, slot));
-    float worn = SAMPLE_TEXTURE2D(_LineMap, sampler_LineMap, w * 0.45).r; worn = saturate(worn * 1.25 - _Wear * 0.45 * Fbm(w * 0.35) - rubber * 0.4);
-    float paint = saturate(max(edge, lane) * worn) * _Lines; base = lerp(base, _LineColor.rgb * (0.7 + 0.3 * a.r / 0.2 * 0.2), paint * 0.92); sm = lerp(sm, 0.48, paint); nts.xy *= 1 - paint * 0.6;
+    if (_Crossings > 0) { float near2 = abs(u - round(u / _Crossings) * _Crossings) ; float zebra = step(near2, 1.6) * step(frac(d / 1.1), 0.5) * step(abs(d), hw - 1); float stop_ = step(abs(near2 - 3.1), 0.16) * step(abs(d), hw - 1); lane = u > 60 && back > 60 ? max(lane * step(3.4, near2), max(zebra, stop_)) : lane; }
+    float worn = SAMPLE_TEXTURE2D(_LineMap, sampler_LineMap, w * 0.45).r; worn = saturate(0.5 + worn * 0.9 - _Wear * 0.75 * smoothstep(0.3, 0.75, Fbm(w * 0.35)) - rubber * 0.35 - 0.35 * smoothstep(0.6, 0.8, Noise2(w * 7)));
+    float paint = saturate(max(edge, lane) * worn) * _Lines; base = lerp(base, _LineColor.rgb * (0.7 + 0.3 * a.r / 0.2 * 0.2), paint * 0.95); sm = lerp(sm, 0.48, paint); nts.xy *= 1 - paint * 0.6;
 
     // Dirt gathers at the edges.
     float side = smoothstep(1.6, 0.0, hw - abs(d)) * (0.4 + 0.6 * Fbm(w * 0.8)); base = lerp(base, _DustColor.rgb * 0.5, saturate(side * 0.35 + _Dust * smoothstep(0.35, 0.8, Fbm(w * 0.25) + side * 0.5)));
@@ -46,7 +47,7 @@ void Road_float(float4 UV0, float4 UV1, float4 VertexColor, float3 PositionWS, f
     float wet = _OD_Weather.x; float height = a.r; float dip = Fbm(w * 0.075 + 5.1) * 0.75 + Fbm(w * 0.5) * 0.25 + smoothstep(2.2, 0.2, hw - abs(d)) * 0.13 - crack * -0.05;
     float puddle = smoothstep(0.70 - _Puddles * 0.24, 0.78 - _Puddles * 0.2, dip + (0.5 - ma.b) * 0.05) * wet; puddle *= 1 - rubber * 0.35;
     float film = wet * saturate(0.55 + 0.45 * Fbm(w * 0.6));
-    base *= lerp(1, 0.42, film * 0.85); base = lerp(base, base * 0.7, puddle);
+    base *= lerp(1, lerp(0.42, 0.72, paint), film * 0.85); base = lerp(base, base * 0.7, puddle);
     sm = lerp(sm, 0.86, film * 0.9); sm = lerp(sm, 0.965, puddle);
     nts.xy *= lerp(1, 0.45, film); nts.xy *= 1 - puddle; nts.xy += Ripples(w, _OD_Weather.z) * 0.10 * _OD_Weather.y * saturate(puddle + film * 0.15) * saturate(1.5 - px * 60);
     nts = normalize(float3(nts.xy, max(nts.z, 0.05)));

@@ -78,12 +78,12 @@ def write(name, props, blocks, transparent=False, clip=False, coat=False, unlit=
 
 LIT = ['BaseColor', 'NormalWS', 'Metallic', 'Smoothness', 'Occlusion', 'Emission']
 white = (1, 1, 1, 1, 'ldr'); black = (0, 0, 0, 1, 'hdr')
-write('Road', {'_BaseMap': 'grey', '_NormalMap': 'bump', '_MaskMap': 'white', '_WornBase': 'grey', '_WornNormal': 'bump', '_WornMask': 'white', '_LineMap': 'white', '_Tiling': 0.33, '_WornTiling': 0.25, '_NormalScale': 1, '_BaseTint': white, '_Puddles': 0.5, '_Wear': 0.5, '_LineColor': (.78, .77, .72, 1, 'ldr'),
+write('Road', {'_Crossings': 0, '_BaseMap': 'grey', '_NormalMap': 'bump', '_MaskMap': 'white', '_WornBase': 'grey', '_WornNormal': 'bump', '_WornMask': 'white', '_LineMap': 'white', '_Tiling': 0.33, '_WornTiling': 0.25, '_NormalScale': 1, '_BaseTint': white, '_Puddles': 0.5, '_Wear': 0.5, '_LineColor': (.78, .77, .72, 1, 'ldr'),
                '_EdgeInset': 0.45, '_Lanes': 3, '_Rubber': 0.5, '_Lines': 1, '_Length': 1000, '_Dust': 0, '_DustColor': (.5, .4, .28, 1, 'ldr')}, LIT)
 SURF = {'_BaseMap': 'white', '_NormalMap': 'bump', '_MaskMap': 'white', '_EmissionMap': 'white', '_BaseColor': white, '_GlowColor': black, '_Tiling': (1, 1, 0, 0), '_World': 0, '_NormalScale': 1, '_Metallic': 1, '_Smoothness': 1, '_AO': 1, '_Porosity': 0.6, '_Grime': 0.3, '_GrimeColor': (.05, .045, .04, 1, 'ldr'), '_Leaks': 0, '_Macro': 0.25, '_WetScale': 1, '_Coat': 0}
 write('Surface', SURF, LIT)
 write('SurfaceCutout', {**SURF, '_Cutoff': 0.4}, LIT + ['Alpha', 'AlphaClipThreshold'], clip=True, double=True)
-write('Facade', {'_BaseMap': 'white', '_NormalMap': 'bump', '_MaskMap': 'white', '_EmissionMap': 'black', '_Tint': white, '_Cells': (8, 8, 0, 0), '_LitShare': 0.35, '_WindowNits': 60, '_Grime': 0.4, '_Leaks': 0.5}, LIT)
+write('Facade', {'_InteriorMap': 'black', '_BaseMap': 'white', '_NormalMap': 'bump', '_MaskMap': 'white', '_EmissionMap': 'black', '_Tint': white, '_Cells': (8, 8, 0, 0), '_LitShare': 0.35, '_WindowNits': 60, '_Grime': 0.4, '_Leaks': 0.5}, LIT)
 write('Room', {'_InteriorMap': 'grey', '_RoomSize': (3, 3, 4, 0.0), '_LitShare': 0.45, '_Nits': 90, '_Shop': 0, '_GlassColor': (.012, .015, .016, 1, 'ldr'), '_Dirt': 0.3}, LIT)
 write('CarPaint', {'_BaseColor': (.4, .02, .03, 1, 'ldr'), '_FlakeColor': (.8, .3, .3, 1, 'ldr'), '_Metallic': 0.55, '_Smoothness': 0.62, '_Flakes': 0.35, '_Dirt': 0.15, '_DirtColor': (.09, .075, .06, 1, 'ldr'), '_Drops': 0, '_Scratches': 0, '_ScratchMap': 'black', '_Carbon': 0}, LIT + ['CoatMask'], coat=True)
 write('CarGlass', {'_BaseColor': (.02, .024, .024, 1, 'ldr'), '_Alpha': 0.35, '_Smoothness': 0.97, '_Drops': 0, '_Smudges': 0.2, '_SmudgeMap': 'black', '_GlowColor': black, '_Cracks': 0}, ['BaseColor', 'NormalWS', 'Metallic', 'Smoothness', 'Emission', 'Alpha'], transparent=True, decals=False)
