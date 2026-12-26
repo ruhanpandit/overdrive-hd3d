@@ -17,15 +17,15 @@ namespace Overdrive.EditorTools
 
         public static string Build()
         {
-            Kit.Forget(); Kit.Override = null; s = new TrackScene("reactor-loop"); s.Info.night = true; s.Info.covered = new[] { new Vector2Int(0, s.T.N) }; s.Info.wetness = 0.22f;
-            Material road = Nature.Road("Road_reactor", "Asphalt026C", "asphalt_02", 0, null, Color.white, 4, 0.55f, 0.1f, new Color(0.2f, 0.18f, 0.16f)); road.SetFloat("_Puddles", 0.42f); road.SetColor("_BaseTint", new Color(1.1f, 1.1f, 1.1f)); s.Road(road);
-            Material conc = Mats.Surface("Bore_concrete", "concrete_wall_006", 3.6f, true, new Color(0.78f, 0.77f, 0.75f), 0.6f, 0.75f, 1.1f), slab = Mats.Surface("Bore_panel", "concrete_panels", 4.2f, true, new Color(0.8f, 0.79f, 0.77f), 0.6f, 0.7f, 0.9f), floor = Mats.Surface("Hall_floor", "concrete_floor_worn_001", 3.4f, true, new Color(0.75f, 0.75f, 0.74f), 0.4f, 0.6f), yellow = Mats.Plain("Safety_yellow", new Color(0.62f, 0.42f, 0.04f), 0, 0.5f, 0.6f, 0.2f), steel = Mats.Plain("Hall_steel", new Color(0.2f, 0.23f, 0.24f), 0.2f, 0.45f, 0.6f), roof = Mats.Surface("Hall_roof", "CorrugatedSteel005", 3, true, new Color(0.42f, 0.43f, 0.44f), 0.1f, 0.6f, 0.2f);
+            Kit.Forget(); Kit.Override = null; s = new TrackScene("reactor-loop"); s.Info.night = true; s.Info.covered = new[] { new Vector2Int(0, s.T.N) }; s.Info.wetness = 0.36f;
+            Material road = Nature.Road("Road_reactor", "Asphalt026C", "asphalt_02", 0, null, Color.white, 4, 0.25f, 0.05f, new Color(0.2f, 0.18f, 0.16f)); road.SetFloat("_Puddles", 0.42f); road.SetColor("_BaseTint", new Color(1.1f, 1.1f, 1.1f)); s.Road(road);
+            Material conc = Mats.Surface("Bore_concrete", "concrete_wall_006", 3.6f, true, new Color(1.0f, 0.99f, 0.97f), 0.6f, 0.45f, 0.6f), slab = Mats.Surface("Bore_panel", "concrete_slab_wall", 5.2f, true, new Color(1.0f, 1.0f, 1.0f), 0.6f, 0.4f, 0.5f), floor = Mats.Surface("Hall_floor", "concrete_floor_worn_001", 3.4f, true, new Color(0.75f, 0.75f, 0.74f), 0.4f, 0.6f), yellow = Mats.Plain("Safety_yellow", new Color(0.62f, 0.42f, 0.04f), 0, 0.5f, 0.6f, 0.2f), steel = Mats.Plain("Hall_steel", new Color(0.42f, 0.47f, 0.46f), 0, 0.45f, 0.6f), roof = Mats.Surface("Hall_roof", "CorrugatedSteel005", 3, true, new Color(0.8f, 0.81f, 0.82f), 0.1f, 0.4f, 0.2f);
             s.Wall(conc, 0.95f, 0.3f, 0.34f, 0, null, "Kerb_wall"); s.Strip("Kerb_band", yellow, new[] { new Vector2(0.296f, 0.78f), new Vector2(0.296f, 0.92f) }, 0, false);
             s.Strip("Bore", conc, Bore.Take(3).ToArray(), 0, false, i => !HallAt(i)); s.Strip("Bore_roof", slab, Bore.Skip(2).ToArray(), 0, false, i => !HallAt(i));
             s.Strip("Hall_floor", floor, new[] { new Vector2(0.6f, 0.02f), new Vector2(Side, 0.02f) }, 0, false, HallAt); s.Strip("Hall_wall", slab, new[] { new Vector2(Side, 0), new Vector2(Side, Tall) }, 0, false, HallAt); s.Strip("Hall_roof", roof, new[] { new Vector2(Side, Tall), new Vector2(-19.5f, Tall + 1.6f) }, 0, false, HallAt);
-            foreach (double u in new[] { 196.0, 852.0, 1146.0, 1760.0 }) Portal(u, conc, yellow); Ribs(conc); Halls(steel, yellow); Pipes(); Lights(steel); Pool(floor, yellow, steel); Turbines(yellow); Props(); s.Chevrons(0.012f, 0.95f, 1.2f); s.Gantry(60);
+            foreach (double u in new[] { 196.0, 852.0, 1146.0, 1760.0 }) Portal(u, conc, yellow); Ribs(conc); Halls(steel, yellow); Pipes(); Lights(steel); Pool(floor, yellow, steel); Turbines(yellow); Props(); s.Chevrons(0.012f, 0.95f, 1.2f); s.Gantry(60); s.Hoardings(0.27f, 0.08f, 0.68f, 0.16f);
             s.Sky(SkyType.Gradient); var g = s.Effect<GradientSky>(); g.top.Override(new Color(0.01f, 0.01f, 0.01f)); g.middle.Override(new Color(0.01f, 0.01f, 0.01f)); g.bottom.Override(new Color(0.01f, 0.01f, 0.01f)); g.skyIntensityMode.Override(SkyIntensityMode.Exposure); g.exposure.Override(0);
-            s.Fog(230, -14, 60, new Color(0.95f, 0.95f, 0.95f), 0.4f, 120); s.Camera(5.2f, 0.7f, -4, 8, -4); s.Reflections(66, 4, 17); s.Probes(2, 18, 13); return s.Save();
+            s.Fog(230, -14, 60, new Color(0.95f, 0.95f, 0.95f), 0.4f, 120); s.Camera(3.9f, 0.7f, -20, 3, -8); s.Reflections(66, 4, 17); s.Probes(2, 18, 13); return s.Save();
         }
 
         /// <summary>The end wall of a hall, with the tunnel's mouth in it.</summary>
@@ -64,20 +64,11 @@ namespace Overdrive.EditorTools
             Material glass = Mats.Make("Control_room", "Room"); glass.SetTexture("_InteriorMap", Mats.Tex("Assets/Art/Interiors/Interiors_BC")); glass.SetVector("_RoomSize", new Vector4(3, 2.2f, 4, 0)); glass.SetFloat("_LitShare", 1); glass.SetFloat("_Nits", 220); s.Static("Control_rooms", "Halls", room, glass, false); s.Static("Control_frames", "Halls", frame, steel, true);
         }
 
-        /// <summary>A pipe that follows the road.</summary>
-        private static void Pipe(int side, float d, float y, float r, Material m, Func<int, bool> where, int sides = 12, float flange = 12)
-        {
-            const int chunk = 40; int n = s.T.N; for (int c = 0; c * chunk < n; c++)
-            {
-                var k = new MeshKit(); var pts = new List<Vector3>(); void End() { if (pts.Count > 1) k.Tube(pts, r, sides, false); pts.Clear(); }
-                for (int i = 0; i <= chunk && c * chunk + i <= n; i++) { int at = (c * chunk + i) % n; if (!where(at)) { End(); continue; } Sample q = s.T.Samples[at]; Vector3 p = SimSpace.Beside(q, side * (q.W + d)) + Y * y; pts.Add(p); if (flange > 0 && (int)(at * s.T.Ds / flange) != (int)((at + 1) * s.T.Ds / flange)) { Vector3 f = new Vector3(-(float)q.Tx, 0, (float)q.Tz); k.Tube(new[] { p - f * 0.06f, p + f * 0.06f }, r * 1.35f, sides); } } End(); s.Static("Pipe", "Pipes", k, m, true, 0.006f);
-            }
-        }
         private static void Pipes()
         {
             Material galv = Mats.Surface("Pipe_galv", "Metal009", 0.9f, true, new Color(0.5f, 0.5f, 0.5f), 0.1f, 0.6f, 0.4f), red = Mats.Plain("Pipe_red", new Color(0.32f, 0.045f, 0.035f), 0, 0.5f, 0.6f, 0.1f, 0.3f), green = Mats.Plain("Pipe_green", new Color(0.12f, 0.22f, 0.16f), 0, 0.45f, 0.6f, 0.1f, 0.3f), lag = Mats.Surface("Pipe_lagging", "Metal009", 0.7f, true, new Color(0.72f, 0.72f, 0.70f), 0.1f, 0.5f, 0.3f, 0.7f, 0.8f), rust = Mats.Surface("Pipe_rust", "rusty_metal_04", 1.1f, true, new Color(0.7f, 0.62f, 0.56f), 0.3f, 0.5f), cable = Mats.Plain("Cable", new Color(0.035f, 0.035f, 0.04f), 0, 0.35f, 0.4f);
-            bool T(int i) => !HallAt(i); Pipe(1, 1.32f, 4.55f, 0.24f, lag, T, 14); Pipe(1, 1.5f, 3.95f, 0.13f, red, T); Pipe(1, 1.55f, 3.6f, 0.09f, green, T, 10, 6); Pipe(-1, 1.4f, 4.4f, 0.16f, rust, T); Pipe(-1, 1.5f, 3.98f, 0.11f, galv, T, 10); Pipe(-1, -3.4f, 7.7f, 0.42f, lag, T, 18, 9); Pipe(1, -4.6f, 8.0f, 0.2f, red, T, 12); Pipe(1, Side - 0.75f, 8.8f, 0.4f, lag, HallAt, 16, 9); Pipe(-1, Side - 0.7f, 9.4f, 0.28f, rust, HallAt, 14, 9); Pipe(-1, Side - 0.6f, 4.0f, 0.12f, red, HallAt, 10, 9);
-            foreach (float o in new[] { -0.12f, 0, 0.12f, 0.22f }) Pipe(-1, 1.45f + o, 2.98f, 0.035f, cable, T, 6, 0); s.Strip("Cable_tray", galv, new[] { new Vector2(1.72f, 2.92f), new Vector2(1.18f, 2.92f), new Vector2(1.18f, 3.02f) }, -1, false, T);
+            bool T(int i) => !HallAt(i); s.Pipe(1, 1.32f, 4.55f, 0.24f, lag, T, 14); s.Pipe(1, 1.5f, 3.95f, 0.13f, red, T); s.Pipe(1, 1.55f, 3.6f, 0.09f, green, T, 10, 6); s.Pipe(-1, 1.4f, 4.4f, 0.16f, rust, T); s.Pipe(-1, 1.5f, 3.98f, 0.11f, galv, T, 10); s.Pipe(-1, -3.4f, 7.7f, 0.42f, lag, T, 18, 9); s.Pipe(1, -4.6f, 8.0f, 0.2f, red, T, 12); s.Pipe(1, Side - 0.75f, 8.8f, 0.4f, lag, HallAt, 16, 9); s.Pipe(-1, Side - 0.7f, 9.4f, 0.28f, rust, HallAt, 14, 9); s.Pipe(-1, Side - 0.6f, 4.0f, 0.12f, red, HallAt, 10, 9);
+            foreach (float o in new[] { -0.12f, 0, 0.12f, 0.22f }) s.Pipe(-1, 1.45f + o, 2.98f, 0.035f, cable, T, 6, 0); s.Strip("Cable_tray", galv, new[] { new Vector2(1.72f, 2.92f), new Vector2(1.18f, 2.92f), new Vector2(1.18f, 3.02f) }, -1, false, T);
         }
 
         private static void Lights(Material steel)
@@ -88,10 +79,10 @@ namespace Overdrive.EditorTools
             {
                 if (Hall(u)) continue; bool old = u > 560 && u < 1420; Vector3 p = s.At(u, 0, out Vector3 f, out Vector3 r, out float hw); if (s.Chance(0.06)) continue;
                 foreach (int sd in new[] { -1, 1 }) { Vector3 at = p + r * sd * (hw - 0.6f) + Y * 7.0f; s.Put(old ? sod : tube, "Lamps", at, Quaternion.LookRotation(f, (-r * sd * 0.6f + Y * 0.8f).normalized)); }
-                if (k % 2 == 0) { int sd = k % 4 == 0 ? 1 : -1; Light l = s.Spot("Lamps", p + r * sd * (hw - 1.0f) + Y * 6.8f, (-r * sd * 0.62f - Y).normalized, s.R(21000, 25000), old ? s.R(2000, 2200) : s.R(3900, 4400), 160, 34, false, 50, 0.6f); s.Lamps.Add(l); }
+                if (k % 2 == 0) foreach (int sd in new[] { -1, 1 }) { Light l = s.Spot("Lamps", p + r * sd * (hw - 1.0f) + Y * 6.8f, (-r * sd * 0.62f - Y).normalized, s.R(80000, 95000), old ? s.R(2000, 2200) : s.R(3900, 4400), 164, 40, false, 50, 0.6f); if (k % 4 == (sd > 0 ? 0 : 2)) s.Lamps.Add(l); }
             }
-            var bell = new MeshKit(); var lens = new MeshKit(); bell.Tube(new[] { new Vector3(0, 0, 0), new Vector3(0, 0.25f, 0), new Vector3(0, 0.5f, 0) }, 0.36f, 18, false, 0.4f); bell.Tube(new[] { new Vector3(0, 0.5f, 0), new Vector3(0, 0.85f, 0) }, 0.13f, 12); lens.Tube(new[] { new Vector3(0, 0.05f, 0), new Vector3(0, 0.06f, 0) }, 0.31f, 18); GameObject bay = Kit.Made("High_bay", 0.003f, (bell, steel), (lens, Mats.Glow("High_bay", new Color(1, 0.9f, 0.76f), 24000)));
-            for (double u = 9; u < s.T.Length; u += 18) { if (!Hall(u)) continue; Vector3 p = s.At(u, 0, out _, out Vector3 r, out float hw); foreach (float d in new[] { -0.72f, 0f, 0.72f }) { Vector3 at = p + r * d * (hw + 8) + Y * (Tall - 2.6f); s.Put(bay, "Lamps", at, I); if (d == 0) continue; Light l = s.Spot("Lamps", at, Vector3.down, 62000, u > 800 && u < 1200 ? 3000 : 4000, 128, 34, false, 45, 0.6f); s.Lamps.Add(l); } }
+            var bell = new MeshKit(); var lens = new MeshKit(); bell.Tube(new[] { new Vector3(0, 0, 0), new Vector3(0, 0.25f, 0), new Vector3(0, 0.5f, 0) }, 0.36f, 18, false, 0.4f); bell.Tube(new[] { new Vector3(0, 0.5f, 0), new Vector3(0, 0.85f, 0) }, 0.13f, 12); lens.Tube(new[] { new Vector3(0, 0.05f, 0), new Vector3(0, 0.06f, 0) }, 0.31f, 18); GameObject bay = Kit.Made("High_bay", 0.003f, (bell, steel), (lens, Mats.Glow("High_bay", new Color(1, 0.9f, 0.76f), 40000)));
+            for (double u = 9; u < s.T.Length; u += 18) { if (!Hall(u)) continue; Vector3 p = s.At(u, 0, out _, out Vector3 r, out float hw); foreach (float d in new[] { -0.72f, 0f, 0.72f }) { Vector3 at = p + r * d * (hw + 8) + Y * (Tall - 2.6f); s.Put(bay, "Lamps", at, I); if (d == 0) { s.Point("Lamps", at - Y * 1.2f, 75000, 4100, 30, null, 0); continue; } Light l = s.Spot("Lamps", at, Vector3.down, 420000, u > 800 && u < 1200 ? 4600 : 4100, 165, 50, false, 30, 0.6f); s.Lamps.Add(l); } }
         }
         private static GameObject Tube(string name, Color c, float nits, Material steel) { var b = new MeshKit(); var g = new MeshKit(); b.Box(new Vector3(0, 0, 0), I, new Vector3(0.24f, 0.09f, 1.65f), 0.02f, 1, true); foreach (float x in new[] { -0.055f, 0.055f }) g.Tube(new[] { new Vector3(x, -0.03f, -0.76f), new Vector3(x, -0.03f, 0.76f) }, 0.022f, 8); foreach (float z in new[] { -0.8f, 0.8f }) b.Box(new Vector3(0, -0.06f, z), I, new Vector3(0.2f, 0.07f, 0.05f), 0.01f, 1, true); return Kit.Made(name, 0.004f, (b, steel), (g, Mats.Glow(name, c, nits))); }
 
@@ -106,7 +97,7 @@ namespace Overdrive.EditorTools
             foreach (float x in new[] { -4.4f, -2.8f }) curb.Box(P(x, 1.2f, 0), q, new Vector3(0.25f, 0.5f, D + 1), 0.02f, 1, true); rack.Box(P(-3.6f, 1.7f, 1), q, new Vector3(1.4f, 2.1f, 1.4f), 0.05f, 1, true); rack.Tube(new[] { P(-3.6f, 7.4f, 1), P(-3.6f, -2.6f, 1) }, 0.16f, 12);
             s.Static("Pool_curb", "Pool", curb, floor); s.Static("Pool_tile", "Pool", tile, Mats.Surface("Pool_steel", "concrete_tiles_02", 2, true, new Color(0.75f, 0.8f, 0.85f), 0, 0.1f), false); s.Static("Pool_racks", "Pool", rack, steel, false); s.Static("Pool_rail", "Pool", rail, yellow); s.Static("Pool_glow", "Pool", glow, Mats.Glow("Cherenkov", new Color(0.1f, 0.42f, 1f), 1500), false);
             Material surf = Mats.Make("Pool_water", "CarGlass"); surf.SetColor("_BaseColor", new Color(0.01f, 0.03f, 0.05f)); surf.SetFloat("_Alpha", 0.16f); surf.SetFloat("_Smudges", 0); surf.SetFloat("_Smoothness", 0.98f); s.Static("Pool_water", "Pool", water, surf, false);
-            foreach (float x in new[] { -8f, -2.6f, 2.6f, 8f }) s.Point("Pool", P(x, -1.6f, 0), 30000, 6500, 22, new Color(0.12f, 0.45f, 1f), 1);
+            foreach (float x in new[] { -8f, -2.6f, 2.6f, 8f }) s.Point("Pool", P(x, -1.6f, 0), 70000, 6500, 30, new Color(0.12f, 0.45f, 1f), 1);
         }
 
         private static void Turbines(Material yellow)

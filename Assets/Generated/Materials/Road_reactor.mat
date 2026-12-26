@@ -111,7 +111,7 @@ Material:
     - _DoubleSidedNormalMode: 2
     - _DstBlend: 0
     - _DstBlend2: 0
-    - _Dust: 0.1
+    - _Dust: 0.05
     - _EdgeInset: 0.9
     - _EnableBlendModePreserveSpecularLighting: 1
     - _EnableFogOnTransparent: 1
@@ -157,7 +157,7 @@ Material:
     - _TransparentWritingMotionVec: 0
     - _TransparentZWrite: 0
     - _UseShadowThreshold: 0
-    - _Wear: 0.55
+    - _Wear: 0.25
     - _WornTiling: 0.3
     - _ZTestDepthEqualForOpaque: 3
     - _ZTestGBuffer: 4

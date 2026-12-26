@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Overdrive.Game;
+using Overdrive.Sim;
 using UnityEngine;
 
 namespace Overdrive.EditorTools
@@ -102,6 +104,15 @@ Material o = Mats.Make(name, "SurfaceCutout"); o.SetTexture("_BaseMap", Mats.Tex
             Color t0 = c[colour % c.Length]; Material side = Mats.Surface("Container_" + colour % c.Length, "blue_metal_plate", 2.4f, false, Color.Lerp(t0, Color.white, 0.12f) * 1.1f, 0.1f, 0.85f, 1.1f, 0.5f, 0.7f, 0); side.SetTexture("_BaseMap", Mats.Tex("Assets/Art/Trackside/Container_BC")); side.SetVector("_Tiling", new Vector4(1 / 12.2f, 1 / 2.6f, 0, 0)); side.SetTexture("_NormalMap", null); side.SetColor("_GrimeColor", new Color(0.13f, 0.07f, 0.045f)); Material edge = Mats.Surface("Container_edge_" + colour % c.Length, null, 1, true, t0 * 0.8f, 0.1f, 0.7f, 0.6f, 1, 0.45f, 0);
             var flat = new MeshKit(); flat.Face(new Vector3(W / 2 - 0.02f, 0.14f, L / 2), -Z * L, Y * (H - 0.2f), X); flat.Face(new Vector3(-W / 2 + 0.02f, 0.14f, -L / 2), Z * L, Y * (H - 0.2f), -X); flat.Face(new Vector3(-W / 2, 0.14f, L / 2 - 0.03f), X * W, Y * (H - 0.2f), Z); flat.Face(new Vector3(W / 2, 0.14f, -L / 2 + 0.05f), -X * W, Y * (H - 0.2f), -Z); flat.QuadM(new Vector3(-W / 2, H - 0.02f, -L / 2), X * W, Z * L);
             return Kit.MadeTwo($"Container3_{size}_{colour % c.Length}", 0.004f, 0.10f, (wall, side), (flat, side), (frame, edge));
+        }
+        /// <summary>A pipe that follows the road.</summary>
+        public static void Pipe(this TrackScene s, int side, float d, float y, float r, Material m, Func<int, bool> where, int sides = 12, float flange = 12)
+        {
+            const int chunk = 40; int n = s.T.N; for (int c = 0; c * chunk < n; c++)
+            {
+                var k = new MeshKit(); var pts = new List<Vector3>(); void End() { if (pts.Count > 1) k.Tube(pts, r, sides, false); pts.Clear(); }
+                for (int i = 0; i <= chunk && c * chunk + i <= n; i++) { int at = (c * chunk + i) % n; if (!where(at)) { End(); continue; } Sample q = s.T.Samples[at]; Vector3 p = SimSpace.Beside(q, side * (q.W + d)) + Vector3.up * y; pts.Add(p); if (flange > 0 && (int)(at * s.T.Ds / flange) != (int)((at + 1) * s.T.Ds / flange)) { Vector3 f = new Vector3(-(float)q.Tx, 0, (float)q.Tz); k.Tube(new[] { p - f * 0.06f, p + f * 0.06f }, r * 1.35f, sides); } } End(); s.Static("Pipe", "Pipes", k, m, true, 0.006f);
+            }
         }
     }
 }

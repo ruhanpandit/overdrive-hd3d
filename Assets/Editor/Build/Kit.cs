@@ -70,7 +70,7 @@ namespace Overdrive.EditorTools
             Material o = Override?.Invoke(name, variant); if (o) return o;
             if (name.EndsWith("_glass")) return Mats.Plain("Glass_plain", new Color(0.03f, 0.035f, 0.035f), 0, 0.95f, 0.1f);
             if (name.EndsWith("_bulb")) return Mats.Glow("Bulb_warm", new Color(1, 0.8f, 0.55f), 6000);
-            bool shell = name.StartsWith("drone_rock") || name.StartsWith("rock_face") || name == "mountainside"; Material x = Mats.Model(id, name, cut.Contains(name) || shell || Leafy(id, name)); if (shell) x.SetFloat("_Cutoff", 0); if (Leafy(id, name)) { x.SetFloat("_Thin", 0.35f); x.SetFloat("_Cutoff", 0.45f); x.SetFloat("_Leaks", 0); x.SetFloat("_Grime", 0.08f); x.SetFloat("_Smoothness", 0.75f); } return x;
+            bool shell = name.StartsWith("drone_rock") || name.StartsWith("rock_face") || name == "mountainside"; Material x = Mats.Model(id, name, cut.Contains(name) || shell || Leafy(id, name)); if (shell) x.SetFloat("_Cutoff", 0); if (Leafy(id, name)) { x.SetFloat("_Thin", name.EndsWith("_cards") ? 0.6f : 0.35f); x.SetFloat("_Cutoff", 0.45f); x.SetFloat("_Leaks", 0); x.SetFloat("_Grime", 0.08f); x.SetFloat("_Smoothness", 0.75f); } return x;
         }
 
         /// <summary>A prefab from generated meshes, all at one level of detail.</summary>
