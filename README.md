@@ -12,6 +12,8 @@ Windows may warn about an unknown publisher, because the game is not code-signed
 
 It needs 64-bit Windows and a graphics card with DirectX 12. It was only tested on an RTX 4050 laptop with 16 GB of memory. If it runs slowly, lower **Quality** in Settings.
 
+The game has no online features. The Unity engine itself makes outgoing connections when the game starts, which is where its standard hardware statistics are sent.
+
 ## Known problems
 
 - Short stutters of about 50 to 65 ms during races.
