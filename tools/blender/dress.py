@@ -223,9 +223,11 @@ def diffuser(y0, y1, x1, z0, z1, fins=(0.0, 0.2, 0.4, 0.6), material='Carbon'):
     bm.normal_update()
     if rows[0] and list(bm.faces)[0].normal.z > 0: bmesh.ops.reverse_faces(bm, faces=bm.faces)
     p.solidify(0.008)
-    for x in fins:
-        o = [(y0 + (y1 - y0) * 0.15, z0), (y1 + 0.02, z1 + 0.005), (y1 + 0.05, z0 + 0.35 * (z1 - z0)), (y0 + (y1 - y0) * 0.55, z0 - 0.012)]
-        p.add(prism(o, x - 0.005, x + 0.005, 'X', material, 0.0015))
+    up = lambda t: z0 + (z1 - z0) * t ** 1.5; Y = lambda t: y0 + (y1 - y0) * t; T = np.linspace(0.35, 1, 4); deep = 0.36 * (z1 - z0)
+    for x in list(fins) + [x1 - 0.006]:  # low strakes that end inside the tunnel, and a wall at each side
+        k = 1.5 if x > fins[-1] else 1; o = [(Y(t), up(t) + 0.004) for t in T] + [(Y(t), up(t) - k * deep * min(1, (t - 0.35) * 2.4) - 0.002) for t in T[::-1]]; p.add(prism(o, x - 0.004, x + 0.004, 'X', material, 0))
+    # A dark valance closes the gap between the tunnel and the bumper.
+    p.add(prism([(y1 + 0.02, z1 - 0.004), (y1 + 0.012, z1 + 0.014), (y1 + 0.09, z1 + 0.16), (y1 + 0.16, z1 + 0.16), (y1 + 0.10, z1 - 0.004)], 0, x1 + 0.06, 'X', 'Gap', 0))
     return p
 
 def exhaust(x, y, z, r=0.045):

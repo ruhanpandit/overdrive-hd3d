@@ -59,13 +59,18 @@ namespace Overdrive.EditorTools
             GameObject p = PrefabUtility.SaveAsPrefabAsset(root, path + ".prefab"); UnityEngine.Object.DestroyImmediate(root); return p;
         }
 
+        /// <summary>Materials that Poly Haven marks as cut out are leaves.</summary>
+        private static bool Leafy(string id, string name)
+        {
+            if (name.EndsWith("_cards")) return true; string f = $"Assets/Art/Models/{id}/materials.json"; if (!System.IO.File.Exists(f)) return false; string j = System.IO.File.ReadAllText(f); int i = j.IndexOf($"\"{name}\": {{"); if (i < 0) return false; string part = j.Substring(i, Mathf.Min(90, j.Length - i)); return part.Contains("MASK") || part.Contains("BLEND");
+        }
         private static readonly string[] cut = { "modular_chainlink_fence_wire" };
         private static Material Mat(string id, string name, string variant)
         {
             Material o = Override?.Invoke(name, variant); if (o) return o;
             if (name.EndsWith("_glass")) return Mats.Plain("Glass_plain", new Color(0.03f, 0.035f, 0.035f), 0, 0.95f, 0.1f);
             if (name.EndsWith("_bulb")) return Mats.Glow("Bulb_warm", new Color(1, 0.8f, 0.55f), 6000);
-            return Mats.Model(id, name, cut.Contains(name));
+            bool shell = name.StartsWith("drone_rock") || name.StartsWith("rock_face") || name == "mountainside"; Material x = Mats.Model(id, name, cut.Contains(name) || shell || Leafy(id, name)); if (shell) x.SetFloat("_Cutoff", 0); if (Leafy(id, name)) { x.SetFloat("_Thin", 0.35f); x.SetFloat("_Cutoff", 0.45f); x.SetFloat("_Leaks", 0); x.SetFloat("_Grime", 0.08f); x.SetFloat("_Smoothness", 0.75f); } return x;
         }
 
         /// <summary>A prefab from generated meshes, all at one level of detail.</summary>

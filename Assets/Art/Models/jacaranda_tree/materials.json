@@ -1,0 +1,23 @@
+{
+ "jacaranda_tree_branches": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "jacaranda_tree_trunk": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "jacaranda_tree_leaves": {
+  "alpha": "BLEND",
+  "color": null,
+  "bc": true,
+  "clear": 0.73,
+  "mean": [
+   102,
+   112,
+   59
+  ]
+ }
+}

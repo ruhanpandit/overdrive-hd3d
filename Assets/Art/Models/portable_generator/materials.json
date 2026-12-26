@@ -1,0 +1,18 @@
+{
+ "portable_generator": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "portable_generator_glass": {
+  "alpha": "BLEND",
+  "color": null,
+  "bc": true,
+  "clear": 0.0,
+  "mean": [
+   84,
+   74,
+   56
+  ]
+ }
+}

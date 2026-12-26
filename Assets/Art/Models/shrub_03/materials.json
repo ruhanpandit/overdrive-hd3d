@@ -1,0 +1,13 @@
+{
+ "shrub_03": {
+  "alpha": "MASK",
+  "color": null,
+  "bc": true,
+  "clear": 0.0,
+  "mean": [
+   115,
+   108,
+   59
+  ]
+ }
+}

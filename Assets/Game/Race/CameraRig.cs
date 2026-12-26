@@ -20,7 +20,7 @@ namespace Overdrive.Game
             {
                 var g = GameObject.CreatePrimitive(PrimitiveType.Quad); Destroy(g.GetComponent<Collider>()); g.name = "Lens"; g.transform.SetParent(transform, false); g.transform.localPosition = new Vector3(0, 0, 0.2f); lens = g.GetComponent<MeshRenderer>(); lens.sharedMaterial = m; lens.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
-            float k = Mathf.Pow(2, info.exposure - 2); Light L(Vector3 at, Color c, float cd) { var g = new GameObject("Cabin light"); g.transform.SetParent(car.body, false); g.transform.localPosition = at; var h = g.AddHDLight(LightType.Point); Light l = g.GetComponent<Light>(); l.lightUnit = UnityEngine.Rendering.LightUnit.Candela; l.intensity = cd * k; l.range = 1.5f; l.color = c; l.useColorTemperature = false; l.shapeRadius = 0.12f; h.affectsVolumetric = false; h.EnableShadows(false); l.enabled = false; return l; }
+            float k = Mathf.Pow(2, info.exposure - 2) * (info.exposure > 7 ? 2.6f : 1); Light L(Vector3 at, Color c, float cd) { var g = new GameObject("Cabin light"); g.transform.SetParent(car.body, false); g.transform.localPosition = at; var h = g.AddHDLight(LightType.Point); Light l = g.GetComponent<Light>(); l.lightUnit = UnityEngine.Rendering.LightUnit.Candela; l.intensity = cd * k; l.range = 1.5f; l.color = c; l.useColorTemperature = false; l.shapeRadius = 0.12f; h.affectsVolumetric = false; h.EnableShadows(false); l.enabled = false; return l; }
             cabin = new[] { L(car.eye + new Vector3(0.36f, 0.02f, 0.25f), new Color(1, 0.86f, 0.7f), 1.7f), L(car.eye + new Vector3(0.3f, -0.36f, 0.42f), new Color(0.75f, 0.87f, 1), 0.2f) };
         }
         private void LateUpdate()

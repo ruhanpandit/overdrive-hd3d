@@ -11,7 +11,7 @@ namespace Overdrive.EditorTools
     /// <summary>Bakes the open track's Adaptive Probe Volumes. Start returns at once; poll Status, then call Finish.</summary>
     public static class ProbeBake
     {
-        public static string Start(float spacing = 4, int rays = 192, int passes = 2)
+        public static string Start(float spacing = 4, int rays = 192, int passes = 2, bool again = false)
         {
             Scene scene = SceneManager.GetActiveScene(); string id = Object.FindAnyObjectByType<TrackInfo>().id, dir = $"{Mats.Root}/{id}", guid = AssetDatabase.AssetPathToGUID(scene.path);
             var ls = new LightingSettings { name = id, bakedGI = true, realtimeGI = false, lightmapper = LightingSettings.Lightmapper.UnityComputeGPU, mixedBakeMode = MixedLightingMode.IndirectOnly };
@@ -25,7 +25,8 @@ namespace Overdrive.EditorTools
             set.minDistanceBetweenProbes = spacing; set.simplificationLevels = 2; set.minRendererVolumeSize = 2; EditorUtility.SetDirty(set); AssetDatabase.SaveAssets(); EditorSceneManager.SaveScene(scene);
             TrackInfo info = Object.FindAnyObjectByType<TrackInfo>(); info.Apply(); string proxy = BakeProxy.Make(info.transform);
             AdaptiveProbeVolumes.SetLightingBakerOverride(new RayBaker(spacing, rays, passes)); ProbeReferenceVolume.instance.SetActiveBakingSet(set); t0 = EditorApplication.timeSinceStartup;
-            return AdaptiveProbeVolumes.BakeAsync() ? "started: " + proxy : "did not start";
+            if (AdaptiveProbeVolumes.BakeAsync()) return "started: " + proxy;
+            if (again) return "did not start"; Finish(); AssetDatabase.DeleteAsset(dir + "/Probes.asset"); return Start(spacing, rays, passes, true); // a set left from an earlier build of the scene can refuse
         }
         /// <summary>The package keeps this lookup internal.</summary>
         private static ProbeVolumeBakingSet SetOf(Scene scene)

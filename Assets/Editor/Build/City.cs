@@ -27,7 +27,7 @@ namespace Overdrive.EditorTools
             towerTile = new[] { new Vector2(28, 36), new Vector2(36, 72), new Vector2(100, 112), new Vector2(42, 43), new Vector2(24, 21), new Vector2(24, 21), new Vector2(24, 21), new Vector2(30, 29) };
             towers.Clear(); foreach (Material _ in towerMats) towers.Add(new MeshKit());
 
-            Road(); Streets(); Skyline(); Lamps(); Furniture(); Start();
+            Road(); Streets(); Skyline(); Lamps(); Furniture(); s.Gantry(14);
             for (int i = 0; i < towers.Count; i++) s.Static("Towers_" + i, "Towers", towers[i], towerMats[i], false);
             s.Static("Roofs", "Towers", roofs, Mats.Surface("Roof_felt", "concrete_layers_02", 4, true, new Color(0.35f, 0.35f, 0.36f)), false);
             s.Static("Ledges", "Towers", ledges, Mats.Surface("Ledge_stone", "concrete_wall_006", 3, true, new Color(0.62f, 0.6f, 0.57f), 0.6f, 0.6f, 0.8f), false);
@@ -281,18 +281,6 @@ namespace Overdrive.EditorTools
             var wire = new MeshKit(); for (double u = 40; u < s.T.Length; u += s.R(38, 75)) { Vector3 a = s.At(u, 0, out _, out Vector3 r, out float hw), b = a + r * (hw + Walk) + Vector3.up * s.R(8, 11); a += -r * (hw + Walk) + Vector3.up * s.R(8, 11); var pts = new List<Vector3>(); for (int i = 0; i <= 18; i++) { float t = i / 18f; pts.Add(Vector3.Lerp(a, b, t) - Vector3.up * 4 * 1.1f * t * (1 - t)); } wire.Tube(pts, 0.014f, 4, false); }
             s.Static("Wires", "Props", wire, Mats.Plain("Wire", new Color(0.02f, 0.02f, 0.02f), 0, 0.3f), false);
             GameObject car = Kit.Prop("covered_car", 0.012f); for (int i = 0; i < 26; i++) { double u = s.R(30, (float)s.T.Length - 30); int side = s.Pick(-1, 1); Vector3 p = s.At(u, 0, out Vector3 f, out Vector3 r, out float hw) + r * side * (hw + 3.1f) + Vector3.up * 0.17f; if (s.Clear(p) > 2.6f) s.Put(car, "Props", p, Quaternion.LookRotation(f * s.Pick(-1, 1))); }
-        }
-
-        private static void Start()
-        {
-            Vector3 c = s.At(1.5, 0, out Vector3 f, out Vector3 r, out float hw); var truss = new MeshKit(); float w = hw + 1.1f, h = 7.2f; Vector3 up = Vector3.up;
-            void Beam(Vector3 a, Vector3 b, Vector3 e1, Vector3 e2) { Vector3[] o = { e1 + e2, e1 - e2, -e1 - e2, -e1 + e2 }; foreach (Vector3 k in o) truss.Tube(new[] { a + k, b + k }, 0.032f, 8); int n = Mathf.RoundToInt((b - a).magnitude / 0.9f); for (int i = 0; i < n; i++) for (int j = 0; j < 4; j++) truss.Tube(new[] { Vector3.Lerp(a, b, (float)i / n) + o[j], Vector3.Lerp(a, b, (i + 1f) / n) + o[(j + 1) % 4] }, 0.015f, 5, false); }
-            foreach (int e in new[] { -1, 1 }) { Vector3 b = c + r * e * w; Beam(b, b + up * (h + 0.9f), r * 0.3f, f * 0.3f); truss.Box(b, Quaternion.LookRotation(f), new Vector3(1.1f, 0.35f, 1.1f), 0.04f); }
-            Beam(c - r * w + up * (h + 0.5f), c + r * w + up * (h + 0.5f), up * 0.35f, f * 0.3f); s.Static("Gantry", "Start", truss, Mats.Surface("Truss", "Metal009", 1, true, new Color(0.62f, 0.62f, 0.63f), 0.1f, 0.3f));
-            // The banner faces the cars on the grid.
-            Quaternion q = Quaternion.LookRotation(-f); var face = new MeshKit(); face.Quad(new Vector3(6, 0, 0.4f), new Vector3(-12, 0, 0), new Vector3(0, 1.5f, 0), new Rect(0, 0, 1, 1)); s.Put(Kit.Made("Start_banner_" + s.Def.Id, 0.004f, (face, Trackside.Banner(s.Def.Id, 14))), "Start", c + up * (h - 0.25f), q);
-            var pods = new MeshKit(); for (int i = 0; i < 5; i++) pods.Box(c - r * (4 - i * 0.62f - 2.76f) + up * (h - 1.35f) - f * 0.35f, q, new Vector3(0.44f, 1.05f, 0.22f), 0.05f, 1, true); s.Static("Start_pods", "Start", pods, Mats.Plain("Pod_black", new Color(0.02f, 0.02f, 0.02f), 0, 0.5f)); var bulbs = new GameObject("StartLights"); bulbs.transform.SetParent(s.Group("Start"), false);
-            for (int i = 0; i < 5; i++) { var k = new MeshKit(); Vector3 o = c - r * (4 - i * 0.62f - 2.76f) + up * (h - 0.95f) - f * 0.47f; foreach (float y in new[] { 0.22f, -0.2f }) for (int j = 0; j < 20; j++) { float a0 = j * Mathf.PI / 10, a1 = (j + 1) * Mathf.PI / 10; int v0 = k.V(o + up * y - f * 0.03f, -f, Vector2.zero), v1 = k.V(o + up * y + (r * Mathf.Cos(a0) + up * Mathf.Sin(a0)) * 0.15f, -f, Vector2.zero), v2 = k.V(o + up * y + (r * Mathf.Cos(a1) + up * Mathf.Sin(a1)) * 0.15f, -f, Vector2.zero); k.I.AddRange(new[] { v0, v1, v2 }); } GameObject g = s.Static("StartLight_" + i, "Start", k, Mats.Plain("Lamp_off", new Color(0.09f, 0.01f, 0.01f), 0, 0.85f, 0), false); g.transform.SetParent(bulbs.transform, true); GameObjectUtility.SetStaticEditorFlags(g, 0); }
         }
 
         private static void Light_()

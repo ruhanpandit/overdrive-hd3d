@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 namespace Overdrive.EditorTools
@@ -91,6 +92,18 @@ namespace Overdrive.EditorTools
         public static void Poster(MeshKit k, Vector3 at, Quaternion q, int v, float w = 0.6f)
         {
             float h = w * 1.33f; k.Quad(at + q * new Vector3(w / 2, 0, 0), q * new Vector3(-w, 0, 0), q * new Vector3(0, h, 0), new Rect(v % 4 / 4f, 1 - (v / 4 + 1) * 0.333f, 0.25f, 0.333f));
+        }
+        /// <summary>The start gantry: truss, banner and five lamps. nits: how brightly the banner is lit.</summary>
+        public static void Gantry(this TrackScene s, float nits)
+        {
+            Vector3 c = s.At(1.5, 0, out Vector3 f, out Vector3 r, out float hw); var truss = new MeshKit(); float w = hw + 1.1f, h = 7.2f; Vector3 up = Vector3.up;
+            void Beam(Vector3 a, Vector3 b, Vector3 e1, Vector3 e2) { Vector3[] o = { e1 + e2, e1 - e2, -e1 - e2, -e1 + e2 }; foreach (Vector3 k in o) truss.Tube(new[] { a + k, b + k }, 0.032f, 8); int n = Mathf.RoundToInt((b - a).magnitude / 0.9f); for (int i = 0; i < n; i++) for (int j = 0; j < 4; j++) truss.Tube(new[] { Vector3.Lerp(a, b, (float)i / n) + o[j], Vector3.Lerp(a, b, (i + 1f) / n) + o[(j + 1) % 4] }, 0.015f, 5, false); }
+            foreach (int e in new[] { -1, 1 }) { Vector3 b = c + r * e * w; Beam(b, b + up * (h + 0.9f), r * 0.3f, f * 0.3f); truss.Box(b, Quaternion.LookRotation(f), new Vector3(1.1f, 0.35f, 1.1f), 0.04f); }
+            Beam(c - r * w + up * (h + 0.5f), c + r * w + up * (h + 0.5f), up * 0.35f, f * 0.3f); s.Static("Gantry", "Start", truss, Mats.Surface("Truss", "Metal009", 1, true, new Color(0.62f, 0.62f, 0.63f), 0.1f, 0.3f));
+            // The banner faces the cars on the grid.
+            Quaternion q = Quaternion.LookRotation(-f); var face = new MeshKit(); face.Quad(new Vector3(6, 0, 0.4f), new Vector3(-12, 0, 0), new Vector3(0, 1.5f, 0), new Rect(0, 0, 1, 1)); s.Put(Kit.Made("Start_banner_" + s.Def.Id, 0.004f, (face, Trackside.Banner(s.Def.Id, nits))), "Start", c + up * (h - 0.25f), q);
+            var pods = new MeshKit(); for (int i = 0; i < 5; i++) pods.Box(c - r * (4 - i * 0.62f - 2.76f) + up * (h - 1.35f) - f * 0.35f, q, new Vector3(0.44f, 1.05f, 0.22f), 0.05f, 1, true); s.Static("Start_pods", "Start", pods, Mats.Plain("Pod_black", new Color(0.02f, 0.02f, 0.02f), 0, 0.5f)); var bulbs = new GameObject("StartLights"); bulbs.transform.SetParent(s.Group("Start"), false);
+            for (int i = 0; i < 5; i++) { var k = new MeshKit(); Vector3 o = c - r * (4 - i * 0.62f - 2.76f) + up * (h - 0.95f) - f * 0.47f; foreach (float y in new[] { 0.22f, -0.2f }) for (int j = 0; j < 20; j++) { float a0 = j * Mathf.PI / 10, a1 = (j + 1) * Mathf.PI / 10; int v0 = k.V(o + up * y - f * 0.03f, -f, Vector2.zero), v1 = k.V(o + up * y + (r * Mathf.Cos(a0) + up * Mathf.Sin(a0)) * 0.15f, -f, Vector2.zero), v2 = k.V(o + up * y + (r * Mathf.Cos(a1) + up * Mathf.Sin(a1)) * 0.15f, -f, Vector2.zero); k.I.AddRange(new[] { v0, v1, v2 }); } GameObject g = s.Static("StartLight_" + i, "Start", k, Mats.Plain("Lamp_off", new Color(0.09f, 0.01f, 0.01f), 0, 0.85f, 0), false); g.transform.SetParent(bulbs.transform, true); GameObjectUtility.SetStaticEditorFlags(g, 0); }
         }
     }
 }

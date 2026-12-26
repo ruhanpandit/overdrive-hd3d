@@ -1,0 +1,13 @@
+{
+ "fern_02": {
+  "alpha": "MASK",
+  "color": null,
+  "bc": true,
+  "clear": 0.0,
+  "mean": [
+   86,
+   97,
+   42
+  ]
+ }
+}

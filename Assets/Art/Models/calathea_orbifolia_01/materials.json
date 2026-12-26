@@ -1,0 +1,13 @@
+{
+ "calathea_orbifolia_01": {
+  "alpha": "MASK",
+  "color": null,
+  "bc": true,
+  "clear": 0.0,
+  "mean": [
+   76,
+   87,
+   45
+  ]
+ }
+}

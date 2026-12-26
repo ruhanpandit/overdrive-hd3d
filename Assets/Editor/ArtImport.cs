@@ -14,6 +14,11 @@ namespace Overdrive.EditorTools
             if (!Ours) return;
             var t = (TextureImporter)assetImporter;
             string n = Path.GetFileNameWithoutExtension(assetPath);
+            if (assetPath.EndsWith(".hdr"))
+            {
+                t.textureShape = TextureImporterShape.TextureCube; t.generateCubemap = TextureImporterGenerateCubemap.AutoCubemap; t.sRGBTexture = false; t.mipmapEnabled = true; t.wrapMode = TextureWrapMode.Clamp; t.filterMode = FilterMode.Trilinear;
+                TextureImporterPlatformSettings h = t.GetPlatformTextureSettings("Standalone"); h.overridden = true; h.maxTextureSize = 4096; h.format = TextureImporterFormat.BC6H; t.SetPlatformTextureSettings(h); return;
+            }
             bool normal = n.EndsWith("_N"), mask = n.EndsWith("_M") || n.EndsWith("_H"), colour = !normal && !mask;
             t.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
             t.sRGBTexture = colour;

@@ -13,7 +13,7 @@ namespace Overdrive.Game
 
         public Hud(VisualElement layer)
         {
-            root = layer; pos = Ui.Text("", "big"); of = Ui.Text("", "of"); lap = Ui.Text("", "big"); lapOf = Ui.Text("", "of"); time = Ui.Text("0:00.000", "time num"); best = Ui.Text("", "time2 num"); speed = Ui.Text("0", "speed"); unit = Ui.Text("km/h", "of"); gear = Ui.Text("1", "gear"); revFill = Ui.Box("fill"); revs = Ui.Box("revs", revFill); boostFill = Ui.Box("fill"); boost = Ui.Box("boost", boostFill); map = new TrackMap(null, 4); map.AddToClassList("map"); wreckBox = Ui.Box("wreck"); wreckBox.generateVisualContent += DrawWreck; count = Ui.Text("", "count"); message = Ui.Text("", "message"); wrong = Ui.Text("Wrong way", "wrong");
+            root = layer; var shade = new VisualElement(); shade.AddToClassList("layer"); shade.generateVisualContent += Shade; root.Add(shade); pos = Ui.Text("", "big"); of = Ui.Text("", "of"); lap = Ui.Text("", "big"); lapOf = Ui.Text("", "of"); time = Ui.Text("0:00.000", "time num"); best = Ui.Text("", "time2 num"); speed = Ui.Text("0", "speed"); unit = Ui.Text("km/h", "of"); gear = Ui.Text("1", "gear"); revFill = Ui.Box("fill"); revs = Ui.Box("revs", revFill); boostFill = Ui.Box("fill"); boost = Ui.Box("boost", boostFill); map = new TrackMap(null, 4); map.AddToClassList("map"); wreckBox = Ui.Box("wreck"); wreckBox.generateVisualContent += DrawWreck; count = Ui.Text("", "count"); message = Ui.Text("", "message"); wrong = Ui.Text("Wrong way", "wrong");
             posBox = Ui.Box("box", Ui.Text("Position", "small"), Ui.Box("pair", pos, of)); root.Add(Ui.Box("tl", posBox, Ui.Box("box", Ui.Text("Lap", "small"), Ui.Box("pair", lap, lapOf)))); root.Add(Ui.Box("tr0", Ui.Text("Lap time", "small"), time, Ui.Text("Best", "small"), best)); root.Add(map); root.Add(wreckBox);
             root.Add(Ui.Box("br", Ui.Box("pair", gear, speed, unit), revs, boost, Ui.Text("Boost", "small"))); root.Add(count); root.Add(message); root.Add(wrong); foreach (VisualElement v in root.Query<VisualElement>().Build()) v.pickingMode = PickingMode.Ignore;
         }
@@ -35,6 +35,16 @@ namespace Overdrive.Game
             wrong.style.display = p.WrongWay >= 1.5 && r.Phase == RacePhase.Racing ? DisplayStyle.Flex : DisplayStyle.None; map.Turning(s.turningMap); map.EnableInClassList("turns", s.turningMap); map.MarkDirtyRepaint();
             wreckBox.style.display = r.DamageLevel == DamageLevel.Off ? DisplayStyle.None : DisplayStyle.Flex; Zone(0, p.Damage.Front); Zone(1, p.Damage.Rear); Zone(2, p.Damage.Left); Zone(3, p.Damage.Right);
             if (countLeft > 0) { countLeft -= dt; countAge += dt; count.style.opacity = Mathf.Clamp01(countLeft * 4); float k = 1 + 0.35f * Mathf.Exp(-countAge * 14); count.style.scale = new Scale(new Vector2(k, k)); } if (messageLeft > 0 && (messageLeft -= dt) <= 0) message.RemoveFromClassList("show");
+        }
+        /// <summary>A soft darkening behind the four corners, so white figures read against a bright sky or snow.</summary>
+        private static void Shade(MeshGenerationContext c)
+        {
+            Rect r = c.visualElement.contentRect; if (r.width < 1) return; const int N = 14; void Corner(Vector2 at, Vector2 size, float a)
+            {
+                MeshWriteData m = c.Allocate(N * N, (N - 1) * (N - 1) * 6); for (int y = 0; y < N; y++) for (int x = 0; x < N; x++) { float u = x / (N - 1f), v = y / (N - 1f), k = Mathf.Clamp01(1 - Mathf.Sqrt(u * u + v * v)); m.SetNextVertex(new Vertex { position = new Vector3(at.x + size.x * u, at.y + size.y * v, Vertex.nearZ), tint = new Color(0.02f, 0.025f, 0.03f, a * k * k * (3 - 2 * k)) }); }
+                bool flip = size.x * size.y < 0; for (int y = 0; y < N - 1; y++) for (int x = 0; x < N - 1; x++) { ushort i0 = (ushort)(y * N + x), i1 = (ushort)(i0 + 1), i2 = (ushort)(i0 + N), i3 = (ushort)(i2 + 1); if (flip) { m.SetNextIndex(i0); m.SetNextIndex(i2); m.SetNextIndex(i1); m.SetNextIndex(i1); m.SetNextIndex(i2); m.SetNextIndex(i3); } else { m.SetNextIndex(i0); m.SetNextIndex(i1); m.SetNextIndex(i2); m.SetNextIndex(i1); m.SetNextIndex(i3); m.SetNextIndex(i2); } }
+            }
+            Corner(Vector2.zero, new Vector2(r.width * 0.34f, r.height * 0.34f), 0.78f); Corner(new Vector2(r.width, 0), new Vector2(-r.width * 0.3f, r.height * 0.36f), 0.78f); Corner(new Vector2(r.width, r.height), new Vector2(-r.width * 0.42f, -r.height * 0.42f), 0.5f); Corner(new Vector2(0, r.height), new Vector2(r.width * 0.36f, -r.height * 0.46f), 0.42f);
         }
         private void Zone(int i, double d) { int v = JsMath.Round(d * 10); if (v == zone[i]) return; zone[i] = v; wreckBox.MarkDirtyRepaint(); }
         private void DrawWreck(MeshGenerationContext c)

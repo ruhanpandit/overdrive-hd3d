@@ -1,0 +1,121 @@
+{
+ "kloofendal_43d_clear_puresky": {
+  "u": 0.6005,
+  "height": 42.9,
+  "sun": 6.245,
+  "sky": 1.201,
+  "sun_colour": [
+   1.0,
+   0.944,
+   0.868
+  ],
+  "sky_colour": [
+   0.502,
+   0.682,
+   1.0
+  ],
+  "peak": 114862.6
+ },
+ "kloofendal_48d_partly_cloudy_puresky": {
+  "u": 0.5952,
+  "height": 47.9,
+  "sun": 4.621,
+  "sky": 1.359,
+  "sun_colour": [
+   0.994,
+   1.0,
+   0.915
+  ],
+  "sky_colour": [
+   0.568,
+   0.67,
+   1.0
+  ],
+  "peak": 74608.8
+ },
+ "kloofendal_overcast_puresky": {
+  "u": 0.6437,
+  "height": 31.4,
+  "sun": 0.068,
+  "sky": 3.999,
+  "sun_colour": [
+   0.977,
+   0.972,
+   1.0
+  ],
+  "sky_colour": [
+   0.781,
+   0.848,
+   1.0
+  ],
+  "peak": 6.0
+ },
+ "qwantani_dusk_2_puresky": {
+  "u": 0.6048,
+  "height": 13.3,
+  "sun": 0.13,
+  "sky": 3.515,
+  "sun_colour": [
+   1.0,
+   0.489,
+   0.418
+  ],
+  "sky_colour": [
+   0.738,
+   0.67,
+   1.0
+  ],
+  "peak": 5.6
+ },
+ "qwantani_night_puresky": {
+  "u": 0.6171,
+  "height": 60.4,
+  "sun": 0.015,
+  "sky": 2.007,
+  "sun_colour": [
+   1.0,
+   0.962,
+   1.0
+  ],
+  "sky_colour": [
+   1.0,
+   0.987,
+   0.991
+  ],
+  "peak": 217.2
+ },
+ "qwantani_sunrise_puresky": {
+  "u": 0.6002,
+  "height": 2.1,
+  "sun": 0.292,
+  "sky": 3.388,
+  "sun_colour": [
+   1.0,
+   0.247,
+   0.058
+  ],
+  "sky_colour": [
+   0.594,
+   0.742,
+   1.0
+  ],
+  "peak": 2323.7
+ },
+ "snow_field_2_puresky": {
+  "u": 0.5943,
+  "height": 9.1,
+  "sun": 0.036,
+  "sky": 2.598,
+  "sun_colour": [
+   1.0,
+   0.941,
+   0.859
+  ],
+  "sky_colour": [
+   1.0,
+   0.981,
+   0.975
+  ],
+  "peak": 3.8
+ }
+}

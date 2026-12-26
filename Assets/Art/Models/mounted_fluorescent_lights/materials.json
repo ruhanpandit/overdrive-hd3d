@@ -1,0 +1,12 @@
+{
+ "mounted_fluorescent_lights": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "mounted_fluorescent_lights_glass": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

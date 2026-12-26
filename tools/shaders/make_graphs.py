@@ -79,10 +79,10 @@ def write(name, props, blocks, transparent=False, clip=False, coat=False, unlit=
 LIT = ['BaseColor', 'NormalWS', 'Metallic', 'Smoothness', 'Occlusion', 'Emission']
 white = (1, 1, 1, 1, 'ldr'); black = (0, 0, 0, 1, 'hdr')
 write('Road', {'_Crossings': 0, '_BaseMap': 'grey', '_NormalMap': 'bump', '_MaskMap': 'white', '_WornBase': 'grey', '_WornNormal': 'bump', '_WornMask': 'white', '_LineMap': 'white', '_Tiling': 0.33, '_WornTiling': 0.25, '_NormalScale': 1, '_BaseTint': white, '_Puddles': 0.5, '_Wear': 0.5, '_LineColor': (.78, .77, .72, 1, 'ldr'),
-               '_EdgeInset': 0.45, '_Lanes': 3, '_Rubber': 0.5, '_Lines': 1, '_Length': 1000, '_Dust': 0, '_DustColor': (.5, .4, .28, 1, 'ldr')}, LIT)
+               '_EdgeInset': 0.45, '_Lanes': 3, '_Rubber': 0.5, '_Lines': 1, '_Length': 1000, '_Dust': 0, '_DustColor': (.5, .4, .28, 1, 'ldr'), '_Shoulder': 0, '_ShoulderMap': 'grey', '_ShoulderNormal': 'bump', '_ShoulderTiling': 0.4, '_ShoulderTint': white}, LIT)
 SURF = {'_BaseMap': 'white', '_NormalMap': 'bump', '_MaskMap': 'white', '_EmissionMap': 'white', '_BaseColor': white, '_GlowColor': black, '_Tiling': (1, 1, 0, 0), '_World': 0, '_NormalScale': 1, '_Metallic': 1, '_Smoothness': 1, '_AO': 1, '_Porosity': 0.6, '_Grime': 0.3, '_GrimeColor': (.05, .045, .04, 1, 'ldr'), '_Leaks': 0, '_Macro': 0.25, '_WetScale': 1, '_Coat': 0}
 write('Surface', SURF, LIT)
-write('SurfaceCutout', {**SURF, '_Cutoff': 0.4}, LIT + ['Alpha', 'AlphaClipThreshold'], clip=True, double=True)
+write('SurfaceCutout', {**SURF, '_Cutoff': 0.4, '_Thin': 0}, LIT + ['Alpha', 'AlphaClipThreshold'], clip=True, double=True)
 write('Facade', {'_InteriorMap': 'black', '_BaseMap': 'white', '_NormalMap': 'bump', '_MaskMap': 'white', '_EmissionMap': 'black', '_Tint': white, '_Cells': (8, 8, 0, 0), '_LitShare': 0.35, '_WindowNits': 60, '_Grime': 0.4, '_Leaks': 0.5}, LIT)
 write('Room', {'_InteriorMap': 'grey', '_RoomSize': (3, 3, 4, 0.0), '_LitShare': 0.45, '_Nits': 90, '_Shop': 0, '_GlassColor': (.012, .015, .016, 1, 'ldr'), '_Dirt': 0.3}, LIT)
 write('CarPaint', {'_BaseColor': (.4, .02, .03, 1, 'ldr'), '_FlakeColor': (.8, .3, .3, 1, 'ldr'), '_Metallic': 0.55, '_Smoothness': 0.62, '_Flakes': 0.35, '_Dirt': 0.15, '_DirtColor': (.09, .075, .06, 1, 'ldr'), '_Drops': 0, '_Scratches': 0, '_ScratchMap': 'black', '_Carbon': 0}, LIT + ['CoatMask'], coat=True)
@@ -91,4 +91,7 @@ write('FxLit', {'_BaseMap': 'white', '_BaseColor': white, '_GlowColor': black, '
 write('FxGlow', {'_GlowColor': black}, ['BaseColor', 'Emission', 'Alpha'], transparent=True, unlit=True, double=True)
 write('FxBend', {'_Drops': 0, '_Amount': 1}, ['BaseColor', 'Emission', 'Alpha'], transparent=True, unlit=True, double=True)
 write('Ghost', {'_GlowColor': black}, ['BaseColor', 'Emission', 'Alpha'], transparent=True, unlit=True)
+write('Ground', {'_BaseMap': 'grey', '_NormalMap': 'bump', '_MaskMap': 'white', '_AltMap': 'grey', '_AltNormal': 'bump', '_RockMap': 'grey', '_RockNormal': 'bump', '_BaseColor': white, '_AltColor': white, '_RockColor': white, '_Tiling': 0.3, '_AltTiling': 0.3, '_RockTiling': 0.12, '_AltShare': 0.4, '_PatchScale': 0.03,
+                 '_SlopeLow': 0.72, '_SlopeHigh': 0.88, '_NormalScale': 1, '_Smoothness': 0.6, '_Porosity': 0.7, '_Track': 0, '_TrackColor': (.3, .25, .2, 1, 'ldr')}, LIT)
+write('Water', {'_BaseColor': (.012, .022, .024, 1, 'ldr'), '_NormalMap': 'bump', '_Waves': 0.5, '_Scale': 0.05, '_Foam': 0}, LIT)
 print('ok')

@@ -1,0 +1,18 @@
+{
+ "quiver_tree_01_trunk": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "quiver_tree_01_leaf": {
+  "alpha": "BLEND",
+  "color": null,
+  "bc": true,
+  "clear": 0.0,
+  "mean": [
+   130,
+   116,
+   81
+  ]
+ }
+}

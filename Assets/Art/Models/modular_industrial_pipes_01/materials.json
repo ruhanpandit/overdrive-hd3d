@@ -1,0 +1,12 @@
+{
+ "modular_industrial_pipes_01_group01": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "modular_industrial_pipes_01_group02": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

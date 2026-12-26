@@ -1,0 +1,29 @@
+{
+ "wild_rooibos_bush_twigs": {
+  "alpha": "BLEND",
+  "color": null,
+  "bc": true,
+  "clear": 0.61,
+  "mean": [
+   81,
+   70,
+   53
+  ]
+ },
+ "wild_rooibos_bush_leaves": {
+  "alpha": "BLEND",
+  "color": null,
+  "bc": true,
+  "clear": 0.61,
+  "mean": [
+   81,
+   70,
+   53
+  ]
+ },
+ "wild_rooibos_bush": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

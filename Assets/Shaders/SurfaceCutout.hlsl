@@ -1,3 +1,3 @@
 #include "SurfaceCore.hlsl"
 void SurfaceCutout_float(float4 UV0, float4 UV1, float4 VertexColor, float3 PositionWS, float3 NormalWS, float3 ViewWS, out float3 oBaseColor, out float3 oNormalWS, out float oMetallic, out float oSmoothness, out float oOcclusion, out float3 oEmission, out float oAlpha, out float oAlphaClipThreshold)
-{ SurfaceCore(UV0, VertexColor, PositionWS, NormalWS, oBaseColor, oNormalWS, oMetallic, oSmoothness, oOcclusion, oEmission, oAlpha); oAlphaClipThreshold = _Cutoff; }
+{ SurfaceCore(UV0, VertexColor, PositionWS, NormalWS, oBaseColor, oNormalWS, oMetallic, oSmoothness, oOcclusion, oEmission, oAlpha); oAlphaClipThreshold = _Cutoff; if (_Thin > 0) { float3 n = dot(oNormalWS, ViewWS) < 0 ? -oNormalWS : oNormalWS; oNormalWS = normalize(lerp(n, float3(0, 1, 0), _Thin)); oBaseColor = saturate(oBaseColor * (0.86 + 0.28 * Hash1(floor(PositionWS.xz * 0.7))) * (1 + _Thin * 0.35)); oMetallic = 0; } }

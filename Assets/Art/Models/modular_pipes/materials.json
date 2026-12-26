@@ -1,0 +1,12 @@
+{
+ "modular_pipes_metal": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "modular_pipes_pvc": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

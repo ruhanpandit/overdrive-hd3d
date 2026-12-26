@@ -52,7 +52,7 @@ namespace Overdrive.Game
             foreach (string n in new[] { "Paint", "Paint2" }) if (own.TryGetValue(n, out Material q)) { q.SetFloat(Drops, wet); q.SetFloat(Dirt, dirt); }
             if (own.TryGetValue("Glass", out Material g)) g.SetFloat(Drops, wet);
             if (own.TryGetValue("LampWhite", out Material w)) w.SetColor(Glow, new Color(1, 0.97f, 0.92f) * (lampsOn ? 9000 : 900));
-            foreach (string n in new[] { "DashCluster", "DashCentre" }) if (own.TryGetValue(n, out Material d)) d.SetColor(Glow, Color.white * (lampsOn ? 2.6f : 260));
+            foreach (string n in new[] { "DashCluster", "DashCentre" }) if (own.TryGetValue(n, out Material d)) d.SetColor(Glow, Color.white * Mathf.Clamp(2.6f * Mathf.Pow(2, Exposure - 1.8f), 1.2f, 600));
             if (headlight) { headlight.enabled = lampsOn; if (!player) headlight.shadows = LightShadows.None; }
             if (tailLight) tailLight.enabled = lampsOn;
             if (!ghost) Under(); night = lampsOn; Remember();
@@ -64,6 +64,8 @@ namespace Overdrive.Game
             float len = Mathf.Max(2.2f, Mathf.Max(b.extents.x, b.extents.z)), wide = 1.02f; var g = GameObject.CreatePrimitive(PrimitiveType.Quad); Destroy(g.GetComponent<Collider>()); g.name = "Under"; g.transform.SetParent(transform, false); g.transform.localPosition = new Vector3(0, 0.014f, 0);
             g.transform.localRotation = Quaternion.Euler(90, 0, 0); g.transform.localScale = new Vector3(wide * 2 + 0.5f, len * 2 + 0.5f, 1); var m = g.GetComponent<MeshRenderer>(); m.sharedMaterial = Resources.Load<Material>("Fx/Under"); m.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; m.receiveShadows = false;
         }
+        /// <summary>EV100 of the scene, so that screens and cabin lights suit it.</summary>
+        public static float Exposure = 1.8f;
         private bool night;
         private void Remember()
         {

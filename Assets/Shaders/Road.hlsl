@@ -43,6 +43,17 @@ void Road_float(float4 UV0, float4 UV1, float4 VertexColor, float3 PositionWS, f
     // Dirt gathers at the edges.
     float side = smoothstep(1.6, 0.0, hw - abs(d)) * (0.4 + 0.6 * Fbm(w * 0.8)); base = lerp(base, _DustColor.rgb * 0.5, saturate(side * 0.35 + _Dust * smoothstep(0.35, 0.8, Fbm(w * 0.25) + side * 0.5)));
 
+    // Loose ground creeps over the outer metres.
+    if (_Shoulder > 0)
+    {
+        float in2 = hw - abs(d); float n1 = Fbm(float2(u * 0.09, sign(d) * 7)) - 0.5, n2 = Fbm(w * 0.55) - 0.5; float lim = _Shoulder * (1 + n1 * 1.1) + n2 * 1.5; float2 us = w * _ShoulderTiling; float4 sb = SAMPLE_TEXTURE2D(_ShoulderMap, sampler_ShoulderMap, us); float4 s2 = SAMPLE_TEXTURE2D(_ShoulderMap, sampler_ShoulderMap, float2(w.y, -w.x) * _ShoulderTiling * 0.41);
+        float3 sc = lerp(sb.rgb, s2.rgb, 0.4) * _ShoulderTint.rgb; float hgt = dot(sb.rgb, 0.33); float k = smoothstep(-0.35, 0.35, lim - in2 + (hgt - 0.3) * 1.2); float veil = saturate(smoothstep(2.6, 0, in2 - lim) * (0.25 + 0.5 * Fbm(w * 1.7 + 3)) + _Dust * smoothstep(0.5, 0.85, Fbm(float2(d * 0.5, u * 0.06)) + 0.15 * n2));
+        // Two ruts where cars have cut the corner.
+        base = lerp(base, sc, saturate(k + veil * 0.7)); sm = lerp(sm, 0.16, saturate(k + veil * 0.6)); nts = normalize(lerp(nts, UnpackN(SAMPLE_TEXTURE2D(_ShoulderNormal, sampler_ShoulderNormal, us), 1.2), k)); paint *= 1 - k; crack *= 1 - k;
+    }
+
+    sm *= lerp(0.6, 1, _OD_Weather.x); // dry stone is duller than the photo's mask says
+
     // Water. A thin film everywhere, puddles where the ground dips and along the gutters.
     float wet = _OD_Weather.x; float height = a.r; float dip = Fbm(w * 0.075 + 5.1) * 0.75 + Fbm(w * 0.5) * 0.25 + smoothstep(2.2, 0.2, hw - abs(d)) * 0.13 - crack * -0.05;
     float puddle = smoothstep(0.70 - _Puddles * 0.24, 0.78 - _Puddles * 0.2, dip + (0.5 - ma.b) * 0.05) * wet; puddle *= 1 - rubber * 0.35;

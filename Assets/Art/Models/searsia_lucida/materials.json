@@ -1,0 +1,29 @@
+{
+ "searsia_lucida": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "searsia_lucida_leaves": {
+  "alpha": "BLEND",
+  "color": null,
+  "bc": true,
+  "clear": 0.48,
+  "mean": [
+   113,
+   104,
+   80
+  ]
+ },
+ "searsia_lucida_twigs": {
+  "alpha": "BLEND",
+  "color": null,
+  "bc": true,
+  "clear": 0.48,
+  "mean": [
+   113,
+   104,
+   80
+  ]
+ }
+}

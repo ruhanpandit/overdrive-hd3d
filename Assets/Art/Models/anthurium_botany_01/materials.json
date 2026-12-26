@@ -1,0 +1,13 @@
+{
+ "anthurium_botany_01": {
+  "alpha": "MASK",
+  "color": null,
+  "bc": true,
+  "clear": 0.0,
+  "mean": [
+   57,
+   63,
+   29
+  ]
+ }
+}

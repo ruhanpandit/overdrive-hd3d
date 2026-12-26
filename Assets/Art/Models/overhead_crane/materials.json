@@ -1,0 +1,12 @@
+{
+ "overhead_crane_trim": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "overhead_crane": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

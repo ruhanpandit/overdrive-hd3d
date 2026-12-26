@@ -1,0 +1,6 @@
+#!/bin/sh
+# tools/lineup.sh <track id> <out prefix> <spacing m> <id[:node] ...>: models side by side on the road of a track, all three LODs behind each other. Nothing is saved.
+cd "$(dirname "$0")/.."; T=$1; O=$2; S=$3; shift 3; n=$#; L=""; for i in "$@"; do L="$L\"$i\","; done
+tools/e.sh 100 "Overdrive.EditorTools.Shots.Open(\"$T\"); var inf=UnityEngine.Object.FindAnyObjectByType<Overdrive.Game.TrackInfo>(); var t=new Overdrive.Sim.Track(Overdrive.Sim.Tracks.ById(inf.id).Points); Overdrive.EditorTools.Kit.Forget(); int k=0; foreach (var a in new[]{$L}) { var q=a.Split(':'); var p=Overdrive.EditorTools.Kit.Prop(q[0],0.001f,q.Length>1?new[]{q[1]}:new[]{Overdrive.EditorTools.Kit.Nodes(q[0])[0]}); for(int l=0;l<3;l++){ t.At((40+l*$S*1.3)/t.Ds,out Overdrive.Sim.Sample s); var g=(UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(p); g.transform.position=Overdrive.Game.SimSpace.Beside(s,(k-($n-1)*0.5)*$S); g.GetComponent<UnityEngine.LODGroup>().ForceLOD(l);} k++; } return \"ok\";"
+W=$(python -c "print($n*$S*0.95)"); H=$(python -c "print($S*0.9)"); tools/shots.sh "$O" "line $(python -c "print(40-$W*0.8-2)") 0 $H 41 0 $(python -c "print($S*0.4)") 60" 24
+tools/e.sh 60 "return Overdrive.EditorTools.Shots.Open(\"$T\");" >/dev/null

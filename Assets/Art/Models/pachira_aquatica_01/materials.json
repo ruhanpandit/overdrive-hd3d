@@ -1,0 +1,12 @@
+{
+ "pachira_aquatica_01_bark": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "pachira_aquatica_01_leaves": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

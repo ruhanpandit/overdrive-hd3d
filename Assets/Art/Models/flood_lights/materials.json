@@ -1,0 +1,18 @@
+{
+ "flood_lights": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "flood_lights_glass": {
+  "alpha": "BLEND",
+  "color": null,
+  "bc": true,
+  "clear": 0.0,
+  "mean": [
+   73,
+   72,
+   66
+  ]
+ }
+}

@@ -148,7 +148,7 @@ namespace Overdrive.EditorTools
         /// <summary>Ground around the track: it follows the road nearby and does what the theme says further off.</summary>
         public void Ground(Material m, float margin, float cell, Func<float, float, float, float, float> shape, float under = 0.12f)
         {
-            float x0 = 1e9f, x1 = -1e9f, z0 = 1e9f, z1 = -1e9f; foreach (Sample s in T.Samples) { x0 = Mathf.Min(x0, (float)-s.X); x1 = Mathf.Max(x1, (float)-s.X); z0 = Mathf.Min(z0, (float)s.Z); z1 = Mathf.Max(z1, (float)s.Z); }
+            Shape = shape; Under = under; float x0 = 1e9f, x1 = -1e9f, z0 = 1e9f, z1 = -1e9f; foreach (Sample s in T.Samples) { x0 = Mathf.Min(x0, (float)-s.X); x1 = Mathf.Max(x1, (float)-s.X); z0 = Mathf.Min(z0, (float)s.Z); z1 = Mathf.Max(z1, (float)s.Z); }
             x0 -= margin; z0 -= margin; x1 += margin; z1 += margin; int nx = Mathf.CeilToInt((x1 - x0) / cell), nz = Mathf.CeilToInt((z1 - z0) / cell); var h = new float[nx + 3, nz + 3];
             for (int i = -1; i <= nx + 1; i++) for (int j = -1; j <= nz + 1; j++) h[i + 1, j + 1] = Height(x0 + i * cell, z0 + j * cell, shape, under);
             const int block = 24;
@@ -164,6 +164,9 @@ namespace Overdrive.EditorTools
                     Static($"Ground_{bi / block}_{bj / block}", "Ground", k, m, false);
                 }
         }
+        public Func<float, float, float, float, float> Shape; public float Under = 0.12f;
+        public float Height(Vector3 p) => Height(p.x, p.z, Shape, Under);
+        public Vector3 Slope(Vector3 p) { const float e = 1.5f; return new Vector3(Height(p - Vector3.right * e) - Height(p + Vector3.right * e), 2 * e, Height(p - Vector3.forward * e) - Height(p + Vector3.forward * e)).normalized; }
         /// <summary>Height of the ground. shape gets x, z, clearance from the road and the road's height.</summary>
         public float Height(float x, float z, Func<float, float, float, float, float> shape, float under = 0.12f)
         {
@@ -202,7 +205,7 @@ namespace Overdrive.EditorTools
                 Vector3 p = At(i * step, 0, out Vector3 f, out _, out float hw); var g = new GameObject("Probe " + i); g.transform.SetParent(Group("Reflections"), false); g.transform.SetPositionAndRotation(p + Vector3.up * 2.2f, Quaternion.LookRotation(f));
                 var r = g.AddComponent<ReflectionProbe>(); var h = g.GetComponent<HDAdditionalReflectionData>() ?? g.AddComponent<HDAdditionalReflectionData>();
                 h.mode = ProbeSettings.Mode.Custom; ref ProbeSettings s = ref h.settingsRaw; s.influence.shape = InfluenceShape.Box; s.influence.boxSize = new Vector3(2 * hw + width, height, step * 1.7f);
-                s.influence.boxBlendDistancePositive = s.influence.boxBlendDistanceNegative = new Vector3(3, 6, step * 0.42f); s.proxySettings.useInfluenceVolumeAsProxyVolume = true; s.cameraSettings.culling.useOcclusionCulling = false; s.cameraSettings.volumes.layerMask = ~0; s.cameraSettings.frustum.farClipPlaneRaw = 700;
+                s.influence.boxBlendDistancePositive = s.influence.boxBlendDistanceNegative = new Vector3(3, 6, step * 0.42f); s.proxySettings.useInfluenceVolumeAsProxyVolume = true; s.cameraSettings.culling.useOcclusionCulling = false; s.cameraSettings.volumes.layerMask = ~0; s.cameraSettings.frustum.farClipPlaneRaw = 4000;
                 g.transform.position = p + Vector3.up * (height / 2 - 0.6f); s.proxySettings.capturePositionProxySpace = new Vector3(0, 2.4f - height / 2, 0);
             }
         }
@@ -241,6 +244,18 @@ namespace Overdrive.EditorTools
             f.quality.levelAndOverride = (1, true); f.quality.overrideState = true; var mode = (VolumeParameter)typeof(Fog).GetField("m_FogControlMode", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(f);
             mode.overrideState = true; f.fogControlMode = FogControl.Manual; f.screenResolutionPercentage.Override(12.5f); f.volumeSliceCount.Override(64); EditorUtility.SetDirty(f);
         }
+        /// <summary>An HDRI sky and a sun in the same place. turn: where the sun stands, degrees clockwise from north (the first straight). lux values are what a light meter on the ground reads.</summary>
+        public Light Daylight(string sky, float turn, float height, float sunLux, float kelvin, float skyLux, float shadowRange = 240, float soft = 0.6f)
+        {
+            Sky(SkyType.HDRI); var h = Effect<HDRISky>(); var cube = AssetDatabase.LoadAssetAtPath<Cubemap>($"Assets/Art/Sky/{sky}.hdr"); if (!cube) throw new Exception("No sky " + sky); h.hdriSky.Override(cube); h.skyIntensityMode.Override(SkyIntensityMode.Lux); h.desiredLuxValue.Override(skyLux);
+            h.rotation.Override(Mathf.Repeat(SunAt(sky) - turn, 360)); h.updateMode.Override(EnvironmentUpdateMode.OnChanged); if (sunLux <= 0) return null;
+            var g = new GameObject("Sun"); g.transform.SetParent(Group("Lights"), false); g.transform.rotation = Quaternion.Euler(height, turn + 180, 0); HDAdditionalLightData d = g.AddHDLight(LightType.Directional); Light l = g.GetComponent<Light>(); l.lightUnit = LightUnit.Lux; l.intensity = sunLux; l.useColorTemperature = true; l.colorTemperature = kelvin; l.color = Color.white; l.lightmapBakeType = LightmapBakeType.Mixed;
+            d.angularDiameter = soft; d.EnableShadows(true); d.shadowUpdateMode = ShadowUpdateMode.EveryFrame; d.SetShadowResolutionOverride(false); d.SetShadowResolutionLevel(1); d.affectsVolumetric = true; d.useContactShadow.useOverride = true; d.useContactShadow.@override = true; d.interactsWithSky = false;
+            var c = Effect<HDShadowSettings>(); c.maxShadowDistance.Override(shadowRange); c.cascadeShadowSplitCount.Override(4); c.cascadeShadowSplit0.Override(0.045f); c.cascadeShadowSplit1.Override(0.14f); c.cascadeShadowSplit2.Override(0.38f); return l;
+        }
+        /// <summary>Azimuth of the sun in a sky picture when it isn't turned.</summary>
+        private static float SunAt(string sky) { string j = System.IO.File.ReadAllText("tools/skies.json"); int i = j.IndexOf('"' + sky + '"'); int k = j.IndexOf("\"u\":", i) + 4; return SunZero + 360 * float.Parse(j.Substring(k, j.IndexOf(',', k) - k), System.Globalization.CultureInfo.InvariantCulture); }
+        public static float SunZero = 0;
         public void Sky(SkyType type) { var v = Effect<VisualEnvironment>(); v.skyType.Override((int)type); v.skyAmbientMode.Override(SkyAmbientMode.Dynamic); }
 
         public string Save()

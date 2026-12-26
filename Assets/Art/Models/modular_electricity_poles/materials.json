@@ -1,0 +1,12 @@
+{
+ "modular_electricity_poles_pieces": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ },
+ "modular_electricity_poles": {
+  "alpha": "OPAQUE",
+  "color": null,
+  "bc": true
+ }
+}

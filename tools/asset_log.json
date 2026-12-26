@@ -27,6 +27,35 @@
   "res": "2K",
   "source": "ambientcg.com"
  },
+ "Barrel_01": {
+  "author": "Jorge Camacho",
+  "files": [
+   "Barrel_01.gltf",
+   "Barrel_01.bin",
+   "textures/Barrel_01_explosive_arm_1k.jpg",
+   "textures/Barrel_01_explosive_diff_1k.jpg",
+   "textures/Barrel_01_explosive_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/Barrel_01",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "CorrugatedSteel005": {
+  "author": "ambientCG (Lennart Demes)",
+  "files": [
+   "CorrugatedSteel005_BC.jpg",
+   "CorrugatedSteel005_H.png",
+   "CorrugatedSteel005_M.png",
+   "CorrugatedSteel005_N.png"
+  ],
+  "kind": "acg",
+  "licence": "CC0 1.0",
+  "page": "https://ambientcg.com/a/CorrugatedSteel005",
+  "res": "2K",
+  "source": "ambientcg.com"
+ },
  "Facade002": {
   "author": "ambientCG (Lennart Demes)",
   "files": [
@@ -160,6 +189,20 @@
   "res": "2K",
   "source": "ambientcg.com"
  },
+ "Ice003": {
+  "author": "ambientCG (Lennart Demes)",
+  "files": [
+   "Ice003_BC.jpg",
+   "Ice003_H.png",
+   "Ice003_M.png",
+   "Ice003_N.png"
+  ],
+  "kind": "acg",
+  "licence": "CC0 1.0",
+  "page": "https://ambientcg.com/a/Ice003",
+  "res": "2K",
+  "source": "ambientcg.com"
+ },
  "Leaking004": {
   "author": "ambientCG (Lennart Demes)",
   "files": [
@@ -243,6 +286,63 @@
   "res": "2K",
   "source": "ambientcg.com"
  },
+ "aerial_grass_rock": {
+  "author": "Rob Tuytel",
+  "files": [
+   "aerial_grass_rock_BC.jpg",
+   "aerial_grass_rock_H.png",
+   "aerial_grass_rock_M.png",
+   "aerial_grass_rock_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/aerial_grass_rock",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "aerial_rocks_02": {
+  "author": "Rob Tuytel",
+  "files": [
+   "aerial_rocks_02_BC.jpg",
+   "aerial_rocks_02_H.png",
+   "aerial_rocks_02_M.png",
+   "aerial_rocks_02_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/aerial_rocks_02",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "anthurium_botany_01": {
+  "author": "Rob Tuytel, Rico Cilliers",
+  "files": [
+   "anthurium_botany_01.gltf",
+   "anthurium_botany_01.bin",
+   "textures/anthurium_botany_01_arm_1k.jpg",
+   "textures/anthurium_botany_01_diff_1k.jpg",
+   "textures/anthurium_botany_01_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/anthurium_botany_01",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "anti_slip_concrete": {
+  "author": "Charlotte Baglioni",
+  "files": [
+   "anti_slip_concrete_BC.jpg",
+   "anti_slip_concrete_H.png",
+   "anti_slip_concrete_M.png",
+   "anti_slip_concrete_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/anti_slip_concrete",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "artist_workshop": {
   "author": "Oliksiy Yakovlyev",
   "files": [
@@ -251,6 +351,34 @@
   "kind": "hdri",
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/artist_workshop",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "asphalt_02": {
+  "author": "Rob Tuytel",
+  "files": [
+   "asphalt_02_BC.jpg",
+   "asphalt_02_H.png",
+   "asphalt_02_M.png",
+   "asphalt_02_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/asphalt_02",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "asphalt_snow": {
+  "author": "eye-candy.xyz",
+  "files": [
+   "asphalt_snow_BC.jpg",
+   "asphalt_snow_H.png",
+   "asphalt_snow_M.png",
+   "asphalt_snow_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/asphalt_snow",
   "res": "2k",
   "source": "polyhaven.com"
  },
@@ -290,6 +418,20 @@
   "res": "2k",
   "source": "polyhaven.com"
  },
+ "blue_metal_plate": {
+  "author": "Rob Tuytel",
+  "files": [
+   "blue_metal_plate_BC.jpg",
+   "blue_metal_plate_H.png",
+   "blue_metal_plate_M.png",
+   "blue_metal_plate_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/blue_metal_plate",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "brick_wall_10": {
   "author": "Dimitrios Savva",
   "files": [
@@ -313,6 +455,37 @@
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/cabin",
   "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "caged_hanging_light": {
+  "author": "Ulan Cabanilla",
+  "files": [
+   "caged_hanging_light.gltf",
+   "caged_hanging_light.bin",
+   "textures/caged_hanging_light_arm_1k.jpg",
+   "textures/caged_hanging_light_diff_1k.jpg",
+   "textures/caged_hanging_light_emissive_1k.jpg",
+   "textures/caged_hanging_light_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/caged_hanging_light",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "calathea_orbifolia_01": {
+  "author": "Rob Tuytel, Rico Cilliers",
+  "files": [
+   "calathea_orbifolia_01.gltf",
+   "calathea_orbifolia_01.bin",
+   "textures/calathea_orbifolia_01_arm_1k.jpg",
+   "textures/calathea_orbifolia_01_diff_1k.jpg",
+   "textures/calathea_orbifolia_01_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/calathea_orbifolia_01",
+  "res": "1k",
   "source": "polyhaven.com"
  },
  "cardboard_box_01": {
@@ -341,6 +514,34 @@
   "res": "2k",
   "source": "polyhaven.com"
  },
+ "cliff_side": {
+  "author": "James Ray Cock, Jenelle van Heerden, Dario Barresi",
+  "files": [
+   "cliff_side_BC.jpg",
+   "cliff_side_H.png",
+   "cliff_side_M.png",
+   "cliff_side_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/cliff_side",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "coast_sand_rocks_02": {
+  "author": "Rob Tuytel",
+  "files": [
+   "coast_sand_rocks_02_BC.jpg",
+   "coast_sand_rocks_02_H.png",
+   "coast_sand_rocks_02_M.png",
+   "coast_sand_rocks_02_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/coast_sand_rocks_02",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "comfy_cafe": {
   "author": "Sergej Majboroda",
   "files": [
@@ -349,6 +550,34 @@
   "kind": "hdri",
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/comfy_cafe",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "concrete_block_wall": {
+  "author": "Charlotte Baglioni",
+  "files": [
+   "concrete_block_wall_BC.jpg",
+   "concrete_block_wall_H.png",
+   "concrete_block_wall_M.png",
+   "concrete_block_wall_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/concrete_block_wall",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "concrete_floor_worn_001": {
+  "author": "Dimitrios Savva, Rico Cilliers",
+  "files": [
+   "concrete_floor_worn_001_BC.jpg",
+   "concrete_floor_worn_001_H.png",
+   "concrete_floor_worn_001_M.png",
+   "concrete_floor_worn_001_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/concrete_floor_worn_001",
   "res": "2k",
   "source": "polyhaven.com"
  },
@@ -363,6 +592,20 @@
   "kind": "tex",
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/concrete_layers_02",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "concrete_panels": {
+  "author": "Amal Kumar",
+  "files": [
+   "concrete_panels_BC.jpg",
+   "concrete_panels_H.png",
+   "concrete_panels_M.png",
+   "concrete_panels_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/concrete_panels",
   "res": "2k",
   "source": "polyhaven.com"
  },
@@ -452,6 +695,20 @@
   "res": "2k",
   "source": "polyhaven.com"
  },
+ "container_side": {
+  "author": "Dimitrios Savva",
+  "files": [
+   "container_side_BC.jpg",
+   "container_side_H.png",
+   "container_side_M.png",
+   "container_side_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/container_side",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "corrugated_iron_02": {
   "author": "Jenelle van Heerden, Sergej Majboroda",
   "files": [
@@ -492,6 +749,20 @@
   "res": "1k",
   "source": "polyhaven.com"
  },
+ "dark_rock": {
+  "author": "Amal Kumar",
+  "files": [
+   "dark_rock_BC.jpg",
+   "dark_rock_H.png",
+   "dark_rock_M.png",
+   "dark_rock_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/dark_rock",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "decor_shop": {
   "author": "Sergej Majboroda",
   "files": [
@@ -527,6 +798,21 @@
   "res": "1k",
   "source": "polyhaven.com"
  },
+ "fern_02": {
+  "author": "Rob Tuytel, Rico Cilliers",
+  "files": [
+   "fern_02.gltf",
+   "fern_02.bin",
+   "textures/fern_02_arm_1k.jpg",
+   "textures/fern_02_diff_1k.jpg",
+   "textures/fern_02_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/fern_02",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
  "fire_hydrant": {
   "author": "Gon\u00e7alo Fel\u00edcio",
   "files": [
@@ -543,6 +829,39 @@
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/fire_hydrant",
   "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "flood_lights": {
+  "author": "James Ray Cock",
+  "files": [
+   "flood_lights.gltf",
+   "flood_lights.bin",
+   "textures/flood_lights_arm_1k.jpg",
+   "textures/flood_lights_diff_1k.jpg",
+   "textures/flood_lights_emissive_1k.jpg",
+   "textures/flood_lights_glass_arm_1k.jpg",
+   "textures/flood_lights_glass_diff_1k.jpg",
+   "textures/flood_lights_glass_nor_gl_1k.jpg",
+   "textures/flood_lights_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/flood_lights",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "forest_leaves_02": {
+  "author": "Rob Tuytel",
+  "files": [
+   "forest_leaves_02_BC.jpg",
+   "forest_leaves_02_H.png",
+   "forest_leaves_02_M.png",
+   "forest_leaves_02_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/forest_leaves_02",
+  "res": "2k",
   "source": "polyhaven.com"
  },
  "gear_store": {
@@ -570,6 +889,34 @@
   "res": "2k",
   "source": "polyhaven.com"
  },
+ "gravel_floor_04": {
+  "author": "Charlotte Baglioni",
+  "files": [
+   "gravel_floor_04_BC.jpg",
+   "gravel_floor_04_H.png",
+   "gravel_floor_04_M.png",
+   "gravel_floor_04_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/gravel_floor_04",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "gravelly_sand": {
+  "author": "Dario Barresi",
+  "files": [
+   "gravelly_sand_BC.jpg",
+   "gravelly_sand_H.png",
+   "gravelly_sand_M.png",
+   "gravelly_sand_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/gravelly_sand",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "gym_01": {
   "author": "Sergej Majboroda",
   "files": [
@@ -578,6 +925,35 @@
   "kind": "hdri",
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/gym_01",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "hand_truck": {
+  "author": "Mutanzom3D",
+  "files": [
+   "hand_truck.gltf",
+   "hand_truck.bin",
+   "textures/hand_truck_arm_1k.jpg",
+   "textures/hand_truck_diff_1k.jpg",
+   "textures/hand_truck_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/hand_truck",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "herringbone_pavement_02": {
+  "author": "Amal Kumar",
+  "files": [
+   "herringbone_pavement_02_BC.jpg",
+   "herringbone_pavement_02_H.png",
+   "herringbone_pavement_02_M.png",
+   "herringbone_pavement_02_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/herringbone_pavement_02",
   "res": "2k",
   "source": "polyhaven.com"
  },
@@ -590,6 +966,60 @@
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/hotel_room",
   "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "jacaranda_tree": {
+  "author": "Rob Tuytel, Rico Cilliers",
+  "files": [
+   "jacaranda_tree.gltf",
+   "jacaranda_tree.bin",
+   "textures/jacaranda_tree_branches_arm_1k.jpg",
+   "textures/jacaranda_tree_branches_diff_1k.jpg",
+   "textures/jacaranda_tree_branches_nor_gl_1k.jpg",
+   "textures/jacaranda_tree_leaves_arm_1k.jpg",
+   "textures/jacaranda_tree_leaves_diff_1k.jpg",
+   "textures/jacaranda_tree_leaves_nor_gl_1k.jpg",
+   "textures/jacaranda_tree_trunk_arm_1k.jpg",
+   "textures/jacaranda_tree_trunk_diff_1k.jpg",
+   "textures/jacaranda_tree_trunk_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/jacaranda_tree",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "kloofendal_43d_clear_puresky": {
+  "author": "Greg Zaal",
+  "files": [
+   "kloofendal_43d_clear_puresky.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+  "res": "4k",
+  "source": "polyhaven.com"
+ },
+ "kloofendal_48d_partly_cloudy_puresky": {
+  "author": "Greg Zaal, Jarod Guest",
+  "files": [
+   "kloofendal_48d_partly_cloudy_puresky.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "res": "4k",
+  "source": "polyhaven.com"
+ },
+ "kloofendal_overcast_puresky": {
+  "author": "Greg Zaal",
+  "files": [
+   "kloofendal_overcast_puresky.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+  "res": "4k",
   "source": "polyhaven.com"
  },
  "korean_public_payphone_01": {
@@ -605,6 +1035,20 @@
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/korean_public_payphone_01",
   "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "leafy_grass": {
+  "author": "Charlotte Baglioni",
+  "files": [
+   "leafy_grass_BC.jpg",
+   "leafy_grass_H.png",
+   "leafy_grass_M.png",
+   "leafy_grass_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/leafy_grass",
+  "res": "2k",
   "source": "polyhaven.com"
  },
  "lythwood_lounge": {
@@ -626,6 +1070,20 @@
   "kind": "hdri",
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/lythwood_room",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "metal_grate_rusty": {
+  "author": "Rob Tuytel, Dimitrios Savva",
+  "files": [
+   "metal_grate_rusty_BC.jpg",
+   "metal_grate_rusty_H.png",
+   "metal_grate_rusty_M.png",
+   "metal_grate_rusty_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/metal_grate_rusty",
   "res": "2k",
   "source": "polyhaven.com"
  },
@@ -697,6 +1155,24 @@
   "res": "1k",
   "source": "polyhaven.com"
  },
+ "modular_electricity_poles": {
+  "author": "James Ray Cock",
+  "files": [
+   "modular_electricity_poles.gltf",
+   "modular_electricity_poles.bin",
+   "textures/modular_electricity_poles_arm_1k.jpg",
+   "textures/modular_electricity_poles_diff_1k.jpg",
+   "textures/modular_electricity_poles_nor_gl_1k.jpg",
+   "textures/modular_electricity_poles_pieces_arm_1k.jpg",
+   "textures/modular_electricity_poles_pieces_diff_1k.jpg",
+   "textures/modular_electricity_poles_pieces_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/modular_electricity_poles",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
  "modular_factory_facade": {
   "author": "James Ray Cock",
   "files": [
@@ -739,6 +1215,42 @@
   "kind": "model",
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/modular_fire_escape",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "modular_industrial_pipes_01": {
+  "author": "Jorge Camacho",
+  "files": [
+   "modular_industrial_pipes_01.gltf",
+   "modular_industrial_pipes_01.bin",
+   "textures/modular_industrial_pipes_01_group01_arm_1k.jpg",
+   "textures/modular_industrial_pipes_01_group01_diff_1k.jpg",
+   "textures/modular_industrial_pipes_01_group01_nor_gl_1k.jpg",
+   "textures/modular_industrial_pipes_01_group02_arm_1k.jpg",
+   "textures/modular_industrial_pipes_01_group02_diff_1k.jpg",
+   "textures/modular_industrial_pipes_01_group02_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/modular_industrial_pipes_01",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "modular_pipes": {
+  "author": "Kuutti Siitonen",
+  "files": [
+   "modular_pipes.gltf",
+   "modular_pipes.bin",
+   "textures/modular_pipes_metal_arm_1k.jpg",
+   "textures/modular_pipes_metal_diff_1k.jpg",
+   "textures/modular_pipes_metal_nor_gl_1k.jpg",
+   "textures/modular_pipes_pvc_arm_1k.jpg",
+   "textures/modular_pipes_pvc_diff_1k.jpg",
+   "textures/modular_pipes_pvc_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/modular_pipes",
   "res": "1k",
   "source": "polyhaven.com"
  },
@@ -790,6 +1302,112 @@
   "res": "2k",
   "source": "polyhaven.com"
  },
+ "mountainside": {
+  "author": "Dario Barresi, Rico Cilliers",
+  "files": [
+   "mountainside.gltf",
+   "mountainside.bin",
+   "textures/mountainside_arm_2k.jpg",
+   "textures/mountainside_diff_2k.jpg",
+   "textures/mountainside_nor_gl_2k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/mountainside",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "mounted_fluorescent_lights": {
+  "author": "Ulan Cabanilla",
+  "files": [
+   "mounted_fluorescent_lights.gltf",
+   "mounted_fluorescent_lights.bin",
+   "textures/mounted_fluorescent_lights_arm_1k.jpg",
+   "textures/mounted_fluorescent_lights_diff_1k.jpg",
+   "textures/mounted_fluorescent_lights_emission_1k.jpg",
+   "textures/mounted_fluorescent_lights_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/mounted_fluorescent_lights",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "namaqualand_boulder_02": {
+  "author": "Greg Zaal, Rico Cilliers",
+  "files": [
+   "namaqualand_boulder_02.gltf",
+   "namaqualand_boulder_02.bin",
+   "textures/namaqualand_boulder_02_arm_1k.jpg",
+   "textures/namaqualand_boulder_02_diff_1k.jpg",
+   "textures/namaqualand_boulder_02_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/namaqualand_boulder_02",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "namaqualand_boulder_03": {
+  "author": "Jenelle van Heerden, Dario Barresi",
+  "files": [
+   "namaqualand_boulder_03.gltf",
+   "namaqualand_boulder_03.bin",
+   "textures/namaqualand_boulder_03_arm_1k.jpg",
+   "textures/namaqualand_boulder_03_diff_1k.jpg",
+   "textures/namaqualand_boulder_03_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/namaqualand_boulder_03",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "namaqualand_boulder_05": {
+  "author": "Jenelle van Heerden, Dario Barresi",
+  "files": [
+   "namaqualand_boulder_05.gltf",
+   "namaqualand_boulder_05.bin",
+   "textures/namaqualand_boulder_05_arm_1k.jpg",
+   "textures/namaqualand_boulder_05_diff_1k.jpg",
+   "textures/namaqualand_boulder_05_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/namaqualand_boulder_05",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "namaqualand_cliff_01": {
+  "author": "Jenelle van Heerden, Rico Cilliers",
+  "files": [
+   "namaqualand_cliff_01.gltf",
+   "namaqualand_cliff_01.bin",
+   "textures/namaqualand_cliff_01_arm_2k.jpg",
+   "textures/namaqualand_cliff_01_diff_2k.jpg",
+   "textures/namaqualand_cliff_01_nor_gl_2k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/namaqualand_cliff_01",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "namaqualand_cliff_02": {
+  "author": "Dario Barresi, Rico Cilliers",
+  "files": [
+   "namaqualand_cliff_02.gltf",
+   "namaqualand_cliff_02.bin",
+   "textures/namaqualand_cliff_02_arm_2k.jpg",
+   "textures/namaqualand_cliff_02_diff_2k.jpg",
+   "textures/namaqualand_cliff_02_nor_gl_2k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/namaqualand_cliff_02",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "newman_cafeteria": {
   "author": "Savva Zakharov",
   "files": [
@@ -799,6 +1417,58 @@
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/newman_cafeteria",
   "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "ocean_buoy": {
+  "author": "Mateusz Sadek",
+  "files": [
+   "ocean_buoy.gltf",
+   "ocean_buoy.bin",
+   "textures/ocean_buoy_arm_1k.jpg",
+   "textures/ocean_buoy_diff_1k.jpg",
+   "textures/ocean_buoy_emission_1k.jpg",
+   "textures/ocean_buoy_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/ocean_buoy",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "overhead_crane": {
+  "author": "Timothy3D",
+  "files": [
+   "overhead_crane.gltf",
+   "overhead_crane.bin",
+   "textures/overhead_crane_arm_1k.jpg",
+   "textures/overhead_crane_diff_1k.jpg",
+   "textures/overhead_crane_nor_gl_1k.jpg",
+   "textures/overhead_crane_trim_arm_1k.jpg",
+   "textures/overhead_crane_trim_diff_1k.jpg",
+   "textures/overhead_crane_trim_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/overhead_crane",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "pachira_aquatica_01": {
+  "author": "Rob Tuytel, Rico Cilliers",
+  "files": [
+   "pachira_aquatica_01.gltf",
+   "pachira_aquatica_01.bin",
+   "textures/pachira_aquatica_01_bark_arm_1k.jpg",
+   "textures/pachira_aquatica_01_bark_diff_1k.jpg",
+   "textures/pachira_aquatica_01_bark_nor_gl_1k.jpg",
+   "textures/pachira_aquatica_01_leaves_arm_1k.jpg",
+   "textures/pachira_aquatica_01_leaves_diff_1k.jpg",
+   "textures/pachira_aquatica_01_leaves_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/pachira_aquatica_01",
+  "res": "1k",
   "source": "polyhaven.com"
  },
  "painted_plaster_wall": {
@@ -856,6 +1526,88 @@
   "res": "1k",
   "source": "polyhaven.com"
  },
+ "portable_generator": {
+  "author": "James Ray Cock",
+  "files": [
+   "portable_generator.gltf",
+   "portable_generator.bin",
+   "textures/portable_generator_arm_1k.jpg",
+   "textures/portable_generator_diff_1k.jpg",
+   "textures/portable_generator_nor_gl_1k.jpg",
+   "textures/portable_generator_spec_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/portable_generator",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "quiver_tree_01": {
+  "author": "James Ray Cock, Dario Barresi, Rico Cilliers",
+  "files": [
+   "quiver_tree_01.gltf",
+   "quiver_tree_01.bin",
+   "textures/quiver_tree_01_leaf_arm_1k.jpg",
+   "textures/quiver_tree_01_leaf_diff_1k.jpg",
+   "textures/quiver_tree_01_leaf_nor_gl_1k.jpg",
+   "textures/quiver_tree_01_trunk_arm_1k.jpg",
+   "textures/quiver_tree_01_trunk_diff_1k.jpg",
+   "textures/quiver_tree_01_trunk_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/quiver_tree_01",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "quiver_tree_02": {
+  "author": "Dario Barresi, Rico Cilliers",
+  "files": [
+   "quiver_tree_02.gltf",
+   "quiver_tree_02.bin",
+   "textures/quiver_tree_02_arm_1k.jpg",
+   "textures/quiver_tree_02_diff_1k.jpg",
+   "textures/quiver_tree_02_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/quiver_tree_02",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "qwantani_dusk_2_puresky": {
+  "author": "Greg Zaal, Jarod Guest",
+  "files": [
+   "qwantani_dusk_2_puresky.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/qwantani_dusk_2_puresky",
+  "res": "4k",
+  "source": "polyhaven.com"
+ },
+ "qwantani_night_puresky": {
+  "author": "Greg Zaal, Jarod Guest",
+  "files": [
+   "qwantani_night_puresky.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/qwantani_night_puresky",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "qwantani_sunrise_puresky": {
+  "author": "Greg Zaal, Jarod Guest",
+  "files": [
+   "qwantani_sunrise_puresky.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/qwantani_sunrise_puresky",
+  "res": "4k",
+  "source": "polyhaven.com"
+ },
  "reading_room": {
   "author": "Greg Zaal",
   "files": [
@@ -881,6 +1633,20 @@
   "res": "2k",
   "source": "polyhaven.com"
  },
+ "red_laterite_soil_stones": {
+  "author": "Amal Kumar",
+  "files": [
+   "red_laterite_soil_stones_BC.jpg",
+   "red_laterite_soil_stones_H.png",
+   "red_laterite_soil_stones_M.png",
+   "red_laterite_soil_stones_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/red_laterite_soil_stones",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "relax_inn_seaview_suite": {
   "author": "Dario Barresi, Jenelle van Heerden",
   "files": [
@@ -889,6 +1655,36 @@
   "kind": "hdri",
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/relax_inn_seaview_suite",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "rock_face_01": {
+  "author": "Dario Barresi",
+  "files": [
+   "rock_face_01.gltf",
+   "rock_face_01.bin",
+   "textures/rock_face_01_arm_2k.jpg",
+   "textures/rock_face_01_diff_2k.jpg",
+   "textures/rock_face_01_nor_gl_2k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/rock_face_01",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "rock_face_02": {
+  "author": "Dario Barresi, Rico Cilliers",
+  "files": [
+   "rock_face_02.gltf",
+   "rock_face_02.bin",
+   "textures/rock_face_02_arm_2k.jpg",
+   "textures/rock_face_02_diff_2k.jpg",
+   "textures/rock_face_02_nor_gl_2k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/rock_face_02",
   "res": "2k",
   "source": "polyhaven.com"
  },
@@ -940,6 +1736,20 @@
   "res": "1k",
   "source": "polyhaven.com"
  },
+ "roof_07": {
+  "author": "Rob Tuytel",
+  "files": [
+   "roof_07_BC.jpg",
+   "roof_07_H.png",
+   "roof_07_M.png",
+   "roof_07_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/roof_07",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "rusty_metal_04": {
   "author": "Amal Kumar",
   "files": [
@@ -952,6 +1762,35 @@
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/rusty_metal_04",
   "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "rusty_painted_metal": {
+  "author": "Amal Kumar",
+  "files": [
+   "rusty_painted_metal_BC.jpg",
+   "rusty_painted_metal_H.png",
+   "rusty_painted_metal_M.png",
+   "rusty_painted_metal_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/rusty_painted_metal",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "searsia_lucida": {
+  "author": "James Ray Cock, Jenelle van Heerden",
+  "files": [
+   "searsia_lucida.gltf",
+   "searsia_lucida.bin",
+   "textures/searsia_lucida_arm_1k.jpg",
+   "textures/searsia_lucida_diff_1k.jpg",
+   "textures/searsia_lucida_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/searsia_lucida",
+  "res": "1k",
   "source": "polyhaven.com"
  },
  "security_camera_01": {
@@ -967,6 +1806,75 @@
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/security_camera_01",
   "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "shrub_03": {
+  "author": "Rico Cilliers",
+  "files": [
+   "shrub_03.gltf",
+   "shrub_03.bin",
+   "textures/shrub_03_arm_1k.jpg",
+   "textures/shrub_03_diff_1k.jpg",
+   "textures/shrub_03_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/shrub_03",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "shrub_04": {
+  "author": "Rico Cilliers",
+  "files": [
+   "shrub_04.gltf",
+   "shrub_04.bin",
+   "textures/shrub_04_arm_1k.jpg",
+   "textures/shrub_04_diff_1k.jpg",
+   "textures/shrub_04_nor_gl_1k.jpg"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/shrub_04",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "snow_02": {
+  "author": "Rob Tuytel",
+  "files": [
+   "snow_02_BC.jpg",
+   "snow_02_H.png",
+   "snow_02_M.png",
+   "snow_02_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/snow_02",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "snow_field_2_puresky": {
+  "author": "Jarod Guest, Sergej Majboroda",
+  "files": [
+   "snow_field_2_puresky.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/snow_field_2_puresky",
+  "res": "4k",
+  "source": "polyhaven.com"
+ },
+ "snow_field_aerial": {
+  "author": "Rob Tuytel",
+  "files": [
+   "snow_field_aerial_BC.jpg",
+   "snow_field_aerial_H.png",
+   "snow_field_aerial_M.png",
+   "snow_field_aerial_N.png"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/snow_field_aerial",
+  "res": "2k",
   "source": "polyhaven.com"
  },
  "storeroom": {
@@ -1109,6 +2017,21 @@
   "res": "1k",
   "source": "polyhaven.com"
  },
+ "wild_rooibos_bush": {
+  "author": "James Ray Cock, Jenelle van Heerden",
+  "files": [
+   "wild_rooibos_bush.gltf",
+   "textures/wild_rooibos_bush_arm_1k.jpg",
+   "textures/wild_rooibos_bush_diff_1k.jpg",
+   "textures/wild_rooibos_bush_nor_gl_1k.jpg",
+   "wild_rooibos_bush.bin"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/wild_rooibos_bush",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
  "witsand_woolshop": {
   "author": "Jenelle van Heerden",
   "files": [
@@ -1118,6 +2041,21 @@
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/witsand_woolshop",
   "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "wooden_crate_01": {
+  "author": "James Ray Cock",
+  "files": [
+   "wooden_crate_01.gltf",
+   "textures/wooden_crate_01_arm_1k.jpg",
+   "textures/wooden_crate_01_diff_1k.jpg",
+   "textures/wooden_crate_01_nor_gl_1k.jpg",
+   "wooden_crate_01.bin"
+  ],
+  "kind": "model",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/wooden_crate_01",
+  "res": "1k",
   "source": "polyhaven.com"
  },
  "wooden_lounge": {
