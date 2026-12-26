@@ -25,7 +25,7 @@ void Road_float(float4 UV0, float4 UV1, float4 VertexColor, float3 PositionWS, f
 
     // Rubber on the driven line, and oil spots.
     float line_ = exp(-pow((d - UV1.y) / 2.2, 2)); float streak = 0.55 + 0.45 * Noise2(float2(d * 5, u * 0.05)); float rubber = saturate(line_ * streak * (_Rubber + UV1.z)); base *= lerp(1, 0.5, rubber); sm = lerp(sm, 0.42, rubber * 0.6);
-    base *= lerp(1, 0.6, smoothstep(0.78, 0.86, Noise2(w * 0.9 + 40)) * 0.7);
+    base *= lerp(1, 0.6, smoothstep(0.74, 0.95, Noise2(w * 0.9 + 40)) * saturate(0.25 + _Wear * 0.7));
 
     // Paint. Width in metres, worn away by the photo mask and by tyres.
     float px = fwidth(d); float edge = smoothstep(0.075 + px, 0.075 - px, abs(abs(d) - (hw - _EdgeInset)));

@@ -74,6 +74,12 @@ namespace Overdrive.EditorTools
         }
 
         /// <summary>A prefab from generated meshes, all at one level of detail.</summary>
+        /// <summary>As Made, with one part that has a cheaper mesh once the piece is smaller than swap of the screen's height.</summary>
+        public static GameObject MadeTwo(string name, float cull, float swap, (MeshKit mesh, Material mat) near, (MeshKit mesh, Material mat) far, params (MeshKit mesh, Material mat)[] parts)
+        {
+            if (cache.TryGetValue("made/" + name, out GameObject hit) && hit) return hit; var all = new List<(MeshKit, Material)>(parts) { near, far }; GameObject p = Made(name, cull, all.ToArray()); string path = AssetDatabase.GetAssetPath(p); GameObject root = PrefabUtility.LoadPrefabContents(path);
+            Renderer[] rs = root.GetComponentsInChildren<Renderer>(); int n = rs.Length; var a = rs.Take(n - 1).ToArray(); var b = rs.Take(n - 2).Append(rs[n - 1]).ToArray(); root.GetComponent<LODGroup>().SetLODs(new[] { new LOD(swap, a), new LOD(cull, b) }); PrefabUtility.SaveAsPrefabAsset(root, path); PrefabUtility.UnloadPrefabContents(root); return cache["made/" + name] = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        }
         public static GameObject Made(string name, float cull, params (MeshKit mesh, Material mat)[] parts)
         {
             if (cache.TryGetValue("made/" + name, out GameObject hit) && hit) return hit;
