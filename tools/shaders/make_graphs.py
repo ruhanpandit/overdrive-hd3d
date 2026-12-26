@@ -92,6 +92,7 @@ write('FxGlow', {'_GlowColor': black}, ['BaseColor', 'Emission', 'Alpha'], trans
 write('FxBend', {'_Drops': 0, '_Amount': 1}, ['BaseColor', 'Emission', 'Alpha'], transparent=True, unlit=True, double=True)
 write('Ghost', {'_GlowColor': black}, ['BaseColor', 'Emission', 'Alpha'], transparent=True, unlit=True)
 write('Ground', {'_BaseMap': 'grey', '_NormalMap': 'bump', '_MaskMap': 'white', '_AltMap': 'grey', '_AltNormal': 'bump', '_RockMap': 'grey', '_RockNormal': 'bump', '_BaseColor': white, '_AltColor': white, '_RockColor': white, '_Tiling': 0.3, '_AltTiling': 0.3, '_RockTiling': 0.12, '_AltShare': 0.4, '_PatchScale': 0.03,
-                 '_SlopeLow': 0.72, '_SlopeHigh': 0.88, '_NormalScale': 1, '_Smoothness': 0.6, '_Porosity': 0.7, '_Track': 0, '_TrackColor': (.3, .25, .2, 1, 'ldr')}, LIT)
+                 '_SlopeLow': 0.72, '_SlopeHigh': 0.88, '_NormalScale': 1, '_Smoothness': 0.6, '_Porosity': 0.7, '_Track': 0, '_HazeColor': black, '_HazeRange': 4000, '_Snowline': 9999, '_TrackColor': (.3, .25, .2, 1, 'ldr')}, LIT)
 write('Water', {'_BaseColor': (.012, .022, .024, 1, 'ldr'), '_NormalMap': 'bump', '_Waves': 0.5, '_Scale': 0.05, '_Foam': 0}, LIT)
+write('Cloud', {'_BaseColor': (.9, .91, .93, 1, 'ldr')}, LIT)
 print('ok')

@@ -15,11 +15,11 @@ namespace Overdrive.EditorTools
         {
             Kit.Forget(); Kit.Override = null; s = new TrackScene("skybridge"); s.Info.wetness = 0.16f;
             Material road = Nature.Road("Road_bridge", "Asphalt025C", "asphalt_02", 0, null, Color.white, 4, 0.4f, 0.08f, new Color(0.3f, 0.29f, 0.27f)); road.SetFloat("_Puddles", 0.3f); road.SetColor("_BaseTint", new Color(1.15f, 1.15f, 1.16f)); s.Road(road);
-            Material conc = Mats.Surface("Bridge_concrete", "concrete_wall_006", 4, true, new Color(0.86f, 0.85f, 0.82f), 0.6f, 0.55f, 0.9f), deck = Mats.Surface("Bridge_deck", "concrete_slab_wall", 6, true, new Color(0.84f, 0.83f, 0.81f), 0.6f, 0.6f, 1f), steel = Mats.Surface("Mast_galv", "Metal009", 1.4f, true, new Color(0.45f, 0.46f, 0.47f), 0.1f, 0.4f, 0.4f), dark = Mats.Plain("Joint_rubber", new Color(0.045f, 0.045f, 0.048f), 0.1f, 0.35f, 0.7f);
+            Material conc = Mats.Surface("Bridge_grey", "concrete_slab_wall", 5, true, new Color(1.0f, 1.02f, 1.05f), 0.6f, 0.4f, 0.55f), deck = Mats.Surface("Bridge_deck", "concrete_slab_wall", 6, true, new Color(1.0f, 1.02f, 1.05f), 0.6f, 0.45f, 0.7f), steel = Mats.Surface("Mast_galv", "Metal009", 1.4f, true, new Color(0.45f, 0.46f, 0.47f), 0.1f, 0.4f, 0.4f), dark = Mats.Plain("Joint_rubber", new Color(0.045f, 0.045f, 0.048f), 0.1f, 0.35f, 0.7f);
             s.Wall(conc, 0.92f, 0.5f, 0.42f, 0, null, "Parapet"); s.Strip("Deck_edge", deck, new[] { new Vector2(0.9f, 0.05f), new Vector2(Edge, 0.05f), new Vector2(Edge, -0.75f), new Vector2(Edge - 0.35f, -0.8f), new Vector2(-3.4f, -1.5f), new Vector2(-5.2f, -5.2f), new Vector2(-19.4f, -5.2f) }, 0, true, null, 8);
             foreach (float y in new[] { 1.22f, 1.5f }) foreach (int sd in new[] { -1, 1 }) s.Pipe(sd, 0.72f, y, 0.05f, steel, i => true, 8, 0); Fittings(steel, dark); Piers(conc); Stays(conc, steel);
             Lamps(steel); s.Hoardings(0.47f, 0.08f, 0.7f, 0.07f); s.Chevrons(0.0085f, 1.0f, 1.65f); s.Gantry(260); Valley();
-            s.Daylight("kloofendal_48d_partly_cloudy_puresky", 232, 24, 52000, 4700, 13500, 230, 0.7f); s.Fog(52, -34, 6, new Color(0.97f, 0.98f, 1), 0.55f, 200); s.Camera(13.0f, 0.8f, 5, 9, 3); s.Reflections(105, 60, 34); s.Probes(3, 27, 16); return s.Save();
+            s.Daylight("kloofendal_48d_partly_cloudy_puresky", 232, 24, 52000, 4700, 13500, 230, 0.7f); s.Fog(120, -37, 14, new Color(0.97f, 0.98f, 1), 0.55f, 200); s.Camera(12.3f, 0.8f, 5, 9, 3); s.Reflections(105, 60, 34); s.Probes(3, 27, 16); return s.Save();
         }
 
         private static float Bend(double u, float reach) { s.At(u - reach, 0, out Vector3 a, out _, out _); s.At(u + reach, 0, out Vector3 b, out _, out _); return Vector3.Angle(a, b); }
@@ -57,10 +57,10 @@ namespace Overdrive.EditorTools
         /// <summary>Peaks standing out of a sea of cloud.</summary>
         private static void Valley()
         {
-            Material cloud = Mats.Make("Cloud_sea", "Cloud"); cloud.SetColor("_BaseColor", new Color(0.9f, 0.91f, 0.93f)); float Billow(float x, float z, float m) => 1 - Nature.Ridge(x, z, m, 3);
-            s.Horizon(cloud, 3, 7000, (x, z, r) => { float b = Billow(x, z, 420) * 0.55f + Billow(x + 700, z, 150) * 0.28f + Billow(x, z + 300, 55) * 0.11f; return -58 + b * 52 * Mathf.Lerp(1, 1.4f, Mathf.InverseLerp(400, 2500, r)); }, 320, 150);
-            Material rock = Nature.Soil("Peaks", "aerial_grass_rock", new Color(0.5f, 0.55f, 0.42f), 16, "aerial_rocks_02", new Color(0.62f, 0.6f, 0.57f), 26, "cliff_side", new Color(0.62f, 0.61f, 0.6f), 34, 0.5f, 0.008f);
-            s.Horizon(rock, 560, 9000, (x, z, r) => { float near = Mathf.InverseLerp(560, 1000, r), far = Mathf.InverseLerp(900, 5200, r), mass = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.40f, 0.68f, Nature.Noise(x + 4000, z, 1500, 3))); return -120 + near * mass * (60 + Nature.Ridge(x, z, 900, 7) * Mathf.Lerp(270, 900, far)) + near * Nature.Noise(x, z, 60) * 16; }, 420, 120);
+            Material cloud = Mats.Make("Cloud_sea", "Cloud"); cloud.SetColor("_BaseColor", new Color(0.86f, 0.87f, 0.89f)); float Billow(float x, float z, float m) => 1 - Nature.Ridge(x, z, m, 3);
+            s.Horizon(cloud, 3, 7000, (x, z, r) => { float b = Billow(x, z, 420) * 0.55f + Billow(x + 700, z, 150) * 0.28f + Billow(x, z + 300, 55) * 0.11f; return -56 + b * 50 * Mathf.Lerp(1, 1.4f, Mathf.InverseLerp(400, 2500, r)); }, 320, 150);
+            Material rock = Nature.Soil("Peaks", "aerial_grass_rock", new Color(0.5f, 0.55f, 0.42f), 16, "forest_leaves_02", new Color(0.30f, 0.38f, 0.26f), 19, "dark_rock", new Color(1.5f, 1.52f, 1.56f), 48, 0.6f, 0.008f); rock.SetColor("_HazeColor", new Color(0.62f, 0.78f, 1f) * 4200); rock.SetFloat("_HazeRange", 5200); rock.SetFloat("_Snowline", 330); rock.SetFloat("_SlopeLow", 0.66f); rock.SetFloat("_SlopeHigh", 0.86f);
+            s.Horizon(rock, 560, 9000, (x, z, r) => { float near = Mathf.InverseLerp(560, 1000, r), far = Mathf.InverseLerp(900, 5200, r), mass = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.40f, 0.68f, Nature.Noise(x + 4000, z, 1500, 3))); return -120 + near * mass * (70 + (Nature.Ridge(x + Nature.Noise(x, z, 400) * 500, z + Nature.Noise(z, x, 400) * 500, 2100, 7) * 0.8f + Nature.Noise(x, z, 1200) * 0.35f) * Mathf.Lerp(300, 1150, far)) + near * Nature.Noise(x, z, 60) * 10; }, 640, 170);
         }
     }
 }
