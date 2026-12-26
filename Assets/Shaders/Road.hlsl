@@ -47,7 +47,7 @@ void Road_float(float4 UV0, float4 UV1, float4 VertexColor, float3 PositionWS, f
     float puddle = smoothstep(0.70 - _Puddles * 0.24, 0.78 - _Puddles * 0.2, dip + (0.5 - ma.b) * 0.05) * wet; puddle *= 1 - rubber * 0.35;
     float film = wet * saturate(0.55 + 0.45 * Fbm(w * 0.6));
     base *= lerp(1, 0.42, film * 0.85); base = lerp(base, base * 0.7, puddle);
-    sm = lerp(sm, 0.80, film * 0.8); sm = lerp(sm, 0.965, puddle);
+    sm = lerp(sm, 0.86, film * 0.9); sm = lerp(sm, 0.965, puddle);
     nts.xy *= lerp(1, 0.45, film); nts.xy *= 1 - puddle; nts.xy += Ripples(w, _OD_Weather.z) * 0.10 * _OD_Weather.y * saturate(puddle + film * 0.15) * saturate(1.5 - px * 60);
     nts = normalize(float3(nts.xy, max(nts.z, 0.05)));
 

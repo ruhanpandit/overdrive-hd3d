@@ -243,6 +243,17 @@
   "res": "2K",
   "source": "ambientcg.com"
  },
+ "artist_workshop": {
+  "author": "Oliksiy Yakovlyev",
+  "files": [
+   "artist_workshop.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/artist_workshop",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "asphalt_track": {
   "author": "Dimitrios Savva",
   "files": [
@@ -254,6 +265,28 @@
   "kind": "tex",
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/asphalt_track",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "autoshop_01": {
+  "author": "Oliksiy Yakovlyev",
+  "files": [
+   "autoshop_01.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/autoshop_01",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "billiard_hall": {
+  "author": "Greg Zaal, Jarod Guest",
+  "files": [
+   "billiard_hall.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/billiard_hall",
   "res": "2k",
   "source": "polyhaven.com"
  },
@@ -271,6 +304,17 @@
   "res": "2k",
   "source": "polyhaven.com"
  },
+ "cabin": {
+  "author": "Greg Zaal",
+  "files": [
+   "cabin.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/cabin",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "cardboard_box_01": {
   "author": "Rahul Chaudhary",
   "files": [
@@ -284,6 +328,28 @@
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/cardboard_box_01",
   "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "cinema_lobby": {
+  "author": "Sergej Majboroda",
+  "files": [
+   "cinema_lobby.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/cinema_lobby",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "comfy_cafe": {
+  "author": "Sergej Majboroda",
+  "files": [
+   "comfy_cafe.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/comfy_cafe",
+  "res": "2k",
   "source": "polyhaven.com"
  },
  "concrete_layers_02": {
@@ -415,6 +481,28 @@
   "res": "1k",
   "source": "polyhaven.com"
  },
+ "crossfit_gym": {
+  "author": "Dimitrios Savva, Jarod Guest",
+  "files": [
+   "crossfit_gym.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/crossfit_gym",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "decor_shop": {
+  "author": "Sergej Majboroda",
+  "files": [
+   "decor_shop.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/decor_shop",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "exterior_aircon_unit": {
   "author": "Monsta3D",
   "files": [
@@ -457,6 +545,17 @@
   "res": "1k",
   "source": "polyhaven.com"
  },
+ "gear_store": {
+  "author": "Dimitrios Savva, Jarod Guest",
+  "files": [
+   "gear_store.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/gear_store",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "granite_tile": {
   "author": "Charlotte Baglioni",
   "files": [
@@ -468,6 +567,28 @@
   "kind": "tex",
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/granite_tile",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "gym_01": {
+  "author": "Sergej Majboroda",
+  "files": [
+   "gym_01.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/gym_01",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "hotel_room": {
+  "author": "Greg Zaal",
+  "files": [
+   "hotel_room.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/hotel_room",
   "res": "2k",
   "source": "polyhaven.com"
  },
@@ -484,6 +605,28 @@
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/korean_public_payphone_01",
   "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "lythwood_lounge": {
+  "author": "Greg Zaal",
+  "files": [
+   "lythwood_lounge.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/lythwood_lounge",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "lythwood_room": {
+  "author": "Greg Zaal",
+  "files": [
+   "lythwood_room.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/lythwood_room",
+  "res": "2k",
   "source": "polyhaven.com"
  },
  "metal_plate_02": {
@@ -647,6 +790,17 @@
   "res": "2k",
   "source": "polyhaven.com"
  },
+ "newman_cafeteria": {
+  "author": "Savva Zakharov",
+  "files": [
+   "newman_cafeteria.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/newman_cafeteria",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "painted_plaster_wall": {
   "author": "Amal Kumar",
   "files": [
@@ -658,6 +812,17 @@
   "kind": "tex",
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/painted_plaster_wall",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "phone_shop": {
+  "author": "Philip Modin",
+  "files": [
+   "phone_shop.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/phone_shop",
   "res": "2k",
   "source": "polyhaven.com"
  },
@@ -691,6 +856,17 @@
   "res": "1k",
   "source": "polyhaven.com"
  },
+ "reading_room": {
+  "author": "Greg Zaal",
+  "files": [
+   "reading_room.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/reading_room",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "red_brick": {
   "author": "Rob Tuytel",
   "files": [
@@ -702,6 +878,17 @@
   "kind": "tex",
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/red_brick",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "relax_inn_seaview_suite": {
+  "author": "Dario Barresi, Jenelle van Heerden",
+  "files": [
+   "relax_inn_seaview_suite.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/relax_inn_seaview_suite",
   "res": "2k",
   "source": "polyhaven.com"
  },
@@ -782,6 +969,17 @@
   "res": "1k",
   "source": "polyhaven.com"
  },
+ "storeroom": {
+  "author": "Greg Zaal",
+  "files": [
+   "storeroom.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/storeroom",
+  "res": "1k",
+  "source": "polyhaven.com"
+ },
  "street_lamp_01": {
   "author": "Josh Dean",
   "files": [
@@ -833,6 +1031,17 @@
   "res": "1k",
   "source": "polyhaven.com"
  },
+ "unfinished_office_night": {
+  "author": "Sergej Majboroda",
+  "files": [
+   "unfinished_office_night.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/unfinished_office_night",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "utility_box_01": {
   "author": "James Ray Cock",
   "files": [
@@ -863,6 +1072,28 @@
   "res": "1k",
   "source": "polyhaven.com"
  },
+ "warm_bar": {
+  "author": "Greg Zaal, Jarod Guest",
+  "files": [
+   "warm_bar.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/warm_bar",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "warm_restaurant_night": {
+  "author": "Greg Zaal, Jarod Guest",
+  "files": [
+   "warm_restaurant_night.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/warm_restaurant_night",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
  "water_manhole_cover": {
   "author": "Raunox",
   "files": [
@@ -876,6 +1107,28 @@
   "licence": "CC0 1.0",
   "page": "https://polyhaven.com/a/water_manhole_cover",
   "res": "1k",
+  "source": "polyhaven.com"
+ },
+ "witsand_woolshop": {
+  "author": "Jenelle van Heerden",
+  "files": [
+   "witsand_woolshop.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/witsand_woolshop",
+  "res": "2k",
+  "source": "polyhaven.com"
+ },
+ "wooden_lounge": {
+  "author": "Greg Zaal",
+  "files": [
+   "wooden_lounge.hdr"
+  ],
+  "kind": "hdri",
+  "licence": "CC0 1.0",
+  "page": "https://polyhaven.com/a/wooden_lounge",
+  "res": "2k",
   "source": "polyhaven.com"
  }
 }

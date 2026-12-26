@@ -84,7 +84,7 @@ namespace Overdrive.EditorTools
             if (k.I.Count == 0) return null;
             Mesh mesh = Store(k.Build(name)); var g = new GameObject(name); g.transform.SetParent(Group(group), false);
             g.AddComponent<MeshFilter>().sharedMesh = mesh; var r = g.AddComponent<MeshRenderer>(); r.sharedMaterial = m; r.shadowCastingMode = shadows ? ShadowCastingMode.On : ShadowCastingMode.Off; r.receiveGI = ReceiveGI.LightProbes;
-            GameObjectUtility.SetStaticEditorFlags(g, StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic);
+            GameObjectUtility.SetStaticEditorFlags(g, StaticEditorFlags.ReflectionProbeStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic);
             if (cull > 0) { var l = g.AddComponent<LODGroup>(); l.SetLODs(new[] { new LOD(cull, new Renderer[] { r }) }); l.RecalculateBounds(); }
             return g;
         }
@@ -187,7 +187,7 @@ namespace Overdrive.EditorTools
         {
             HDAdditionalLightData h = g.AddHDLight(type); Light l = g.GetComponent<Light>(); l.lightUnit = LightUnit.Candela; l.spotAngle = angle; h.innerSpotPercent = inner; l.innerSpotAngle = angle * inner / 100;
             l.intensity = type == LightType.Spot ? lumens / (2 * Mathf.PI * (1 - Mathf.Cos(angle * 0.5f * Mathf.Deg2Rad))) : lumens / (4 * Mathf.PI);
-            l.useColorTemperature = true; l.colorTemperature = kelvin; l.color = Color.white; l.range = range; l.lightmapBakeType = LightmapBakeType.Mixed; h.affectsVolumetric = volumetric > 0; h.volumetricDimmer = volumetric; h.fadeDistance = 170; h.volumetricFadeDistance = 90; l.shapeRadius = 0.1f;
+            l.useColorTemperature = true; l.colorTemperature = kelvin; l.color = Color.white; l.range = range; l.lightmapBakeType = LightmapBakeType.Mixed; h.affectsVolumetric = volumetric > 0; h.volumetricDimmer = volumetric; h.fadeDistance = 260; h.volumetricFadeDistance = 140; l.shapeRadius = 0.1f;
             h.EnableShadows(shadows);
             if (shadows) { h.shadowUpdateMode = ShadowUpdateMode.OnEnable; h.alwaysDrawDynamicShadows = true; h.SetShadowResolutionOverride(true); h.SetShadowResolution(512); h.shadowFadeDistance = 80; }
             return l;
@@ -209,8 +209,13 @@ namespace Overdrive.EditorTools
 
         public void Probes(float minSpacing, float maxSpacing, float height)
         {
-            Bounds b = new Bounds(At(0, 0), Vector3.zero); foreach (Sample s in T.Samples) b.Encapsulate(SimSpace.Centre(s)); var g = new GameObject("Probe Volume"); g.transform.SetParent(Group("Reflections"), false);
-            var v = g.AddComponent<ProbeVolume>(); v.mode = ProbeVolume.Mode.Local; v.size = new Vector3(b.size.x + 110, b.size.y + height, b.size.z + 110); g.transform.position = b.center + Vector3.up * (height / 2 - 3); v.overridesSubdivLevels = false; v.fillEmptySpaces = false;
+            // One box per stretch of road: probes are only worth having where cars and cameras go.
+            int n = Mathf.CeilToInt((float)T.Length / 60); float step = (float)T.Length / n;
+            for (int i = 0; i < n; i++)
+            {
+                Vector3 p = At((i + 0.5) * step, 0, out Vector3 f, out _, out float hw); var g = new GameObject("Probe Volume " + i); g.transform.SetParent(Group("Reflections"), false); g.transform.SetPositionAndRotation(p + Vector3.up * (height / 2 - 2), Quaternion.LookRotation(new Vector3(f.x, 0, f.z)));
+                var v = g.AddComponent<ProbeVolume>(); v.mode = ProbeVolume.Mode.Local; v.size = new Vector3(2 * hw + 24, height, step + 14); v.overridesSubdivLevels = false; v.fillEmptySpaces = false;
+            }
         }
 
         /// <summary>The look of the camera, the same for all tracks. Exposure is what a photographer would set, with a little freedom.</summary>
@@ -223,7 +228,7 @@ namespace Overdrive.EditorTools
             var ca = Effect<ChromaticAberration>(); ca.intensity.Override(0.035f); var mb = Effect<MotionBlur>(); mb.quality.Override(1); mb.intensity.Override(0.55f); mb.maximumVelocity.Override(180); mb.cameraMotionBlur.Override(true);
             var ao = Effect<ScreenSpaceAmbientOcclusion>(); ao.quality.Override(1); ao.intensity.Override(1.1f); ao.radius.Override(2.2f); ao.directLightingStrength.Override(0.15f);
             var cs = Effect<ContactShadows>(); cs.enable.Override(true); cs.length.Override(0.12f); cs.maxDistance.Override(60); cs.fadeDistance.Override(15); cs.quality.Override(1);
-            var ssr = Effect<ScreenSpaceReflection>(); ssr.enabled.Override(true); ssr.quality.Override(1); ssr.minSmoothness = 0.55f; ssr.smoothnessFadeStart = 0.65f; ssr.reflectSky.Override(false);
+            var ssr = Effect<ScreenSpaceReflection>(); ssr.enabled.Override(true); ssr.quality.Override(1); foreach ((string f, float x) in new[] { ("m_MinSmoothness", 0.5f), ("m_SmoothnessFadeStart", 0.62f) }) ((FloatParameter)typeof(ScreenSpaceReflection).GetField(f, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(ssr)).Override(x);  ssr.reflectSky.Override(false);
             Effect<IndirectLightingController>();
         }
         public Fog Fog(float meanFreePath, float baseHeight, float top, Color albedo, float anisotropy = 0.55f, float depth = 110)

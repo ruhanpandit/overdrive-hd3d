@@ -20,7 +20,7 @@ namespace Overdrive.EditorTools
         [MenuItem("Overdrive/Build Neon City")]
         public static string Build()
         {
-            Kit.Forget(); taken.Clear(); s = new TrackScene("neon-city"); s.Info.night = true; s.Info.wetness = 1; s.Info.rain = 0.55f;
+            Kit.Forget(); taken.Clear(); signs.Clear(); boards.Clear(); blades.Clear(); s = new TrackScene("neon-city"); s.Info.night = true; s.Info.wetness = 1; s.Info.rain = 0.55f;
             Kit.Override = Materials; roofs = new MeshKit(); ledges = new MeshKit(); dark = new MeshKit();
             towerMats = new[] { Mats.Facade("Facade002", new Vector2(16, 10), 0.9f, 26, 0.3f, 0.2f), Mats.Facade("Facade009", new Vector2(8, 20), 0.75f, 34, 0.2f, 0.1f), Mats.Facade("Facade013", new Vector2(32, 32), 0.42f, 20), Mats.Facade("Facade017", new Vector2(12, 12), 0.45f, 24),
                 Mats.Facade("Facade018B", new Vector2(6, 6), 0.36f, 15, 0.6f, 0.7f), Mats.Facade("Facade019B", new Vector2(6, 6), 0.36f, 16, 0.6f, 0.7f), Mats.Facade("Facade020B", new Vector2(6, 6), 0.36f, 15, 0.6f, 0.7f), Mats.Facade("Facade023A", new Vector2(8, 8), 0.4f, 15, 0.4f, 0.2f) };
@@ -38,7 +38,7 @@ namespace Overdrive.EditorTools
 
         private static Material Materials(string name, string variant)
         {
-            if (name == Apt + "_glass" || name.StartsWith(Fac + "_windows_glass") || name == Fac + "_glass") { Material m = Mats.Make("Room_flat", "Room"); m.SetVector("_RoomSize", new Vector4(3, 3, 4.5f, 1)); m.SetFloat("_LitShare", 0.42f); m.SetFloat("_Nits", 11); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive; return m; }
+            if (name == Apt + "_glass" || name.StartsWith(Fac + "_windows_glass") || name == Fac + "_glass") { Material m = Mats.Make("Room_flat", "Room"); m.SetTexture("_InteriorMap", Mats.Tex("Assets/Art/Interiors/Interiors_BC")); m.SetVector("_RoomSize", new Vector4(3, 3, 4.5f, 1)); m.SetFloat("_LitShare", 0.42f); m.SetFloat("_Nits", 11); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive; return m; }
             if (variant.Length > 1 && (name == Apt + "_plaster" || name == Fac + "_brick")) return Wall(variant);
             return null;
         }
@@ -133,7 +133,7 @@ namespace Overdrive.EditorTools
             ledges.Box(c + n * -0.14f, q, new Vector3(w + 0.1f, 0.9f, 0.3f), 0.04f); ledges.Box(c - n * (depth - 0.15f), q, new Vector3(w, 0.9f, 0.3f), 0.03f); foreach (int e in new[] { -1, 1 }) ledges.Box(c + r * e * (w / 2 - 0.15f) - n * depth / 2, q, new Vector3(0.3f, 0.9f, depth), 0.03f);
             ledges.Box((a + b) / 2 + Vector3.up * (shopH - 0.2f) + n * 0.06f, q, new Vector3(w, 0.22f, 0.24f), 0.03f);
             for (int i = 0; i < 3; i++) dark.Box(c + r * s.R(-w / 2 + 2, w / 2 - 2) - n * s.R(3, depth - 2), q, new Vector3(s.R(1.2f, 3), s.R(1, 2.4f), s.R(1.2f, 2.4f)), 0.04f);
-            if (s.Chance(0.4) && kind < 0.72) { int v = s.Rnd.Next(8); Blade(a + r * s.R(1, w - 1) + n * 0.1f + Vector3.up * (shopH + s.R(1.2f, 2.2f)), n, r, v); }
+            if (s.Chance(0.4) && kind < 0.72) { int v = Fresh(8, 5, blades); Blade(a + r * s.R(1, w - 1) + n * 0.1f + Vector3.up * (shopH + s.R(1.2f, 2.2f)), n, r, v); }
             if (kind >= 0.72 && s.Chance(0.5) || kind < 0.72 && floors <= 3 && s.Chance(0.35)) Billboard((a + b) / 2 + Vector3.up * (kind < 0.72 ? y + 1.4f : shopH + s.R(5, 9)) + n * (kind < 0.72 ? -1 : 0.25f), n, r, Mathf.Min(w - 1, 10), kind < 0.72);
             if (kind < 0.52 && floors >= 3 && bays >= 4 && s.Chance(0.55)) FireEscape(a + r * (3 * s.Rnd.Next(1, bays - 1)) + n * 0.05f + Vector3.up * shopH, q, floors);
         }
@@ -186,17 +186,20 @@ namespace Overdrive.EditorTools
             float riser = v == 3 ? 0.12f : 0.5f; if (dx - 0.55f > -2.7f) Pane(-2.76f, dx - 0.55f, riser); if (dx + 0.55f < 2.7f) Pane(dx + 0.55f, 2.76f, riser);
             glass.Quad(new Vector3(dx + 0.5f, 0.12f, -0.3f), new Vector3(-1, 0, 0), new Vector3(0, 2.7f, 0), new Rect(0, 0, 1, 1)); foreach (float x in new[] { -0.52f, 0.52f }) frame.Box(new Vector3(dx + x, 0, -0.2f), I, new Vector3(0.06f, 2.85f, 0.32f), 0.006f); frame.Box(new Vector3(dx, 0, -0.29f), I, new Vector3(1, 0.14f, 0.06f), 0.006f); frame.Box(new Vector3(dx, 1.0f, -0.27f), I, new Vector3(1, 0.05f, 0.05f), 0.005f); frame.Tube(new[] { new Vector3(dx - 0.36f, 0.85f, -0.2f), new Vector3(dx - 0.36f, 1.5f, -0.2f) }, 0.014f, 8);
             frame.Box(new Vector3(0, 2.85f, -0.03f), I, new Vector3(5.52f, 0.8f, 0.12f), 0.01f);
-            Material room = Mats.Make("Room_shop", "Room"); room.SetVector("_RoomSize", new Vector4(5.6f, 3, 6, 0)); room.SetFloat("_LitShare", 0.8f); room.SetFloat("_Nits", 26); room.SetFloat("_Shop", 1); room.SetFloat("_Dirt", 0.25f); room.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive;
+            Material room = Mats.Make("Room_shop", "Room"); room.SetTexture("_InteriorMap", Mats.Tex("Assets/Art/Interiors/Interiors_BC")); room.SetVector("_RoomSize", new Vector4(5.6f, 3, 6, 0)); room.SetFloat("_LitShare", 0.8f); room.SetFloat("_Nits", 13); room.SetFloat("_Shop", 1); room.SetFloat("_Dirt", 0.25f); room.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive;
             Color[] cols = { new Color(0.03f, 0.03f, 0.032f), new Color(0.05f, 0.09f, 0.07f), new Color(0.2f, 0.05f, 0.04f), new Color(0.32f, 0.32f, 0.33f) };
             s.Put(Kit.Made("Shop_" + v, 0.008f, (frame, Mats.Plain("Shopframe_" + v, cols[v], v == 3 ? 0.8f : 0, 0.55f, 0.35f)), (glass, room), (stone, Mats.Surface("Shop_stone", "granite_tile", 1.2f, true, new Color(0.4f, 0.4f, 0.41f), 0.3f, 0.5f))), "Buildings", c, q);
             MeshKit top = s.Bin(Wall(wall), Q); top.QuadM(c + q * new Vector3(2.8f, 2.85f, -0.13f), q * new Vector3(-5.6f, 0, 0), Vector3.up * 1.05f); 
             // Sign.
-            int sign = s.Rnd.Next(32); var face = new MeshKit(); var u = new Rect(sign % 4 / 4f, 1 - (sign / 4 + 1) / 8f, 0.25f, 0.125f); float sw = 3.0f, sh = 0.75f; face.Quad(new Vector3(sw / 2, 0, 0.13f), new Vector3(-sw, 0, 0), new Vector3(0, sh, 0), u);
+            int sign = Fresh(32, 14, signs); var face = new MeshKit(); var u = new Rect(sign % 4 / 4f, 1 - (sign / 4 + 1) / 8f, 0.25f, 0.125f); float sw = 3.0f, sh = 0.75f; face.Quad(new Vector3(sw / 2, 0, 0.13f), new Vector3(-sw, 0, 0), new Vector3(0, sh, 0), u);
             var box = new MeshKit(); box.Box(Vector3.zero, I, new Vector3(sw + 0.08f, sh + 0.05f, 0.24f), 0.02f); float off = s.R(-1, 1); s.Put(Kit.Made("Sign_" + sign, 0.008f, (face, Mats.Sign("Signs_H", "SignsH", 62)), (box, Mats.Plain("Sign_case", new Color(0.12f, 0.12f, 0.12f), 0.6f, 0.4f, 0.5f))), "Signs", c + q * new Vector3(off, 2.88f, 0.12f), q);
             if (s.Chance(0.35)) Awning(c, q, s.Rnd.Next(3));
             if (s.Chance(0.45)) return;
             Light l = s.Spot("Shop lights", c + q * new Vector3(0, 2.7f, 0.1f), q * new Vector3(0, -0.75f, 1), 4200, s.Pick(2900, 3400, 4300, 5600), 130, 14, false, 10, 0.3f); l.name = "Shop";
         }
+        private static readonly Queue<int> signs = new Queue<int>(), boards = new Queue<int>(), blades = new Queue<int>();
+        /// <summary>A random number that was not among the last few drawn from the same queue.</summary>
+        private static int Fresh(int n, int apart, Queue<int> q) { int v; do v = s.Rnd.Next(n); while (q.Contains(v)); q.Enqueue(v); if (q.Count > apart) q.Dequeue(); return v; }
         private static void Awning(Vector3 c, Quaternion q, int v)
         {
             var cloth = new MeshKit(); var fr = new MeshKit(); float w = 5.5f, d = 1.25f; cloth.QuadM(new Vector3(w / 2, 2.35f, d), new Vector3(-w, 0, 0), new Vector3(0, 0.55f, -d)); cloth.QuadM(new Vector3(w / 2, 2.08f, d), new Vector3(-w, 0, 0), new Vector3(0, 0.27f, 0)); cloth.QuadM(new Vector3(-w / 2, 2.35f, d), new Vector3(w, 0, 0), new Vector3(0, 0.55f, -d));
@@ -212,7 +215,7 @@ namespace Overdrive.EditorTools
         }
         private static void Billboard(Vector3 p, Vector3 n, Vector3 r, float w, bool roof)
         {
-            int v = s.Rnd.Next(8); var face = new MeshKit(); var u = new Rect(v % 2 * 0.5f, 1 - (v / 2 + 1) / 4f, 0.5f, 0.25f); w = 10; float h = 5; face.Quad(new Vector3(w / 2, 0, 0.16f), new Vector3(-w, 0, 0), new Vector3(0, h, 0), u);
+            int v = Fresh(8, 5, boards); var face = new MeshKit(); var u = new Rect(v % 2 * 0.5f, 1 - (v / 2 + 1) / 4f, 0.5f, 0.25f); w = 10; float h = 5; face.Quad(new Vector3(w / 2, 0, 0.16f), new Vector3(-w, 0, 0), new Vector3(0, h, 0), u);
             var fr = new MeshKit(); fr.Box(new Vector3(0, -0.1f, 0), Quaternion.identity, new Vector3(w + 0.3f, h + 0.2f, 0.28f), 0.03f, 1, true); for (int i = 0; i < 5; i++) { float x = -w / 2 + 1 + i * (w - 2) / 4; fr.Tube(new[] { new Vector3(x, -1.5f, -0.1f), new Vector3(x, h * 0.6f, -0.1f) }, 0.07f, 8); fr.Tube(new[] { new Vector3(x, -1.5f, -2), new Vector3(x, h * 0.6f, -0.1f) }, 0.05f, 8); }
             s.Put(Kit.Made("Billboard_" + v, 0.004f, (face, Mats.Sign("Billboards", "Billboards", 38)), (fr, Mats.Plain("Billboard_frame", new Color(0.18f, 0.18f, 0.18f), 0.8f, 0.4f, 0.6f))), "Signs", p, Quaternion.LookRotation(n)); s.Point("Sign lights", p + n * 5 + Vector3.up * 2, 5000, 5600, 26);
         }
@@ -250,11 +253,11 @@ namespace Overdrive.EditorTools
             var pole = new MeshKit(); var head = new MeshKit(); var lens = new MeshKit(); Quaternion I = Quaternion.identity;
             pole.Box(new Vector3(0, 0, 0), I, new Vector3(0.42f, 0.05f, 0.42f), 0.01f); pole.Tube(new[] { new Vector3(0, 0, 0), new Vector3(0, 1.3f, 0) }, 0.115f, 14); pole.Tube(new[] { new Vector3(0, 1.3f, 0), new Vector3(0, 5, 0), new Vector3(0, 9.2f, 0) }, 0.085f, 14, true, 0.7f); pole.Box(new Vector3(0, 0.5f, 0.1f), I, new Vector3(0.11f, 0.55f, 0.05f), 0.01f);
             var arm = new List<Vector3>(); for (int i = 0; i <= 10; i++) { float t = i / 10f; arm.Add(new Vector3(0, 9.0f + 0.75f * Mathf.Sin(t * 1.5f), 2.6f * t)); } pole.Tube(arm, 0.045f, 10); head.Box(new Vector3(0, 9.7f, 2.9f), Quaternion.Euler(-4, 0, 0), new Vector3(0.3f, 0.1f, 0.82f), 0.035f, 1, true); lens.Quad(new Vector3(-0.11f, 9.69f, 2.6f), new Vector3(0.22f, 0, 0), new Vector3(0, 0, 0.6f), new Rect(0, 0, 1, 1)); lens.Quad(new Vector3(-0.11f, 9.69f, 3.2f), new Vector3(0.22f, 0, 0), new Vector3(0, 0, -0.6f), new Rect(0, 0, 1, 1));
-            GameObject lamp = Kit.Made("Street_mast", 0.006f, (pole, Mats.Surface("Mast_steel", "Metal009", 1, true, new Color(0.34f, 0.35f, 0.36f), 0.1f, 0.5f, 0.3f)), (head, Mats.Plain("Mast_head", new Color(0.16f, 0.16f, 0.17f), 0.5f, 0.45f)), (lens, Mats.Glow("Mast_lens", new Color(1, 0.74f, 0.46f), 4000)));
-            int k = 0; for (double u = 4; u < s.T.Length - 10; u += 19, k++)
+            GameObject lamp = Kit.Made("Street_mast", 0.006f, (pole, Mats.Surface("Mast_steel", "Metal009", 1, true, new Color(0.34f, 0.35f, 0.36f), 0.1f, 0.5f, 0.3f)), (head, Mats.Plain("Mast_head", new Color(0.16f, 0.16f, 0.17f), 0.5f, 0.45f)), (lens, Mats.Glow("Mast_lens", new Color(1, 0.8f, 0.58f), 5000)));
+            int k = 0; for (double u = 4; u < s.T.Length - 10; u += 13, k++)
             {
                 int side = k % 2 == 0 ? 1 : -1; Vector3 p = s.At(u, 0, out _, out Vector3 r, out float hw) + r * side * (hw + 1.35f) + Vector3.up * 0.15f; s.Put(lamp, "Lamps", p, Quaternion.LookRotation(-r * side)); bool dead = s.Chance(0.05); if (dead) continue;
-                Light l = s.Spot("Lamps", p + Vector3.up * 9.6f - r * side * 2.9f, Vector3.down - r * side * 0.42f, s.R(40000, 48000), s.Chance(0.16) ? 3900 : s.R(2350, 2750), 142, 34, false, 25, 1.1f); s.Lamps.Add(l);
+                Light l = s.Spot("Lamps", p + Vector3.up * 9.6f - r * side * 2.9f, Vector3.down - r * side * 0.12f, s.R(46000, 54000), s.Chance(0.3) ? s.R(3800, 4200) : s.R(2900, 3300), 168, 50, false, 62, 0.8f); s.Lamps.Add(l);
             }
         }
         private static void Furniture()
@@ -289,7 +292,7 @@ namespace Overdrive.EditorTools
         private static void Light_()
         {
             s.Sky(SkyType.Gradient); var g = s.Effect<GradientSky>(); g.top.Override(new Color(0.010f, 0.012f, 0.018f)); g.middle.Override(new Color(0.055f, 0.042f, 0.034f)); g.bottom.Override(new Color(0.03f, 0.024f, 0.02f)); g.gradientDiffusion.Override(2.2f); g.skyIntensityMode.Override(SkyIntensityMode.Exposure); g.exposure.Override(4.0f);
-            s.Fog(210, 2, 70, new Color(0.86f, 0.9f, 1f)); s.Camera(3.3f, 0.7f, 4, 6, -5); s.Reflections(52, 18, 34); s.Probes(3, 27, 30);
+            s.Fog(210, 2, 70, new Color(0.86f, 0.9f, 1f)); s.Camera(2.5f, 0.6f, 4, 6, -5); s.Reflections(52, 18, 34); s.Probes(3, 27, 18);
         }
     }
 }

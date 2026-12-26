@@ -34,7 +34,7 @@ class Graph:
         else: o = self.obj(SG + 'Internal.Vector1ShaderProperty', 1, **base, m_Value=float(val), m_FloatType=0, m_RangeValues=dict(x=0.0, y=1.0), m_SliderType=0, m_SliderPower=3.0, m_EnumType=0, m_CSharpEnumString='', m_EnumNames=['Default'], m_EnumValues=[0])
         self.props.append(o)
 
-INPUTS = [('UV0', 4, 'UVNode', 'UV', dict(m_OutputChannel=0), 0), ('UV1', 4, 'UVNode', 'UV', dict(m_OutputChannel=1), 0), ('VertexColor', 4, 'VertexColorNode', 'Vertex Color', {}, 0),
+INPUTS = [('UV0', 4, 'UVNode', 'UV', dict(m_OutputChannel=0), 0), ('UV1', 4, 'UVNode', 'UV', dict(m_OutputChannel=3), 0), ('VertexColor', 4, 'VertexColorNode', 'Vertex Color', {}, 0),
           ('PositionWS', 3, 'PositionNode', 'Position', dict(m_Space=4, m_PositionSource=0), 1), ('NormalWS', 3, 'NormalVectorNode', 'Normal Vector', dict(m_Space=2), 0), ('ViewWS', 3, 'ViewDirectionNode', 'View Direction', dict(m_Space=2), 1)]
 BLOCKS = {'BaseColor': (3, 'color', 0.5, 'Base Color'), 'NormalWS': (3, 'normal', 0.0, 'Normal (World Space)'), 'Metallic': (1, None, 0.0, 'Metallic'), 'Smoothness': (1, None, 0.5, 'Smoothness'), 'Occlusion': (1, None, 1.0, 'Ambient Occlusion'),
           'Emission': (3, 'color', 0.0, 'Emission'), 'Alpha': (1, None, 1.0, 'Alpha'), 'AlphaClipThreshold': (1, None, 0.5, 'Alpha Clip Threshold'), 'CoatMask': (1, None, 0.0, 'Coat Mask')}
@@ -84,7 +84,11 @@ SURF = {'_BaseMap': 'white', '_NormalMap': 'bump', '_MaskMap': 'white', '_Emissi
 write('Surface', SURF, LIT)
 write('SurfaceCutout', {**SURF, '_Cutoff': 0.4}, LIT + ['Alpha', 'AlphaClipThreshold'], clip=True, double=True)
 write('Facade', {'_BaseMap': 'white', '_NormalMap': 'bump', '_MaskMap': 'white', '_EmissionMap': 'black', '_Tint': white, '_Cells': (8, 8, 0, 0), '_LitShare': 0.35, '_WindowNits': 60, '_Grime': 0.4, '_Leaks': 0.5}, LIT)
-write('Room', {'_RoomSize': (3, 3, 4, 0.0), '_LitShare': 0.45, '_Nits': 90, '_Shop': 0, '_GlassColor': (.012, .015, .016, 1, 'ldr'), '_Dirt': 0.3}, LIT)
+write('Room', {'_InteriorMap': 'grey', '_RoomSize': (3, 3, 4, 0.0), '_LitShare': 0.45, '_Nits': 90, '_Shop': 0, '_GlassColor': (.012, .015, .016, 1, 'ldr'), '_Dirt': 0.3}, LIT)
 write('CarPaint', {'_BaseColor': (.4, .02, .03, 1, 'ldr'), '_FlakeColor': (.8, .3, .3, 1, 'ldr'), '_Metallic': 0.55, '_Smoothness': 0.62, '_Flakes': 0.35, '_Dirt': 0.15, '_DirtColor': (.09, .075, .06, 1, 'ldr'), '_Drops': 0, '_Scratches': 0, '_ScratchMap': 'black', '_Carbon': 0}, LIT + ['CoatMask'], coat=True)
 write('CarGlass', {'_BaseColor': (.02, .024, .024, 1, 'ldr'), '_Alpha': 0.35, '_Smoothness': 0.97, '_Drops': 0, '_Smudges': 0.2, '_SmudgeMap': 'black', '_GlowColor': black, '_Cracks': 0}, ['BaseColor', 'NormalWS', 'Metallic', 'Smoothness', 'Emission', 'Alpha'], transparent=True, decals=False)
+write('FxLit', {'_BaseMap': 'white', '_BaseColor': white, '_GlowColor': black, '_Smoothness': 0, '_Soft': 0.5, '_Round': 1}, ['BaseColor', 'NormalWS', 'Metallic', 'Smoothness', 'Emission', 'Alpha'], transparent=True, decals=False, double=True)
+write('FxGlow', {'_GlowColor': black}, ['BaseColor', 'Emission', 'Alpha'], transparent=True, unlit=True, double=True)
+write('FxBend', {'_Drops': 0, '_Amount': 1}, ['BaseColor', 'Emission', 'Alpha'], transparent=True, unlit=True, double=True)
+write('Ghost', {'_GlowColor': black}, ['BaseColor', 'Emission', 'Alpha'], transparent=True, unlit=True)
 print('ok')

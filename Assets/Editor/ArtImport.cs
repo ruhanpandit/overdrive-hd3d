@@ -18,11 +18,11 @@ namespace Overdrive.EditorTools
             t.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
             t.sRGBTexture = colour;
             t.mipmapEnabled = true;
-            t.streamingMipmaps = true;
+            t.streamingMipmaps = assetPath.Contains("/Models/"); // everything else is not mapped by mesh UVs
             t.anisoLevel = n.StartsWith("Asphalt") ? 12 : 4;
             t.wrapMode = TextureWrapMode.Repeat;
             t.alphaSource = TextureImporterAlphaSource.FromInput;
-            bool hero = n.StartsWith("Asphalt025C"), prop = assetPath.Contains("/Models/");
+            bool hero = n.StartsWith("Asphalt025C") || n.StartsWith("Interiors"), prop = assetPath.Contains("/Models/");
             TextureImporterPlatformSettings p = t.GetPlatformTextureSettings("Standalone");
             p.overridden = true;
             p.maxTextureSize = hero ? 4096 : prop ? 1024 : n.EndsWith("_H") ? 512 : n.EndsWith("_M") ? 1024 : 2048;
@@ -42,7 +42,7 @@ namespace Overdrive.EditorTools
             m.isReadable = assetPath.Contains("/Cars/");
             m.meshCompression = ModelImporterMeshCompression.Off;
             m.animationType = ModelImporterAnimationType.None;
-            m.generateSecondaryUV = false;
+            m.generateSecondaryUV = false; // BakeProxy makes its own
         }
 
         // Only names are needed; the builders assign the real materials.

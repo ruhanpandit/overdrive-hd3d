@@ -3,7 +3,7 @@
 // Set for the whole scene by Weather.cs: x wetness 0..1, y rain 0..1, z time, w unused.
 float4 _OD_Weather;
 
-float Hash1(float2 p) { p = frac(p * float2(123.34, 456.21)); p += dot(p, p + 45.32); return frac(p.x * p.y); }
+float Hash1(float2 p) { float3 q = frac(p.xyx * 0.1031); q += dot(q, q.yzx + 33.33); return frac((q.x + q.y) * q.z); }
 float2 Hash2(float2 p) { float n = Hash1(p); return float2(n, Hash1(p + n + 17.1)); }
 float Noise2(float2 p)
 {

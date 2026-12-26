@@ -50,7 +50,7 @@ namespace Overdrive.EditorTools
         {
             var g = root.AddComponent<LODGroup>(); g.fadeMode = LODFadeMode.None;
             g.SetLODs(new[] { new LOD(0.22f, lods[0].ToArray()), new LOD(0.07f, lods[1].ToArray()), new LOD(cull, lods[2].ToArray()) }); g.RecalculateBounds();
-            foreach (Renderer r in root.GetComponentsInChildren<Renderer>()) GameObjectUtility.SetStaticEditorFlags(r.gameObject, StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic | StaticEditorFlags.OccludeeStatic);
+            foreach (Renderer r in root.GetComponentsInChildren<Renderer>()) GameObjectUtility.SetStaticEditorFlags(r.gameObject, StaticEditorFlags.ReflectionProbeStatic | StaticEditorFlags.OccludeeStatic);
             foreach (MeshRenderer r in root.GetComponentsInChildren<MeshRenderer>()) r.receiveGI = ReceiveGI.LightProbes;
         }
         private static GameObject Save(GameObject root, string key)
@@ -79,7 +79,7 @@ namespace Overdrive.EditorTools
                 var g = new GameObject(n); g.transform.SetParent(root.transform, false); g.AddComponent<MeshFilter>().sharedMesh = m; var r = g.AddComponent<MeshRenderer>(); r.sharedMaterial = mat; rs.Add(r);
             }
             var lg = root.AddComponent<LODGroup>(); lg.SetLODs(new[] { new LOD(cull, rs.ToArray()) }); lg.RecalculateBounds();
-            foreach (Renderer r in rs) { GameObjectUtility.SetStaticEditorFlags(r.gameObject, StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic | StaticEditorFlags.OccludeeStatic); ((MeshRenderer)r).receiveGI = ReceiveGI.LightProbes; }
+            foreach (Renderer r in rs) { GameObjectUtility.SetStaticEditorFlags(r.gameObject, StaticEditorFlags.ReflectionProbeStatic | StaticEditorFlags.OccludeeStatic); ((MeshRenderer)r).receiveGI = ReceiveGI.LightProbes; }
             return cache["made/" + name] = Save(root, "made_" + name);
         }
         public static Mesh SaveMesh(Mesh m, string path)

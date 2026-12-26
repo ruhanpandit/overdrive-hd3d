@@ -57,7 +57,7 @@ namespace Overdrive.EditorTools
             S("lightProbeSystem", 1); S("probeVolumeMemoryBudget", 512); S("probeVolumeSHBands", 1); S("supportRayTracing", false);
             S("supportShadowMask", true); S("supportHighQualityLineRendering", false); S("supportComputeThickness", false);
             S("lightLoopSettings.skyReflectionSize", q >= 2 ? 512 : 256); S("lightLoopSettings.maxPunctualLightsOnScreen", 512); S("lightLoopSettings.maxAreaLightsOnScreen", 16);
-            S("lightLoopSettings.maxDirectionalLightsOnScreen", 2); S("lightLoopSettings.maxCubeReflectionOnScreen", 32); S("lightLoopSettings.maxPlanarReflectionOnScreen", 1);
+            S("lightLoopSettings.maxDirectionalLightsOnScreen", 2); S("lightLoopSettings.maxCubeReflectionOnScreen", 32); S("lightLoopSettings.reflectionProbeTexCacheSize", (4096 << 16) | 2048); S("lightLoopSettings.maxPlanarReflectionOnScreen", 1);
             S("lightLoopSettings.maxDecalsOnScreen", 512); S("lightLoopSettings.maxLightsPerClusterCell", 24);
             S("lightLoopSettings.maxLocalVolumetricFogSize", 32); S("lightLoopSettings.maxLocalVolumetricFogOnScreen", 16);
             int atlas = q == 0 ? 1024 : q == 3 ? 4096 : 2048;
@@ -72,6 +72,9 @@ namespace Overdrive.EditorTools
             S("dynamicResolutionSettings.useMipBias", true); S("dynamicResolutionSettings.forceResolution", false);
             SerializedProperty d = o.FindProperty("m_RenderPipelineSettings.dynamicResolutionSettings");
             foreach (SerializedProperty c in d) if (c.depth == d.depth + 1 && c.name.IndexOf("dlss", StringComparison.OrdinalIgnoreCase) >= 0 && c.propertyType == SerializedPropertyType.Boolean && c.name.StartsWith("enable")) c.boolValue = true;
+            // DLSS first, then FSR 2 for other cards.
+            d = o.FindProperty("m_RenderPipelineSettings.dynamicResolutionSettings"); SerializedProperty up = d.FindPropertyRelative("advancedUpscalerNames"); up.arraySize = 2; up.GetArrayElementAtIndex(0).stringValue = "DLSS"; up.GetArrayElementAtIndex(1).stringValue = "FSR2";
+            d.FindPropertyRelative("DLSSUseOptimalSettings").boolValue = true; d.FindPropertyRelative("FSR2UseOptimalSettings").boolValue = true;
             o.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(a);
         }

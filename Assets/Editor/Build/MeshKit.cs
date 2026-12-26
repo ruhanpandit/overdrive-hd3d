@@ -89,7 +89,7 @@ namespace Overdrive.EditorTools
                 if (Vector3.Dot(Vector3.Cross(P[b] - P[a], P[c] - P[a]), N[a] + N[b] + N[c]) < 0) { I[i + 1] = c; I[i + 2] = b; }
             }
             var m = new Mesh { name = name, indexFormat = P.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
-            m.SetVertices(P); m.SetNormals(N); m.SetUVs(0, U); m.SetUVs(1, U1); m.SetColors(C); m.SetTriangles(I, 0);
+            m.SetVertices(P); m.SetNormals(N); m.SetUVs(0, U); if (U1.Exists(v => v != Vector4.zero)) m.SetUVs(3, U1); m.SetColors(C); m.SetTriangles(I, 0);
             m.RecalculateBounds(); m.UploadMeshData(false);
             return m;
         }

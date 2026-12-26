@@ -1,0 +1,1 @@
+var sb = new System.Text.StringBuilder(Overdrive.EditorTools.ProbeBake.Status()); foreach (var i in UnityEditor.Progress.EnumerateItems()) sb.Append(" | " + i.name + " " + i.progress.ToString("F3") + " " + i.description); return sb.ToString();
